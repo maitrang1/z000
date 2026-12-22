@@ -28,7 +28,7 @@ priv_incl_list: []const []const u8 = &.{ ".z000-secr/", ".z000-docs/", ".z000-us
 priv_skip_list: []const []const u8 = &.{ CONS.appz ++ "irl-imgs-read-lama/", CONS.appz ++ "trl-text-read-lama/", CONS.appz ++ "au-user-samp/", CONS.appz ++ "cs-clou-sync/" },
 priv_excl_list: []const []const u8 = &.{ "prof*/", "medi/", "back/", "logs/", "zig-out/", ".zig-cache/", "zig-pkg/", "node_modules/", "*cache*/", "*.pre-linux", "*.gguf", "*.so", "*.so.*", "*.dll", "*.exe", "*.wasm", "*.log", "*-logz.ndjson", "sl-stat-list.json", "*-wal", "*-shm", "*-journal", "*.part", "*.lock" },
 repo_extn_list: []const []const u8 = &.{ ".txt", ".md" },
-dbzz_core_list: []const []const u8 = &.{ CONS.appz ++ "za-zalo-grou/data.db", CONS.appz ++ "cs-cont-scan/data.db" } };
+dbzz_core_list: []const []const u8 = &.{ CONS.appz ++ "za-zalo-grou/data.db", CONS.appz ++ "cs-cont-scan/data.db", CONS.appz ++ "cb-cars-bund/data.db" } };
 pub const Ctxz = struct { allo: std.mem.Allocator, iozz: std.Io, envm: *const std.process.Environ.Map, args: targ.Args, conf: Conf, home: []const u8, repo: []const u8, encz: []const u8, trsh: []const u8, stat: []const u8, keyz: []const u8, rept: *erro.Rept,
 pub fn join(self: *const Ctxz, list: []const []const u8) ![]u8 { return std.fs.path.join(self.allo, list); }
 pub fn nowz(self: *const Ctxz) i64 { return @intCast(@divFloor(std.Io.Clock.real.now(self.iozz).toMilliseconds(), 1000)); } };
