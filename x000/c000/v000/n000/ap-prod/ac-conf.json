@@ -1,0 +1,7 @@
+{
+"data_root_path": "",
+"shar_prod_maxz": 1000,
+"fold_file_maxz": 1000,
+"audi_keep_days": 365,
+"time_zone_hour": 7
+}

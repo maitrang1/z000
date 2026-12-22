@@ -1,0 +1,4 @@
+const std = @import("std");
+pub const Fail = error{ ConfFile, ExecMiss, ModlMiss, LockHeld, HealTime, HttpFail, ReplBadz, StopFail };
+pub fn codeOf(errz: anyerror) u8 { return switch (errz) { error.LockHeld => 4, else => 1 }; }
+pub fn hint(name: []const u8) []const u8 { const pair = [_][2][]const u8{ .{ "ConfFile", " - fix ac-conf.json: known keys only, port 1-65535, wait>=1" }, .{ "ExecMiss", " - put llama-server in the data dir or set exec to its full path" }, .{ "ModlMiss", " - put the .gguf in the data dir or set modl to its full path" }, .{ "LockHeld", " - server already runs; use stat or stop" }, .{ "HealTime", " - model too slow to load; raise wait in ac-conf.json" }, .{ "HttpFail", " - server down or bad reply; run open, then stat" }, .{ "ReplBadz", " - reply had no text; check the server log" }, .{ "StopFail", " - no lock or kill failed; run stat" } }; for (pair) |item| if (std.mem.eql(u8, item[0], name)) return item[1]; return ""; }

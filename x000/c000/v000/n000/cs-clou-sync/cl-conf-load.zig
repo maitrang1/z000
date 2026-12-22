@@ -1,0 +1,37 @@
+const std = @import("std"); const builtin = @import("builtin"); const erro = @import("et-erro-type.zig"); const targ = @import("ca-ctrl-args.zig");
+const CONS = .{ .maxz = 65536, .file = "ac-conf.json", .appz = ".z000-data/x000/c000/v000/n000/" };
+pub const Conf = struct {
+repo_root_path: []const u8 = "~/z000",
+encz_root_path: []const u8 = "~/.z000-encz",
+trsh_root_path: []const u8 = "",
+stat_root_path: []const u8 = "~/" ++ CONS.appz ++ "cs-clou-sync",
+keyz_file_path: []const u8 = "~/.config/cs-clou-sync/keyz-main.txt",
+sync_bran_main: []const u8 = "main",
+publ_remo_list: []const []const u8 = &.{ "github", "gitlab" },
+priv_remo_list: []const []const u8 = &.{ "github", "gitlab" },
+publ_urlz_list: []const []const u8 = &.{},
+priv_urlz_list: []const []const u8 = &.{},
+devi_name_main: []const u8 = "dev1",
+user_name_main: []const u8 = "z000",
+mail_addr_main: []const u8 = "",
+idle_secs_minz: i64 = 120,
+tiez_secs_maxz: i64 = 120,
+file_byte_maxz: u64 = 10 * 1024 * 1024,
+publ_byte_maxz: u64 = 50 * 1024 * 1024,
+dele_file_maxz: usize = 50,
+dele_pcnt_maxz: usize = 50,
+bigz_file_maxz: usize = 1000,
+warn_byte_maxz: u64 = 1024 * 1024 * 1024,
+dbzz_ever_secs: i64 = 86400,
+publ_allo_list: []const []const u8 = &.{},
+priv_incl_list: []const []const u8 = &.{ ".z000-secr/", ".z000-docs/", ".z000-user-data/", ".z000-user-cont/", ".z000-prod-data/", ".z000-prod-cont/", CONS.appz ++ "as-sche/", CONS.appz ++ "cb-cars-bund/", CONS.appz ++ "cs-cont-scan/", CONS.appz ++ "za-zalo-grou/", CONS.appz ++ "rr-name-upda/", CONS.appz ++ "tr-text-read/", CONS.appz ++ "ir-imgs-read/", CONS.appz ++ "ir-imgs-ocre/", CONS.appz ++ "iro-imgs-loca-ocre/", CONS.appz ++ "irg-imgs-read-gcvi/", CONS.appz ++ "im-jxlz-jpgz/" },
+priv_skip_list: []const []const u8 = &.{ CONS.appz ++ "irl-imgs-read-lama/", CONS.appz ++ "trl-text-read-lama/", CONS.appz ++ "au-user-samp/", CONS.appz ++ "cs-clou-sync/" },
+priv_excl_list: []const []const u8 = &.{ "prof*/", "medi/", "back/", "logs/", "zig-out/", ".zig-cache/", "zig-pkg/", "node_modules/", "*cache*/", "*.pre-linux", "*.gguf", "*.so", "*.so.*", "*.dll", "*.exe", "*.wasm", "*.log", "*-wal", "*-shm", "*-journal", "*.part", "*.lock" },
+repo_extn_list: []const []const u8 = &.{ ".txt", ".md" },
+dbzz_core_list: []const []const u8 = &.{ CONS.appz ++ "za-zalo-grou/data.db", CONS.appz ++ "cs-cont-scan/data.db" } };
+pub const Ctxz = struct { allo: std.mem.Allocator, iozz: std.Io, envm: *const std.process.Environ.Map, args: targ.Args, conf: Conf, home: []const u8, repo: []const u8, encz: []const u8, trsh: []const u8, stat: []const u8, keyz: []const u8, rept: *erro.Rept,
+pub fn join(self: *const Ctxz, list: []const []const u8) ![]u8 { return std.fs.path.join(self.allo, list); }
+pub fn nowz(self: *const Ctxz) i64 { return @intCast(@divFloor(std.Io.Clock.real.now(self.iozz).toMilliseconds(), 1000)); } };
+fn homeExpa(allo: std.mem.Allocator, home: []const u8, path: []const u8) ![]const u8 { if (std.mem.startsWith(u8, path, "~/") or std.mem.startsWith(u8, path, "~\\")) return std.fs.path.join(allo, &.{ home, path[2..] }); return path; }
+fn confPath(init: std.process.Init, allo: std.mem.Allocator) []const u8 { const dirp = std.process.executableDirPathAlloc(init.io, allo) catch return CONS.file; for ([_][]const u8{ ".", "..", "../.." }) |upzz| { const pthz = std.fs.path.join(allo, &.{ dirp, upzz, CONS.file }) catch continue; if (std.Io.Dir.cwd().statFile(init.io, pthz, .{})) |_| return pthz else |_| {} } return CONS.file; }
+pub fn load(init: std.process.Init, args: targ.Args, rept: *erro.Rept) !Ctxz { const allo = init.arena.allocator(); const path = if (args.conf.len > 0) args.conf else confPath(init, allo); const byte: ?[]u8 = std.Io.Dir.cwd().readFileAlloc(init.io, path, allo, .limited(CONS.maxz)) catch |errz| blok: { if (errz == error.FileNotFound and args.conf.len == 0) break :blok null; return error.ConfFail; }; const conf: Conf = if (byte) |text| std.json.parseFromSliceLeaky(Conf, allo, text, .{ .allocate = .alloc_always }) catch return error.ConfFail else .{}; const home = init.environ_map.get("HOME") orelse init.environ_map.get("USERPROFILE") orelse return error.ConfFail; const trsh = if (conf.trsh_root_path.len > 0) try homeExpa(allo, home, conf.trsh_root_path) else switch (builtin.os.tag) { .windows => "E:/zz-dele-auto", .linux => "/home/.zz-dele-auto", else => try std.fs.path.join(allo, &.{ home, ".zz-dele-auto" }) }; return .{ .allo = allo, .iozz = init.io, .envm = init.environ_map, .args = args, .conf = conf, .home = home, .repo = try homeExpa(allo, home, conf.repo_root_path), .encz = try homeExpa(allo, home, conf.encz_root_path), .trsh = trsh, .stat = try homeExpa(allo, home, conf.stat_root_path), .keyz = try homeExpa(allo, home, conf.keyz_file_path), .rept = rept }; }

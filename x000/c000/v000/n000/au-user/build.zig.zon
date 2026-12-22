@@ -1,0 +1,8 @@
+.{
+.name = .au_user,
+.version = "0.1.0",
+.fingerprint = 0xfdd65512dbe76b92,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

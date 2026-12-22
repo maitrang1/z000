@@ -1,0 +1,1 @@
+{"coun":9,"wait":8,"sigz":2,"late":3600,"path":"","sync":[],"powe":["systemctl","poweroff"],"boot":["systemctl","reboot"],"skip":["jwm","xfce4-panel","wrapper-2.0","Xorg"]}

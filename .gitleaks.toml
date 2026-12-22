@@ -1,0 +1,5 @@
+[extend]
+useDefault = true
+[[allowlists]]
+description = "vendored SQLite, false positives"
+paths = ['''ve-vend/sqlite3\.c$''']

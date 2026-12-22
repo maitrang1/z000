@@ -1,0 +1,2 @@
+const std = @import("std"); const Io = std.Io; const conf = @import("cl-conf-load.zig"); const erro = @import("et-erro-type.zig"); const imgs = @import("ri-read-imgs.zig"); const tiny = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+pub fn statChek(iozz: Io, gpaz: std.mem.Allocator, aren: std.mem.Allocator, cfgz: conf.Conf, keyv: []const u8) !void { _ = imgs.postImgs(iozz, gpaz, aren, cfgz, keyv, "image/png", tiny) catch |errz| { if (errz == erro.Fail.TextNone or errz == erro.Fail.OcrzFail) return; return errz; }; }

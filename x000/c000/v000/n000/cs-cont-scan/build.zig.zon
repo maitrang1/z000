@@ -1,0 +1,8 @@
+.{
+.name = .ms_mess_scan,
+.version = "0.1.0",
+.fingerprint = 0xd8520be3d8c0c8c7,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

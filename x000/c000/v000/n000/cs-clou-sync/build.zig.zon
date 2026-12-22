@@ -1,0 +1,8 @@
+.{
+.name = .cs_clou_sync,
+.version = "0.1.0",
+.fingerprint = 0x78514b379dc5e3e9,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

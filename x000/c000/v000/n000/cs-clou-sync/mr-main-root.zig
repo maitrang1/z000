@@ -1,0 +1,13 @@
+const std = @import("std"); const logz = @import("ll-logz-line.zig"); const erro = @import("et-erro-type.zig"); const targ = @import("ca-ctrl-args.zig"); const cfgz = @import("cl-conf-load.zig"); const util = @import("ut-util-file.zig");
+const HELP = "cs-clou-sync: z000 code public, private data encrypted, on two clouds. Dry-run unless --live.\n  init                    set up repos and key\n  stat                    status (read-only)\n  sync publ [--bigz]      publish code\n  sync priv [--bigz]      two-way private sync\n  pull priv [--bigz]      take cloud changes (cloud wins a clash)\n  push priv [--only TEXT] send local changes (this PC wins a clash)\nflags: --live --json --conf <file>\nexit: 0 ok · 1 fail · 2 usage · 3 drift · 4 blocked";
+fn sayz(iozz: std.Io, allo: std.mem.Allocator, text: []const u8) void { const line = std.fmt.allocPrint(allo, "{s}\n", .{text}) catch return; std.Io.File.stdout().writeStreamingAll(iozz, line) catch {}; }
+fn rout(ctxz: *const cfgz.Ctxz) !void { const cmdz = ctxz.args.cmdz; const samz = std.mem.eql; if (samz(u8, cmdz, "stat")) return @import("cs-cmdz-stat.zig").comm(ctxz); var lock = try util.lock(ctxz); defer lock.close(ctxz.iozz); if (samz(u8, cmdz, "init")) return @import("ci-cmdz-init.zig").comm(ctxz); if (samz(u8, ctxz.args.lane, "publ")) return @import("cs-cmdz-sync.zig").comm(ctxz); return @import("cp-cmdz-priv.zig").comm(ctxz); }
+pub fn main(init: std.process.Init) void {
+logz.star(init.io); const allo = init.arena.allocator(); var rept: erro.Rept = .{ .allo = allo };
+var argv: std.ArrayList([]const u8) = .empty; var iter = init.minimal.args.iterateAllocator(allo) catch std.process.exit(1); _ = iter.next(); while (iter.next()) |item| argv.append(allo, item) catch std.process.exit(1);
+const args = targ.pars(argv.items) catch { logz.logz("main", .erro, "bad usage", "unknown command or flag", "run: cs-clou-sync help"); std.process.exit(2); };
+if (std.mem.eql(u8, args.cmdz, "help")) { sayz(init.io, allo, HELP); return; }
+const ctxz = cfgz.load(init, args, &rept) catch { logz.logz("conf", .erro, "bad config", "ac-conf.json has an unknown key or bad value", "fix it"); std.process.exit(2); };
+rout(&ctxz) catch |errz| { if (errz == error.LockHeld) rept.addz("lock", .bloc, "another run is active") else if (errz != error.ToolGone) rept.addz("main", .fail, @errorName(errz)); };
+if (args.json) sayz(init.io, allo, std.json.Stringify.valueAlloc(allo, .{ .okay = rept.code == .okay, .code = @intFromEnum(rept.code), .fact = rept.list.items }, .{}) catch "{}") else for (rept.list.items) |fact| sayz(init.io, allo, std.fmt.allocPrint(allo, "{s} {s} {s}", .{ @tagName(fact.code), fact.name, fact.note }) catch continue);
+std.process.exit(@intFromEnum(rept.code)); }

@@ -1,0 +1,2 @@
+const std = @import("std"); const Io = std.Io;
+pub fn main(init: std.process.Init) !void { const iozz = init.io; const argv = try init.minimal.args.toSlice(init.arena.allocator()); var buff: [256]u8 = undefined; var wrtr = Io.File.stdout().writerStreaming(iozz, &buff); const name = if (argv.len > 1) argv[1] else "none"; const code = if (argv.len > 2) std.fmt.parseInt(u8, argv[2], 10) catch 1 else 0; wrtr.interface.print("fake {s} code={d}\n", .{ name, code }) catch {}; wrtr.interface.flush() catch {}; std.process.exit(code); }

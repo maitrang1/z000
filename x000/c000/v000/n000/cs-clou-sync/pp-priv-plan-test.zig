@@ -1,0 +1,7 @@
+const std = @import("std"); const plan = @import("pp-priv-plan.zig"); const tstz = std.testing;
+fn item(shaz: []const u8, mtim: i64) plan.Item { return .{ .path = "p", .shaz = shaz, .mtim = mtim }; }
+fn chek(want: ?plan.Kind, mode: plan.Mode, near: ?plan.Item, farz: ?plan.Item, base: ?[]const u8) !void { try tstz.expectEqual(want, plan.kindPick(mode, near, farz, base, 120)); }
+test "one side changed" { try chek(.farz, .sync, item("b", 1), item("a", 1), "a"); try chek(.near, .sync, item("a", 1), item("b", 1), "a"); try chek(.same, .sync, item("a", 1), item("a", 9), null); try chek(.farz, .sync, item("a", 1), null, null); try chek(.near, .sync, null, item("a", 1), null); }
+test "delete wins" { var gone = item("a", 5); gone.gone = true; try chek(.drop, .sync, null, item("b", 9), "a"); try chek(.asid, .sync, item("b", 9), gone, "a"); try chek(.asid, .sync, item("a", 9), gone, null); try chek(.farz, .sync, item("b", 9), gone, null); try chek(.keep, .push, item("a", 9), gone, null); try chek(.forg, .sync, null, gone, "a"); try chek(.near, .pull, null, item("a", 1), "a"); }
+test "both edited" { try chek(.mine, .sync, item("b", 500), item("c", 100), "a"); try chek(.them, .sync, item("b", 150), item("c", 100), "a"); try chek(.them, .pull, item("b", 500), item("c", 1), null); try chek(.mine, .push, item("b", 1), item("c", 500), null); }
+test "brake" { try tstz.expect(plan.brak(51, 1000, 900, 50, 50)); try tstz.expect(plan.brak(6, 10, 4, 50, 50)); try tstz.expect(plan.brak(1, 3, 0, 50, 50)); try tstz.expect(!plan.brak(3, 4, 1, 50, 50)); }

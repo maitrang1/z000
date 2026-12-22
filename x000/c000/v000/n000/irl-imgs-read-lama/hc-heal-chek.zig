@@ -1,0 +1,2 @@
+const std = @import("std"); const Io = std.Io; const conf = @import("cl-conf-load.zig");
+pub fn upzz(iozz: Io, gpa: std.mem.Allocator, cfgz: conf.Conf) bool { var arez = std.heap.ArenaAllocator.init(gpa); defer arez.deinit(); const aren = arez.allocator(); const urlz = std.fmt.allocPrint(aren, "http://{s}:{d}/health", .{ cfgz.host, cfgz.port }) catch return false; var clnt: std.http.Client = .{ .allocator = aren, .io = iozz }; defer clnt.deinit(); const resz = clnt.fetch(.{ .location = .{ .url = urlz } }) catch return false; return resz.status == .ok; }

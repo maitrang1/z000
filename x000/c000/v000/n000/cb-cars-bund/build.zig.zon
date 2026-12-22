@@ -1,0 +1,8 @@
+.{
+.name = .cb_cars_bund,
+.version = "0.1.0",
+.fingerprint = 0x23a707c323171aeb,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

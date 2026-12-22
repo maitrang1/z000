@@ -1,0 +1,8 @@
+const std = @import("std");
+pub const TITL = [_][3][]const u8{ .{ "anh", "anhz", "Anh" }, .{ "chi", "chiz", "Chị" }, .{ "co", "cozz", "Cô" }, .{ "chu", "chuz", "Chú" }, .{ "ba", "bazz", "Bà" }, .{ "ong", "ongz", "Ông" }, .{ "em", "emzz", "Em" }, .{ "bac", "bacz", "Bác" }, .{ "none", "", "" } };
+pub fn titlCode(text: []const u8) ?[]const u8 { for (TITL) |rowz| if (std.mem.eql(u8, text, rowz[0]) or (rowz[1].len > 0 and std.mem.eql(u8, text, rowz[1]))) return rowz[1]; return null; }
+pub fn titlShow(code: []const u8) []const u8 { for (TITL) |rowz| if (rowz[1].len > 0 and std.mem.eql(u8, code, rowz[1])) return rowz[2]; return ""; }
+pub fn digz(text: []const u8) bool { for (text) |chrz| if (chrz < '0' or chrz > '9') return false; return true; }
+fn dateOkay(mont: []const u8, dayz: []const u8, leap: bool) bool { const maxz = [_]u8{ 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 }; if (!digz(mont) or !digz(dayz)) return false; const mnum = std.fmt.parseInt(u8, mont, 10) catch return false; const dnum = std.fmt.parseInt(u8, dayz, 10) catch return false; if (mnum < 1 or mnum > 12 or dnum < 1 or dnum > maxz[mnum - 1]) return false; return leap or mnum != 2 or dnum != 29; }
+pub fn bornOkay(text: []const u8) bool { if (text.len == 10) { if (!digz(text[0..4]) or text[4] != '-' or text[7] != '-') return false; const year = std.fmt.parseInt(u16, text[0..4], 10) catch return false; return dateOkay(text[5..7], text[8..10], std.time.epoch.isLeapYear(year)); } if (text.len == 7) return text[0] == '-' and text[1] == '-' and text[4] == '-' and dateOkay(text[2..4], text[5..7], true); return false; }
+pub fn langOkay(text: []const u8) bool { return text.len == 2 and std.ascii.isLower(text[0]) and std.ascii.isLower(text[1]); }

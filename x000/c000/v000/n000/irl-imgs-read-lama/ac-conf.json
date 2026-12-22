@@ -1,0 +1,1 @@
+{"exec":"llama-b13598/llama-server","modl":"model.gguf","mmpr":"mmproj.gguf","host":"127.0.0.1","port":4008,"ctxz":4096,"thrd":4,"wait":120}

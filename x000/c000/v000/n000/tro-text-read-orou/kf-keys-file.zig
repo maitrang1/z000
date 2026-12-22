@@ -1,0 +1,2 @@
+const std = @import("std"); const Io = std.Io; const conf = @import("cl-conf-load.zig"); const et = @import("et-erro-type.zig");
+pub fn keysFrom(iozz: Io, aren: std.mem.Allocator, dire: []const u8, cfgz: conf.Conf) ![]const u8 { const path = try conf.pathJoin(aren, dire, cfgz.keys); const text = Io.Dir.cwd().readFileAlloc(iozz, path, aren, .limited(512)) catch return et.Fail.KeysMiss; const keyv = std.mem.trim(u8, text, " \t\r\n"); if (keyv.len == 0 or std.mem.indexOfAny(u8, keyv, " \t\r\n") != null) return et.Fail.KeysBadz; return keyv; }

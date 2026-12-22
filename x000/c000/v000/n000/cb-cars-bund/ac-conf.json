@@ -1,0 +1,22 @@
+{
+"data_dirz_path": "",
+"tras_dirz_path": "",
+"sour_path_zalo": "",
+"scan_path_data": "",
+"scan_name_sour": "zalo",
+"runz_gaps_msec": 300000,
+"burs_gaps_msec": 10000,
+"merg_gaps_msec": 60000,
+"smoo_wind_nums": 2,
+"bran_conf_perc": 70,
+"mode_conf_perc": 70,
+"scor_mini_perc": 60,
+"habi_mini_nums": 5,
+"capt_byte_mini": 40,
+"late_gaps_msec": 28800000,
+"scan_back_days": 30,
+"colr_list": [
+{"word":"black","colr":"blac"},{"word":"white","colr":"whit"},{"word":"silver","colr":"silv"},{"word":"gray","colr":"gray"},{"word":"grey","colr":"gray"},{"word":"red","colr":"redz"},{"word":"blue","colr":"blue"},{"word":"green","colr":"gree"},{"word":"yellow","colr":"yell"},{"word":"orange","colr":"oran"},{"word":"brown","colr":"brow"},{"word":"beige","colr":"beig"},{"word":"pink","colr":"pink"},{"word":"purple","colr":"purp"},{"word":"gold","colr":"gold"}
+],
+"nonv_list": ["interior","dashboard","steering","seats","cabin","engine","trunk","cockpit","console","odometer","license plate"]
+}

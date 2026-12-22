@@ -1,0 +1,5 @@
+const std = @import("std");
+pub const Fail = error{ ConfFile, KeysMiss, KeysBadz, AuthFail, RateLimt, ModlGone, HttpFail, ReplBadz };
+pub fn codeFrom(errz: anyerror) u8 { return switch (errz) { error.RateLimt => 4, else => 1 }; }
+pub fn failFrom(stcd: u16) ?Fail { return switch (stcd) { 200 => null, 400, 401, 403 => Fail.AuthFail, 404 => Fail.ModlGone, 429 => Fail.RateLimt, else => Fail.HttpFail }; }
+pub fn hint(name: []const u8) []const u8 { const pair = [_][2][]const u8{ .{ "ConfFile", " - fix ac-conf.json: known keys only, maxt>=1" }, .{ "KeysMiss", " - put your AnyAPI key in the secret dir file named by keys" }, .{ "KeysBadz", " - key file is empty; paste the key on one line" }, .{ "AuthFail", " - key refused or bad request; make a new key in your AnyAPI dashboard" }, .{ "RateLimt", " - free limit hit; wait, then retry" }, .{ "ModlGone", " - run stat, pick a listed id in ac-conf.json" }, .{ "HttpFail", " - no net or bad reply; run stat" }, .{ "ReplBadz", " - reply had no text; try again or raise maxt" } }; for (pair) |item| if (std.mem.eql(u8, item[0], name)) return item[1]; return ""; }

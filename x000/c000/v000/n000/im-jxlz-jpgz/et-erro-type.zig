@@ -1,0 +1,4 @@
+const std = @import("std");
+pub const Fail = error{ ConfFile, ExecMiss, InptBadz, OutpExst, ChilFail, TimeOutz };
+pub fn codeFrom(errz: anyerror) u8 { return switch (errz) { error.ConfFile => 3, error.ExecMiss => 4, error.InptBadz => 2, else => 1 }; }
+pub fn hint(name: []const u8) []const u8 { const pair = [_][2][]const u8{ .{ "ConfFile", " - fix ac-conf.json: known keys only (djxl_path qual_valu time_secs), qual_valu 1-100" }, .{ "ExecMiss", " - djxl not found; put it in n000/ve-vend and check djxl_path" }, .{ "InptBadz", " - input must be a .jxl file or a folder" }, .{ "OutpExst", " - output .jpg exists; never overwritten, move it first" }, .{ "ChilFail", " - djxl failed; the file may be broken" }, .{ "TimeOutz", " - djxl hung; raise time_secs" } }; for (pair) |item| if (std.mem.eql(u8, item[0], name)) return item[1]; return ""; }

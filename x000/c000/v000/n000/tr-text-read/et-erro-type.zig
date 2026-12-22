@@ -1,0 +1,5 @@
+const std = @import("std");
+pub const Fail = error{ ConfFile, StatFile, OnlyMiss, PoolFail, PoolLimt };
+pub fn codeFrom(errz: anyerror) u8 { return switch (errz) { error.ConfFile => 3, error.OnlyMiss => 2, error.PoolLimt => 4, else => 1 }; }
+pub fn hint(name: []const u8) []const u8 { const pair = [_][2][]const u8{ .{ "ConfFile", " - fix ac-conf.json: known keys only, vend_list not empty, wind_type aday|mont|roll" }, .{ "StatFile", " - st-stat-vend.json is broken; move it to E:\\zz-dele-auto and retry" }, .{ "OnlyMiss", " - --only needs a name from vend_list, or loca" }, .{ "PoolFail", " - every vendor failed; run stat --live" }, .{ "PoolLimt", " - every cloud vendor is rate-limited; wait" } }; for (pair) |item| if (std.mem.eql(u8, item[0], name)) return item[1]; return ""; }
+pub fn coolSecs(whyz: []const u8, cool: u32) i64 { const hold = [_][]const u8{ "AuthFail", "ModlGone", "KeysMiss", "KeysBadz", "ExecMiss" }; if (std.mem.eql(u8, whyz, "RateLimt")) return cool; for (hold) |item| { if (std.mem.eql(u8, item, whyz)) return 86400; } return 30; }

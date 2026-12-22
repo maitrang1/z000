@@ -1,0 +1,8 @@
+.{
+.name = .ap_prod,
+.version = "0.1.0",
+.fingerprint = 0x953c037f73e0cf66,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

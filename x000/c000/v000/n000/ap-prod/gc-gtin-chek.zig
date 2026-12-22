@@ -1,0 +1,2 @@
+const std = @import("std");
+pub fn gtinOkay(text: []const u8) bool { if (text.len != 8 and text.len != 12 and text.len != 13 and text.len != 14) return false; var sumz: u32 = 0; var indx: usize = 0; while (indx < text.len - 1) : (indx += 1) { const chrz = text[text.len - 2 - indx]; if (chrz < '0' or chrz > '9') return false; const digz: u32 = chrz - '0'; sumz += if (indx % 2 == 0) digz * 3 else digz; } const lstz = text[text.len - 1]; if (lstz < '0' or lstz > '9') return false; return (10 - sumz % 10) % 10 == lstz - '0'; }

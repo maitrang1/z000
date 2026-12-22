@@ -1,0 +1,8 @@
+.{
+.name = .rr_name_upda,
+.version = "0.1.0",
+.fingerprint = 0xee3a39a5eb767b29,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
