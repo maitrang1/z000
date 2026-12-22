@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>z000 apps</title>
+<link rel="stylesheet" href="tv-them-vars.css">
+<link rel="stylesheet" href="ms-main-styl.css">
+<link rel="stylesheet" href="vs-view-styl.css">
+</head>
+<body class="side-shut">
+<header class="topz-barz">
+<button class="butt-icon" id="menu-butt" title="Toggle app list" aria-label="Toggle app list"><i data-lucide="panel-left"></i></button>
+<a class="logo-mark" href="#home">z000</a>
+<label class="find-wrap"><i data-lucide="search"></i><input id="find-inpu" type="search" placeholder="Search this screen" aria-label="Search"></label>
+<button class="butt-icon" id="undo-butt" title="Undo" aria-label="Undo" disabled><i data-lucide="undo-2"></i></button>
+<button class="butt-icon" id="them-butt" title="Light or dark" aria-label="Light or dark"><i data-lucide="sun-moon"></i></button>
+<details class="menu-wrap"><summary class="butt-icon" title="Settings" aria-label="Settings"><i data-lucide="settings"></i></summary><div class="menu-drop"><div class="menu-rows">Text size<button class="butt-icon" id="font-less" aria-label="Smaller text"><i data-lucide="minus"></i></button><button class="butt-icon" id="font-more" aria-label="Bigger text"><i data-lucide="plus"></i></button></div><button class="butt-soft" id="wipe-butt"><i data-lucide="rotate-ccw"></i>Reset settings</button></div></details>
+</header>
+<div class="page-body">
+<nav class="rail-pane" id="rail-pane" aria-label="Apps"></nav>
+<nav class="side-pane" id="side-pane" aria-label="App list"></nav>
+<div class="grip-barz" id="side-grip" role="separator" aria-label="Resize app list" tabindex="0"></div>
+<main class="main-pane" id="main-pane"></main>
+<div class="grip-barz" id="deta-grip" role="separator" aria-label="Resize details" tabindex="0"></div>
+<aside class="deta-pane" id="deta-pane" aria-label="Details" hidden></aside>
+</div>
+<footer class="foot-barz" id="foot-barz"></footer>
+<div class="toas-note" id="toas-note" role="status" hidden></div>
+<script src="../ve-vend/lucide.min.js"></script>
+<script src="fd-fake-data.js"></script>
+<script src="uc-user-conf.js"></script>
+<script src="cv-core-view.js"></script>
+<script src="av-apps-view.js"></script>
+<script src="sv-side-view.js"></script>
+<script src="ev-edit-view.js"></script>
+<script src="ms-main-star.js"></script>
+</body>
+</html>

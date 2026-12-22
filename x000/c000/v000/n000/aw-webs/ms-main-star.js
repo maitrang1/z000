@@ -1,0 +1,19 @@
+'use strict';
+function readHash(){const hash=location.hash.slice(1);const [name,part]=hash.split('/');const apps=FAKE_APPS.find(item=>item.name===name)||null;Object.assign(viewStat,{apps,tabl:apps&&(apps.tabl.find(item=>item.name===part)||apps.tabl[0])||null,page:0,find:'',pick:null,menu:false});setzConf({last:apps?hash:'home',rece:apps?[apps.name,...userConf.rece.filter(item=>item!==apps.name)].slice(0,4):userConf.rece});findElem('find-inpu').value='';findElem('side-pane').classList.remove('open-side');drawSide();drawMain();drawDeta();}
+const slimView=()=>matchMedia('(max-width:900px)').matches;
+findElem('find-inpu').addEventListener('input',evnt=>{viewStat.find=evnt.target.value;viewStat.page=0;drawMain();});
+findElem('menu-butt').addEventListener('click',()=>slimView()?findElem('side-pane').classList.toggle('open-side'):setzConf({side:!userConf.side}));
+findElem('them-butt').addEventListener('click',()=>setzConf({them:document.documentElement.dataset.them==='dark'?'light':'dark'}));
+findElem('font-less').addEventListener('click',()=>setzConf({font:Math.max(11,userConf.font-1)}));
+findElem('font-more').addEventListener('click',()=>setzConf({font:Math.min(18,userConf.font+1)}));
+findElem('wipe-butt').addEventListener('click',wipeConf);
+findElem('undo-butt').addEventListener('click',undoLast);
+addEventListener('keydown',evnt=>{if(evnt.key==='Escape'&&viewStat.pick)shutDeta();});
+addEventListener('click',evnt=>{for(const menu of document.querySelectorAll('.menu-wrap[open]'))if(evnt.target.isConnected&&!menu.contains(evnt.target))menu.open=false;});
+addEventListener('hashchange',readHash);
+initGrip('side-grip','sidw',1,140,360);
+initGrip('deta-grip','detw',-1,240,560);
+applConf();
+if(!location.hash&&userConf.last)history.replaceState(null,'','#'+userConf.last);
+readHash();
+drawIcon();
