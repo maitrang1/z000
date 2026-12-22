@@ -1,4 +1,4 @@
-//! ks-slot-jump N: focus the Nth pinned dock app (again = its next window), or open it.
+//! ks-slot-jump N: focus the Nth pinned dock app on this screen (again = its next window), or open it here.
 //! Order comes from the docklike `pinned=` line, so re-pinning re-maps Alt+N.
 const std = @import("std");
 
@@ -35,7 +35,6 @@ extern fn fread(buf: [*]u8, size: usize, n: usize, f: *File) usize;
 extern fn fclose(f: *File) c_int;
 extern fn getenv(name: [*:0]const u8) ?[*:0]const u8;
 extern fn setsid() c_int;
-extern fn usleep(us: c_uint) c_int;
 extern fn execl(path: [*:0]const u8, arg0: [*:0]const u8, ...) c_int;
 
 /// A window can close between listing and reading it: ignore, don't die.
@@ -123,6 +122,12 @@ fn pick(matches: []const Window, active: Window) usize {
     return 0;
 }
 
+/// Screens stay independent: only windows on the current one (or sticky) count.
+fn onScreen(desk: []const c_ulong, here: []const c_ulong) bool {
+    if (desk.len == 0 or here.len == 0) return true;
+    return desk[0] == here[0] or desk[0] == 0xFFFFFFFF;
+}
+
 fn send(d: *Display, w: Window, name: [*:0]const u8, first: c_long) void {
     const root = XDefaultRootWindow(d);
     var ev: Event = .{ .pad = @splat(0) };
@@ -135,31 +140,19 @@ fn focus(d: *Display, class: []const u8) bool {
     const root = XDefaultRootWindow(d);
     var all: [512]c_ulong = undefined;
     var matches: [512]c_ulong = undefined;
+    var one: [1]c_ulong = undefined;
+    var cur: [1]c_ulong = undefined;
+    const here = prop(d, root, "_NET_CURRENT_DESKTOP", &cur);
     var n: usize = 0;
     for (prop(d, root, "_NET_CLIENT_LIST", &all)) |w| {
-        if (hasClass(d, w, class)) {
+        if (hasClass(d, w, class) and onScreen(prop(d, w, "_NET_WM_DESKTOP", &one), here)) {
             matches[n] = w;
             n += 1;
         }
     }
     if (n == 0) return false;
-    var one: [1]c_ulong = undefined;
     const act = prop(d, root, "_NET_ACTIVE_WINDOW", &one);
-    const w = matches[pick(matches[0..n], if (act.len > 0) act[0] else 0)];
-    const desk = prop(d, w, "_NET_WM_DESKTOP", &one);
-    // 0xFFFFFFFF = sticky window, on every screen already
-    var cur: [1]c_ulong = undefined;
-    const here = prop(d, root, "_NET_CURRENT_DESKTOP", &cur);
-    // 0xFFFFFFFF = sticky window, on every screen already
-    const move = desk.len > 0 and desk[0] < 64 and here.len > 0 and desk[0] != here[0];
-    if (move) send(d, root, "_NET_CURRENT_DESKTOP", @intCast(desk[0]));
-    send(d, w, "_NET_ACTIVE_WINDOW", 2);
-    if (move) {
-        // Sloppy focus hands the new screen to the window under the mouse: ask again after that.
-        _ = XSync(d, 0);
-        _ = usleep(80_000);
-        send(d, w, "_NET_ACTIVE_WINDOW", 2);
-    }
+    send(d, matches[pick(matches[0..n], if (act.len > 0) act[0] else 0)], "_NET_ACTIVE_WINDOW", 2);
     return true;
 }
 
@@ -202,7 +195,10 @@ fn fail(msg: [*:0]const u8) u8 {
     return 1;
 }
 
-test "nth, value, command, pick" {
+test "nth, value, command, pick, onScreen" {
+    try std.testing.expect(onScreen(&.{2}, &.{2}));
+    try std.testing.expect(onScreen(&.{0xFFFFFFFF}, &.{2}));
+    try std.testing.expect(!onScreen(&.{1}, &.{2}));
     const rc = "[user]\npinned=a;b;c;\n";
     try std.testing.expectEqualStrings("b", nth(value(rc, "pinned=").?, 2).?);
     try std.testing.expect(nth("a;b;", 3) == null);
