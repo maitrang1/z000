@@ -1,0 +1,8 @@
+.{
+.name = .fb_frie_addz,
+.version = "0.1.0",
+.fingerprint = 0xbc4099a6a7dd5795,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
