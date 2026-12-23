@@ -1,0 +1,19 @@
+{
+"data_dirz_path": "",
+"brow_exec_path": "",
+"brow_head_mode": false,
+"brow_time_secs": 60,
+"logi_wait_secs": 300,
+"base_page_urlz": "https://www.facebook.com",
+"path_requ_page": "/friends/requests",
+"path_sugg_page": "/friends/suggestions",
+"acce_caps_nums": 100,
+"send_caps_nums": 100,
+"acce_gaps_secs": [20, 60],
+"send_gaps_secs": [40, 120],
+"rest_hour_nums": 24,
+"time_zone_hour": 7,
+"acce_labl_list": ["Confirm", "Xác nhận"],
+"send_labl_list": ["Add friend", "Thêm bạn bè", "Thêm bạn"],
+"halt_word_list": ["temporarily blocked", "temporarily restricted", "you can't use this feature", "we limit how often", "security check", "captcha", "friend limit", "bạn tạm thời bị chặn", "bạn hiện không dùng được tính năng này", "kiểm tra bảo mật", "giới hạn bạn bè"]
+}
