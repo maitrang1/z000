@@ -1,0 +1,8 @@
+.{
+.name = .fb_prof_post,
+.version = "0.1.0",
+.fingerprint = 0x80159343fccf37f8,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
