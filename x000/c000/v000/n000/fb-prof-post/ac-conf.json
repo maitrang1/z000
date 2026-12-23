@@ -5,18 +5,20 @@
 "phot_maxz_nums": 20,
 "post_caps_nums": [2, 6],
 "time_zone_hour": 7,
+"post_gaps_mins": [120, 240],
+"post_hour_nums": [7, 22],
 "prof_dirz_path": "prof",
 "wind_size_nums": [400, 1200],
 "zoom_perc_nums": 80,
 "labl_list": {
-"odoz": ["Odo", "Số km", "Đã đi", "Lăn bánh", "Chạy được", "ODO thực"],
+"odoz": ["Odo", "Số km", "Đã đi", "Lăn bánh", "Chạy được", "Odo thực"],
 "colr": ["Màu", "Màu xe", "Màu sơn", "Ngoại thất"],
 "gear": ["Số", "Hộp số"],
 "fuel": ["Nhiên liệu", "Động cơ", "Loại máy", "Chạy"],
 "seat": ["Số chỗ"],
 "ownr": ["Số chủ", "Đời chủ", "Qua", "Chủ sử dụng"],
-"pric": ["Giá", "Giá bán", "Giá chào", "Chỉ", "Giá xe"],
+"pric": ["Giá", "Giá bán", "Giá chào", "Chỉ", "Giá xe", "Giá chỉ", "Giá chào bán", "Giá bán xe", "Giá đẹp", "Giá tốt", "Giá yêu thương", "Giá hợp lý", "Giá mềm", "Giá ra đi", "Giá bán nhanh", "Giá xe bán", "Mức giá", "Giá tiền", "Chào bán", "Chào giá", "Price"],
 "view": ["Xem xe", "Xem xe tại", "Xem xe ở", "Xem trực tiếp tại", "Xem thực tế tại", "Xem & lái thử tại", "Lái thử tại", "Test xe tại", "Test drive tại", "Check xe tại", "Check var tại", "Xe đang ở", "Xe hiện ở", "Xe đậu tại", "Xe nằm ở", "Xe có sẵn tại", "Sẵn xe tại", "Qua xem tại", "Mời qua xem tại", "Ghé xem tại", "Hẹn xem tại", "Địa chỉ xem xe", "Địa điểm xem xe", "Khu vực xem xe", "Khu vực", "Vị trí", "Location", "Địa chỉ", "View xe tại", "Xe ở"],
-"call": ["Liên hệ", "LH", "Liên hệ ngay", "Liên hệ em", "Gọi", "Gọi ngay", "Gọi em", "Alo", "Alo em", "Alo ngay", "Call", "Call em", "Call/Zalo", "Gọi/Zalo", "Alo/Zalo", "LH/Zalo", "Zalo", "Zalo em", "Nhắn Zalo", "Add Zalo", "Kết bạn Zalo", "Chat Zalo", "Hotline", "Hotline/Zalo", "Phone", "Phone/Zalo", "SĐT", "SĐT/Zalo", "Số em", "Contact", "Contact/Zalo", "Cần xem xe gọi"]
+"call": ["Liên hệ", "Liên hệ ngay", "Liên hệ em", "Gọi ngay", "Gọi em", "Alo em", "Alo ngay", "Call em", "Call/Zalo", "Gọi/Zalo", "Alo/Zalo", "LH/Zalo", "Zalo em", "Nhắn Zalo", "Add Zalo", "Kết bạn Zalo", "Chat Zalo", "Hotline", "Hotline/Zalo", "Phone/Zalo", "SĐT/Zalo", "Số SĐT", "Contact", "Contact/Zalo"]
 }
 }
