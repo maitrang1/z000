@@ -3,5 +3,9 @@
 "join_gaps_secs": [120, 300],
 "memb_mini_nums": 1000,
 "brow_head_mode": false,
+"brow_wind_widt": 400,
+"brow_wind_high": 1200,
+"brow_wind_scal": 0.8,
+"brow_wind_left": 0,
 "prof_dirz_path": "../fb-frie-addz/prof"
 }
