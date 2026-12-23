@@ -1,6 +1,6 @@
 const std = @import("std"); const sqlw = @import("sw-sqli-wrap.zig"); const rank = @import("gt-grou-tier.zig");
 const MIGR = [_][:0]const u8{"CREATE TABLE grou(slug TEXT PRIMARY KEY,name TEXT NOT NULL,city INTEGER NOT NULL,term TEXT NOT NULL,memb INTEGER NOT NULL,ppdc INTEGER NOT NULL,stat TEXT NOT NULL DEFAULT 'newz',time INTEGER NOT NULL);CREATE TABLE evnt(iden INTEGER PRIMARY KEY,kind TEXT NOT NULL,name TEXT NOT NULL,dayz INTEGER NOT NULL,time INTEGER NOT NULL);CREATE INDEX evnt_dayz ON evnt(kind,dayz);CREATE TABLE halt(time INTEGER NOT NULL,whyz TEXT NOT NULL);CREATE TABLE meta(name TEXT PRIMARY KEY,valu INTEGER NOT NULL);", "ALTER TABLE grou ADD COLUMN tier INTEGER NOT NULL DEFAULT 0;" };
-const RANK = " FROM grou g WHERE stat='newz' ORDER BY tier DESC,(SELECT COUNT(*) FROM grou d WHERE d.city=g.city AND d.stat IN('sent','skip','miss','tapz')),city,memb*(100+MIN(ppdc,5000)/10) DESC";
+const RANK = " FROM grou g WHERE stat='newz' ORDER BY tier DESC,(SELECT COUNT(*) FROM grou e WHERE e.term=g.term AND e.stat IN('sent','skip','miss','tapz')),(SELECT COUNT(*) FROM grou d WHERE d.city=g.city AND d.stat IN('sent','skip','miss','tapz')),city,memb*(100+MIN(ppdc,5000)/10) DESC";
 pub const Grou = struct { slug: []const u8, name: []const u8, city: i64, memb: i64, ppdc: i64, tier: i64 = 0 };
 pub const Stor = struct { dbzz: sqlw.Dbzz,
 pub fn open(allo: std.mem.Allocator, path: [:0]const u8) !Stor { var dbzz = try sqlw.Dbzz.open(path); errdefer dbzz.close(); try dbzz.migr(allo, &MIGR); return .{ .dbzz = dbzz }; }
