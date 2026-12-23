@@ -27,18 +27,18 @@
 "safe_digi_mini": 12,
 "safe_keys_list": ["căn cước", "can cuoc", "cccd", "cmnd", "chứng minh nhân dân", "giấy chứng nhận", "giay chung nhan", "đăng ký xe", "dang ky xe", "đăng kiểm", "dang kiem", "cà vẹt", "ca vet", "cộng hòa xã hội", "cong hoa xa hoi", "giấy phép lái xe", "chủ sở hữu", "sao kê", "giao dịch thành công", "chuyển thành công", "chuyển tiền thành công", "tên chủ xe", "owner's full name", "giấy đăng ký"],
 "exte_list": [
-{"kind":"inte","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
-{"kind":"stat","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
-{"kind":"spam","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
-{"kind":"repl","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
-{"kind":"lang","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
-{"kind":"pric","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
-{"kind":"prod","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":"used cars in Vietnam"},
-{"kind":"addr","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
-{"kind":"topi","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
-{"kind":"mood","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
-{"kind":"sums","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
-{"kind":"ocrz","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/ir-imgs-ocre/zig-out/bin/ir-imgs-ocre"],"hint":""},
-{"kind":"phot","exec":"/home/de01/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","/home/de01/z000/x000/c000/v000/n000/ir-imgs-read/zig-out/bin/ir-imgs-read"],"hint":"used cars in Vietnam"}
+{"kind":"inte","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
+{"kind":"stat","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
+{"kind":"spam","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
+{"kind":"repl","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
+{"kind":"lang","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
+{"kind":"pric","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
+{"kind":"prod","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":"used cars in Vietnam"},
+{"kind":"addr","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
+{"kind":"topi","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
+{"kind":"mood","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
+{"kind":"sums","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/tr-text-read/zig-out/bin/tr-text-read"],"hint":""},
+{"kind":"ocrz","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/ir-imgs-ocre/zig-out/bin/ir-imgs-ocre"],"hint":""},
+{"kind":"phot","exec":"~/z000/x000/c000/v000/n000/cs-cont-scan/zig-out/bin/cs-cont-scan","args":["brid","~/z000/x000/c000/v000/n000/ir-imgs-read/zig-out/bin/ir-imgs-read"],"hint":"used cars in Vietnam"}
 ]
 }
