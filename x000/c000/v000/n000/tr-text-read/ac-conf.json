@@ -1,6 +1,6 @@
-{"time_secs":120,"loca_path":"/home/de01/z000/x000/c000/v000/n000/trl-text-read-lama/zig-out/bin/trl-text-read-lama","vend_list":[
-{"name":"groq","exec_path":"/home/de01/z000/x000/c000/v000/n000/trg-text-read-groq/zig-out/bin/trg-text-read-groq","modl_name":"gpt-oss-120b","limt_coun":100,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-18"},
-{"name":"orou","exec_path":"/home/de01/z000/x000/c000/v000/n000/tro-text-read-orou/zig-out/bin/tro-text-read-orou","modl_name":"openrouter/free","limt_coun":50,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-19"},
-{"name":"anya","exec_path":"/home/de01/z000/x000/c000/v000/n000/tra-text-read-anya/zig-out/bin/tra-text-read-anya","modl_name":"google/gemini-2.5-flash-lite","limt_coun":200,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-19"},
-{"name":"mist","exec_path":"/home/de01/z000/x000/c000/v000/n000/trm-text-read-mist/zig-out/bin/trm-text-read-mist","modl_name":"mistral-small-latest","limt_coun":0,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-19"},
-{"name":"gemi","exec_path":"/home/de01/z000/x000/c000/v000/n000/tre-text-read-gemi/zig-out/bin/tre-text-read-gemi","modl_name":"gemini-3.5-flash-lite","limt_coun":500,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-18"}]}
+{"time_secs":120,"loca_path":"../trl-text-read-lama/zig-out/bin/trl-text-read-lama","vend_list":[
+{"name":"groq","exec_path":"../trg-text-read-groq/zig-out/bin/trg-text-read-groq","modl_name":"gpt-oss-120b","limt_coun":100,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-18"},
+{"name":"orou","exec_path":"../tro-text-read-orou/zig-out/bin/tro-text-read-orou","modl_name":"openrouter/free","limt_coun":50,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-19"},
+{"name":"anya","exec_path":"../tra-text-read-anya/zig-out/bin/tra-text-read-anya","modl_name":"google/gemini-2.5-flash-lite","limt_coun":200,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-19"},
+{"name":"mist","exec_path":"../trm-text-read-mist/zig-out/bin/trm-text-read-mist","modl_name":"mistral-small-latest","limt_coun":0,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-19"},
+{"name":"gemi","exec_path":"../tre-text-read-gemi/zig-out/bin/tre-text-read-gemi","modl_name":"gemini-3.5-flash-lite","limt_coun":500,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-18"}]}

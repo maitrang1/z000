@@ -1,3 +1,3 @@
-{"time_secs":180,"loca_path":"/home/de01/z000/x000/c000/v000/n000/iro-imgs-loca-ocre/zig-out/bin/iro-imgs-loca-ocre","vend_list":[
-{"name":"gcvi","exec_path":"/home/de01/z000/x000/c000/v000/n000/irg-imgs-read-gcvi/zig-out/bin/irg-imgs-read-gcvi","limt_coun":900,"wind_type":"mont","cool_secs":300,"chck_date":"2026-12-18"},
-{"name":"ocrs","exec_path":"/home/de01/z000/x000/c000/v000/n000/iro-imgs-read-ocrs/zig-out/bin/iro-imgs-read-ocrs","limt_coun":500,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-18"}]}
+{"time_secs":180,"loca_path":"../iro-imgs-loca-ocre/zig-out/bin/iro-imgs-loca-ocre","vend_list":[
+{"name":"gcvi","exec_path":"../irg-imgs-read-gcvi/zig-out/bin/irg-imgs-read-gcvi","limt_coun":900,"wind_type":"mont","cool_secs":300,"chck_date":"2026-12-18"},
+{"name":"ocrs","exec_path":"../iro-imgs-read-ocrs/zig-out/bin/iro-imgs-read-ocrs","limt_coun":500,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-18"}]}
