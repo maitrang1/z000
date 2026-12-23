@@ -13,6 +13,7 @@ pub fn haltSeen(self: *Sess, aren: std.mem.Allocator, words: []const []const u8,
 pub fn card(self: *Sess, aren: std.mem.Allocator, carz: []const []const u8, deny: []const []const u8) ![]const Card { return readJson([]const Card, aren, try self.callWith(aren, jsnz.CARD, .{ carz, deny })); }
 pub fn find(self: *Sess, aren: std.mem.Allocator, labs: []const []const u8, indl: bool) !Spot { return readJson(Spot, aren, try self.callWith(aren, jsnz.BTNZ, .{ labs, indl })); }
 pub fn have(self: *Sess, aren: std.mem.Allocator, labs: []const []const u8) !bool { return std.mem.eql(u8, try self.callWith(aren, jsnz.HAVE, .{labs}), "true"); }
+pub fn dlgz(self: *Sess, aren: std.mem.Allocator) ![]const u8 { return self.evalz(aren, jsnz.DLGZ); }
 pub fn spot(self: *Sess, aren: std.mem.Allocator, key: []const u8) !Spot { return readJson(Spot, aren, try self.callWith(aren, jsnz.SPOT, .{key})); }
 pub fn ques(self: *Sess, aren: std.mem.Allocator) ![]const Ques { return readJson([]const Ques, aren, try self.evalz(aren, jsnz.QUES)); }
 pub fn tapz(self: *Sess, aren: std.mem.Allocator, at: Spot) !void { const kinds = [_][]const u8{ "mouseMoved", "mousePressed", "mouseReleased" }; for (kinds) |kind| { const parz = try std.fmt.allocPrint(aren, "{{\"type\":\"{s}\",\"x\":{d},\"y\":{d},\"button\":\"left\",\"clickCount\":1}}", .{ kind, at.xpos, at.ypos }); _ = try self.conn.callJson(aren, "Input.dispatchMouseEvent", parz, 15000); } }
