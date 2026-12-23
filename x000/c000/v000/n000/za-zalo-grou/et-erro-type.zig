@@ -15,7 +15,7 @@ error.LaunTime => .{ .what = "browser start timeout", .whyz = "no debug port fil
 error.TimeLate => .{ .what = "timeout", .whyz = "no answer in time", .fixz = "retry later" },
 error.BridNone => .{ .what = "data layer not found", .whyz = "Zalo Web changed: a needed internal module is missing", .fixz = "run: za-zalo-grou prob --live and report the missing names" },
 error.RecoFail => .{ .what = "bad record", .whyz = "the page returned data in an unknown shape", .fixz = "run: za-zalo-grou prob --live" },
-error.JsonFail => .{ .what = "ag-grou.json not valid", .whyz = "the file has a JSON mistake, so the refresh stopped to keep your addr values", .fixz = "repair the file or move it aside, then run: za-zalo-grou json" },
+error.JsonFail => .{ .what = "ag-grou.json not valid", .whyz = "the file has a JSON mistake, so the refresh stopped to keep your loca/addr values", .fixz = "repair the file or move it aside, then run: za-zalo-grou json" },
 error.LinkDead => .{ .what = "media link dead", .whyz = "the server refused the link (expired or removed)", .fixz = "none: the file is marked dead" },
 error.CapsFull => .{ .what = "daily cap reached", .whyz = "medi_caps_byte bytes were downloaded today", .fixz = "run pull again tomorrow or raise the cap" },
 error.GrouNone => .{ .what = "no group picked", .whyz = "nothing to do", .fixz = "run: za-zalo-grou grou --live, then pick <iden>" },
