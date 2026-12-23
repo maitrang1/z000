@@ -29,7 +29,7 @@ svg.lucide{width:15px;height:15px;flex:none}
 .side-item[aria-current]{background:var(--tone-soft);color:var(--tone-main)}
 .side-head{padding:var(--gapz-main) var(--gapz-main) var(--gapz-mini);font-size:var(--font-mini);font-weight:700;text-transform:uppercase;color:var(--text-mute)}
 .side-shut .side-pane{display:none}
-.main-pane{flex:1;min-width:0;display:flex;flex-direction:column;container-type:inline-size}
+.main-pane{flex:1;min-width:0;display:flex;flex-direction:column}
 .deta-pane{width:var(--deta-wide);flex:none;overflow:auto;background:var(--back-card);border-left:1px solid var(--line-main)}
 .foot-barz{display:flex;align-items:center;gap:var(--gapz-main);flex:none;height:20px;padding:0 var(--gapz-main);overflow:hidden;white-space:nowrap;border-top:1px solid var(--line-main);background:var(--back-card);font:var(--font-mini) monospace;color:var(--text-mute)}
 .foot-barz span{display:inline-flex;align-items:center;gap:3px}
