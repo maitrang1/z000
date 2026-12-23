@@ -1,0 +1,8 @@
+.{
+.name = .cd_cars_data,
+.version = "0.1.0",
+.fingerprint = 0x351197a4a8a3b0fb,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
