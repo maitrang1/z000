@@ -1,0 +1,7 @@
+{
+"join_caps_nums": 50,
+"join_gaps_secs": [120, 300],
+"memb_mini_nums": 1000,
+"brow_head_mode": false,
+"prof_dirz_path": "../fb-frie-addz/prof"
+}
