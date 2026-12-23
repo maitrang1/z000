@@ -3,7 +3,7 @@
 "dflt_loca": "Hà Nội",
 "wind_hour_nums": 24,
 "phot_maxz_nums": 20,
-"post_caps_nums": 10,
+"post_caps_nums": 20,
 "prof_dirz_path": "../fb-frie-addz/prof",
 "labl_list": {
 "odoz": ["Odo", "Số km", "Đã đi", "Lăn bánh", "Chạy được", "ODO thực"],
