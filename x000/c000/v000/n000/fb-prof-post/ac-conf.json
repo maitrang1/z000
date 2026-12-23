@@ -5,7 +5,7 @@
 "phot_maxz_nums": 20,
 "post_caps_nums": [2, 6],
 "time_zone_hour": 7,
-"prof_dirz_path": "../fb-frie-addz/prof",
+"prof_dirz_path": "prof",
 "wind_size_nums": [400, 1200],
 "zoom_perc_nums": 80,
 "labl_list": {
