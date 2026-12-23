@@ -10,7 +10,7 @@ pub fn evalz(self: *Sess, aren: std.mem.Allocator, expr: []const u8) ![]const u8
 fn callWith(self: *Sess, aren: std.mem.Allocator, func: []const u8, args: anytype) ![]const u8 { const json = try std.json.Stringify.valueAlloc(aren, args, .{}); return self.evalz(aren, try std.fmt.allocPrint(aren, "{s}(...{s})", .{ func, json })); }
 fn readJson(comptime Type: type, aren: std.mem.Allocator, text: []const u8) !Type { return std.json.parseFromSliceLeaky(Type, aren, text, .{ .allocate = .alloc_always }) catch error.PageDrif; }
 pub fn haltSeen(self: *Sess, aren: std.mem.Allocator, words: []const []const u8, wide: bool) ![]const u8 { return self.callWith(aren, jsnz.HALT, .{ words, wide }); }
-pub fn card(self: *Sess, aren: std.mem.Allocator, carz: []const []const u8, deny: []const []const u8) ![]const Card { return readJson([]const Card, aren, try self.callWith(aren, jsnz.CARD, .{ carz, deny })); }
+pub fn card(self: *Sess, aren: std.mem.Allocator, carz: []const []const u8, deny: []const []const u8, admt: []const []const u8) ![]const Card { return readJson([]const Card, aren, try self.callWith(aren, jsnz.CARD, .{ carz, deny, admt })); }
 pub fn find(self: *Sess, aren: std.mem.Allocator, labs: []const []const u8, indl: bool) !Spot { return readJson(Spot, aren, try self.callWith(aren, jsnz.BTNZ, .{ labs, indl })); }
 pub fn have(self: *Sess, aren: std.mem.Allocator, labs: []const []const u8) !bool { return std.mem.eql(u8, try self.callWith(aren, jsnz.HAVE, .{labs}), "true"); }
 pub fn dlgz(self: *Sess, aren: std.mem.Allocator) ![]const u8 { return self.evalz(aren, jsnz.DLGZ); }
