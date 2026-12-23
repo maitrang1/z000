@@ -10,6 +10,7 @@
 "base_page_urlz": "https://www.facebook.com",
 "path_requ_page": "/friends/requests",
 "path_sugg_page": "/friends/suggestions",
+"path_inbx_page": "/marketplace/inbox",
 "acce_caps_nums": 200,
 "send_caps_nums": 200,
 "acce_gaps_secs": [20, 60],
