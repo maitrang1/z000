@@ -1,0 +1,11 @@
+const std = @import("std");
+const Colr = struct { word: []const u8, indx: usize };
+const VALU = [_][]const u8{ "trắng", "đen", "đỏ", "xám", "bạc", "xanh", "vàng", "nâu", "cam", "hồng" };
+const COLR = [_]Colr{ .{ .word = "white", .indx = 0 }, .{ .word = "black", .indx = 1 }, .{ .word = "red", .indx = 2 }, .{ .word = "gray", .indx = 3 }, .{ .word = "grey", .indx = 3 }, .{ .word = "silver", .indx = 4 }, .{ .word = "blue", .indx = 5 }, .{ .word = "green", .indx = 5 }, .{ .word = "yellow", .indx = 6 }, .{ .word = "brown", .indx = 7 }, .{ .word = "orange", .indx = 8 }, .{ .word = "pink", .indx = 9 } };
+const NOUN = [_][]const u8{ "suv", "car", "sedan", "hatchback", "crossover", "pickup", "truck", "mpv", "vehicle", "vinfast", "toyota", "hyundai", "ford", "kia", "mazda", "honda" };
+const SKIP = [_][]const u8{ "interior", "seat", "dashboard", "steering", "trunk", "cabin" };
+fn colrIndx(word: []const u8) ?usize { for (COLR) |colr| if (std.ascii.eqlIgnoreCase(word, colr.word)) return colr.indx; return null; }
+fn nounNear(rest: []const u8) bool { var toks = std.mem.tokenizeAny(u8, rest, " -,."); var cntz: u32 = 0; while (toks.next()) |word| { for (NOUN) |noun| if (std.ascii.eqlIgnoreCase(word, noun)) return true; cntz += 1; if (cntz == 4) break; } return false; }
+fn lineColr(line: []const u8) ?usize { for (SKIP) |word| if (std.ascii.findIgnoreCase(line, word) != null) return null; var toks = std.mem.tokenizeAny(u8, line, " -,."); while (toks.next()) |word| if (colrIndx(word)) |indx| if (nounNear(toks.rest())) return indx; return null; }
+pub fn find(capt: []const u8) []const u8 { var cnts = @as([VALU.len]u32, @splat(0)); var totl: u32 = 0; var lins = std.mem.splitScalar(u8, capt, '\n'); while (lins.next()) |line| if (lineColr(line)) |indx| { cnts[indx] += 1; totl += 1; }; if (totl < 2) return ""; for (cnts, VALU) |cntz, valu| if (cntz * 3 >= totl * 2) return valu; return ""; }
+test "vote" { try std.testing.expectEqualStrings("trắng", find("A white VinFast VF3 electric SUV.\nThe white compact crossover parked.\nA black car in a garage.")); try std.testing.expectEqualStrings("", find("A white SUV.")); try std.testing.expectEqualStrings("", find("A white SUV.\nA black sedan.")); try std.testing.expectEqualStrings("", find("Black leather car seats.\nThe black car interior.")); }
