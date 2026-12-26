@@ -13,7 +13,7 @@
 "runz_hour_nums": 48,
 "runz_maxz_nums": 8000,
 "runz_time_secs": 300,
-"sync_wait_secs": 10,
+"sync_wait_secs": 30,
 "halt_word_list": ["bị khóa", "khóa tạm thời", "CAPTCHA"],
 "away_word_list": ["đăng nhập ở nơi khác", "logged in elsewhere", "Zalo trên một Tab khác"]
 }
