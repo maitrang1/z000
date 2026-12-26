@@ -13,6 +13,7 @@ error.PageDrif => .{ .code = 3, .what = "page changed", .fixz = "run: uf-user-fa
 error.HaltFile => .{ .code = 4, .what = "halt.txt present in a Facebook app data dir", .fixz = "owner checks the account, then moves it" },
 error.Halt => .{ .code = 4, .what = "checkpoint, captcha or block seen, halt.txt written", .fixz = "owner checks the account, then moves it" },
 error.Busy => .{ .code = 4, .what = "browser profile in use", .fixz = "run again later" },
+error.NeedPinz => .{ .code = 4, .what = "chat PIN not typed in time", .fixz = "run: uf-user-face logi --live" },
 error.NeedLogi => .{ .code = 4, .what = "not logged in", .fixz = "run: uf-user-face logi --live" },
 else => .{ .code = 1, .what = "failed", .fixz = "run again, read the log" } }; }
 pub fn main(init: std.process.Init) void { logz.begn(init.io); var cmdz: []const u8 = ""; const code: u8 = blok: { const allo = init.arena.allocator(); const argv = init.minimal.args.toSlice(allo) catch break :blok 1; var list: std.ArrayList([]const u8) = .empty; for (argv[1..]) |item| { list.append(allo, item) catch break :blok 1; if (std.mem.eql(u8, item, "runz")) cmdz = "runz"; } break :blok (if (argsPars(list.items)) |args| rout(init, args) else |erro| erro) catch |erro| { const fail = failKind(erro); logz.logz("main", .erro, fail.what, @errorName(erro), fail.fixz); if (std.mem.eql(u8, cmdz, "runz")) emit(init, .{ .okay = false, .warn = fail.what }) catch {}; break :blok fail.code; }; }; std.process.exit(code); }

@@ -25,6 +25,9 @@ const bold=link.querySelector('strong');
 rowz.push({link:link.href,line,bold:bold?bold.innerText.trim():''})}
 return JSON.stringify({okay:true,text:lowz(root.innerText).slice(0,600),rowz})}
 const wait=node=>[...node.querySelectorAll('[role="status"][aria-label]')].some(item=>/^(loading|đang tải)/.test(lowz(item.getAttribute('aria-label')))&&item.getBoundingClientRect().height>0);
+if(mode==='pinz'){
+const text=lowz(document.body.innerText);
+return argz.find(word=>text.includes(lowz(word)))||''}
 if(mode==='load'){
 const grid=document.querySelector('[role="grid"]');
 return grid&&!wait(grid)?'done':''}

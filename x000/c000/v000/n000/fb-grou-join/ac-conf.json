@@ -1,5 +1,5 @@
 {
-"join_caps_nums": 10,
+"join_caps_nums": 2,
 "acti_hour_list": [7, 22],
 "join_gaps_secs": [120, 300],
 "memb_mini_nums": 1000,
@@ -8,5 +8,5 @@
 "brow_wind_high": 1200,
 "brow_wind_scal": 0.8,
 "brow_wind_left": 0,
-"prof_dirz_path": "../fb-frie-addz/prof"
+"prof_dirz_path": "../uf-user-face/prof"
 }

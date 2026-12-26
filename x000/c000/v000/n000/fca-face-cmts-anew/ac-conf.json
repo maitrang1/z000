@@ -12,7 +12,7 @@
 "keep_days_nums": 30,
 "wind_size_nums": [400, 1200],
 "zoom_perc_nums": 80,
-"prof_dirz_path": "../fb-frie-addz/prof",
+"prof_dirz_path": "../uf-user-face/prof",
 "sour_dirz_path": "../fb-grou-post",
 "mean_exec_path": "../tm-text-mean/zig-out/bin/tm-text-mean",
 "mean_time_secs": 150,

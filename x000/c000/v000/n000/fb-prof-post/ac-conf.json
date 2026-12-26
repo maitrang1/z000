@@ -7,7 +7,7 @@
 "time_zone_hour": 7,
 "post_gaps_mins": [120, 240],
 "post_hour_nums": [7, 22],
-"prof_dirz_path": "prof",
+"prof_dirz_path": "../uf-user-face/prof",
 "wind_size_nums": [400, 1200],
 "zoom_perc_nums": 80,
 "labl_list": {
