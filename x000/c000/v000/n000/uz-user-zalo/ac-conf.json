@@ -11,7 +11,7 @@
 "zalo_page_urlz": "https://chat.zalo.me/",
 "logi_wait_secs": 300,
 "runz_hour_nums": 48,
-"runz_maxz_nums": 500,
+"runz_maxz_nums": 8000,
 "runz_time_secs": 300,
 "sync_wait_secs": 10,
 "halt_word_list": ["bị khóa", "khóa tạm thời", "CAPTCHA"],
