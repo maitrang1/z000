@@ -1,0 +1,7 @@
+const std = @import("std"); const Io = std.Io; const erro = @import("et-erro-type.zig");
+pub const Outc = struct { code: u8, outz: []const u8, errz: []const u8 };
+pub fn callChil(iozz: Io, aren: std.mem.Allocator, argv: []const []const u8, secs: u32) !Outc { const tmot = (Io.Timeout{ .duration = .{ .raw = .fromSeconds(secs), .clock = .awake } }).toDeadline(iozz); var chld = try std.process.spawn(iozz, .{ .argv = argv, .stdin = .ignore, .stdout = .pipe, .stderr = .pipe, .create_no_window = true }); var mrbf: Io.File.MultiReader.Buffer(2) = undefined; var mrdr: Io.File.MultiReader = undefined; var donz = false;
+mrdr.init(aren, iozz, mrbf.toStreams(), &.{ chld.stdout.?, chld.stderr.? }); defer mrdr.deinit(); defer if (!donz) chld.kill(iozz);
+while (mrdr.fill(64, tmot)) |_| { if (mrdr.reader(0).buffered().len > (1 << 20) or mrdr.reader(1).buffered().len > 65536) return error.StreamTooLong; } else |erzz| switch (erzz) { error.EndOfStream => {}, else => return erzz }
+try mrdr.checkAnyError(); const term = try chld.wait(iozz); donz = true; const code: u8 = switch (term) { .exited => |numb| numb, else => 1 }; return .{ .code = code, .outz = try mrdr.toOwnedSlice(0), .errz = try mrdr.toOwnedSlice(1) }; }
+pub fn runz(iozz: Io, aren: std.mem.Allocator, argv: []const []const u8, secs: u32) erro.Fail!Outc { return callChil(iozz, aren, argv, secs) catch |errz| switch (errz) { error.Timeout => error.TimeOutz, error.FileNotFound => error.ReadMiss, error.StreamTooLong => error.ReplBadz, else => error.ReadFail }; }

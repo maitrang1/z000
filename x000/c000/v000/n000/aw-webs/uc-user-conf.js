@@ -1,5 +1,6 @@
 'use strict';
 const CONF_KEYZ='aw-conf';
+const APPS_LIST=[],GROU_LIST=[];
 const CONF_BASE={vers:1,them:'auto',font:13,side:false,sidw:168,detw:300,last:'',grou:'g1',favo:[],rece:[],shut:[],sort:{},hidc:{},colz:{}};
 const clamNumb=(valu,mini,maxi,base)=>Number.isFinite(valu)?Math.min(maxi,Math.max(mini,Math.round(valu))):base;
 const textList=valu=>Array.isArray(valu)?valu.filter(item=>typeof item==='string').slice(0,50):[];

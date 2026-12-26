@@ -1,0 +1,13 @@
+{
+"find_link": "https://xe.chotot.com/mua-ban-oto?q={q}&page={p}",
+"page_nums": 8,
+"load_mill": 4000,
+"step_mill": 2500,
+"logi_secs": 600,
+"wind_hide": false,
+"wind_size_nums": [400, 1200],
+"zoom_perc_nums": 80,
+"brow_path": "",
+"show_list": ["hiện số", "bấm để hiện số", "nhấn để hiện số"],
+"halt_list": ["captcha", "temporarily blocked", "verify you are human", "xác minh bạn là con người", "tài khoản bị khóa"]
+}

@@ -3,7 +3,7 @@
 "dflt_loca": "Hà Nội",
 "wind_hour_nums": 24,
 "phot_maxz_nums": 20,
-"post_caps_nums": [2, 6],
+"post_caps_nums": [1, 2],
 "time_zone_hour": 7,
 "post_gaps_mins": [120, 240],
 "post_hour_nums": [7, 22],

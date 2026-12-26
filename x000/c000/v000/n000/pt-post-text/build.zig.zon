@@ -1,0 +1,8 @@
+.{
+.name = .pt_post_text,
+.version = "0.1.0",
+.fingerprint = 0x4dac6f4d04dbae21,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

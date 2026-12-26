@@ -11,8 +11,9 @@
 "path_requ_page": "/friends/requests",
 "path_sugg_page": "/friends/suggestions",
 "path_inbx_page": "/marketplace/inbox",
-"acce_caps_nums": 200,
-"send_caps_nums": 200,
+"acce_caps_nums": 30,
+"send_caps_nums": 30,
+"acti_hour_list": [7, 22],
 "acce_gaps_secs": [20, 60],
 "send_gaps_secs": [40, 120],
 "send_pick_nums": [1, 2],
@@ -21,5 +22,5 @@
 "time_zone_hour": 7,
 "acce_labl_list": ["Confirm", "Xác nhận"],
 "send_labl_list": ["Add friend", "Thêm bạn bè", "Thêm bạn"],
-"halt_word_list": ["temporarily blocked", "temporarily restricted", "you can't use this feature", "we limit how often", "security check", "captcha", "friend limit", "bạn tạm thời bị chặn", "bạn hiện không dùng được tính năng này", "kiểm tra bảo mật", "giới hạn bạn bè"]
+"halt_word_list": ["temporarily blocked", "temporarily restricted", "you can't use this feature", "we limit how often", "security check", "captcha", "friend limit", "bạn tạm thời bị chặn", "bạn hiện không dùng được tính năng này", "kiểm tra bảo mật", "giới hạn bạn bè", "protect the community from spam", "bảo vệ cộng đồng khỏi spam", "limit how often you can"]
 }

@@ -1,0 +1,12 @@
+{
+"askz_exec_path": "../tr-text-read/zig-out/bin/tr-text-read",
+"data_root_path": "",
+"maxz_cand_nums": 8,
+"save_file_path": "",
+"rule_file_path": "rr-repl-rule.txt",
+"hand_file_path": "hw-hand-word.txt",
+"hold_file_path": "hl-hold-line.txt",
+"topi_file_path": "tl-topi-line.txt",
+"hold_kind_list": ["comp", "pers", "deal", "safe"],
+"time_secs": 150
+}

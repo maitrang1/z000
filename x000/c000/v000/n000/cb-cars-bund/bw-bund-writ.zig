@@ -4,7 +4,7 @@ fn lessCapt(_: void, left: Capt, rigt: Capt) bool { return left.tsms < rigt.tsms
 fn placText(plac: tyco.Plac) []const u8 { return switch (plac) { .open => "open", .bund => "bund", .evnt => "evnt", .orph => "orph" }; }
 fn roleText(role: tyco.Role) []const u8 { return switch (role) { .none => "none", .capt => "capt", .foll => "foll", .medi => "medi" }; }
 fn makeIdns(allo: std.mem.Allocator, lins: []const tyco.Line, bnds: []const tyco.Bund) ![]const []const u8 { const idns = try allo.alloc([]const u8, bnds.len); var seen = std.StringHashMap(void).init(allo); for (bnds, idns) |bund, *iden| { const line = lins[bund.frst]; iden.* = if (seen.contains(line.iden)) try std.fmt.allocPrint(allo, "{s}~{s}", .{ line.iden, line.grou }) else line.iden; try seen.put(iden.*, {}); } return idns; }
-pub fn writAll(allo: std.mem.Allocator, dbzz: *sqli.Dbzz, lins: []const tyco.Line, slot: []const tyco.Slot, bnds: []const tyco.Bund) !void {
+pub fn writAllz(allo: std.mem.Allocator, dbzz: *sqli.Dbzz, lins: []const tyco.Line, slot: []const tyco.Slot, bnds: []const tyco.Bund) !void {
 const idns = try makeIdns(allo, lins, bnds);
 try dbzz.exec("BEGIN IMMEDIATE;"); errdefer dbzz.exec("ROLLBACK;") catch {};
 try dbzz.exec("DELETE FROM evid; DELETE FROM memb; DELETE FROM bund;");

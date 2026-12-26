@@ -1,0 +1,13 @@
+{
+"keep_days": 8,
+"best_nums": 64,
+"kids": [
+{ "name": "fcc-cars-ctxe", "onon": true, "maxz": 64, "secs": 1920 },
+{ "name": "fcb-cars-bonb", "onon": true, "maxz": 64, "secs": 1920 },
+{ "name": "fcp-cars-carp", "onon": true, "maxz": 64, "secs": 1920 },
+{ "name": "fcm-cars-muab", "onon": true, "maxz": 64, "secs": 1920 },
+{ "name": "fcf-cars-otof", "onon": true, "maxz": 64, "secs": 1920 },
+{ "name": "fcs-cars-otos", "onon": true, "maxz": 64, "secs": 1920 },
+{ "name": "fcv-cars-vcar", "onon": false, "maxz": 64, "secs": 1920 }
+]
+}

@@ -3,7 +3,7 @@ pub const Burs = struct { frst: u32, last: u32, bran: []const u8 = "", mode: []c
 fn eqlc(left: []const u8, rigt: []const u8) bool { return std.ascii.eqlIgnoreCase(left, rigt); }
 pub fn fitz(line: tyco.Line, tune: tyco.Tune) bool { return line.kind == .phot and !line.nonv and line.bran.len > 0 and line.bcnf >= tune.bcnf; }
 fn majz(lins: []const tyco.Line, frst: u32, last: u32, tune: tyco.Tune, comptime fldz: []const u8) []const u8 { var best: []const u8 = ""; var bcnt: u32 = 0; var indx = frst; while (indx <= last) : (indx += 1) { if (!fitz(lins[indx], tune)) continue; const cand = @field(lins[indx], fldz); if (cand.len == 0) continue; var cntz: u32 = 0; var jndx = frst; while (jndx <= last) : (jndx += 1) { if (fitz(lins[jndx], tune) and eqlc(@field(lins[jndx], fldz), cand)) cntz += 1; } if (cntz > bcnt) { bcnt = cntz; best = cand; } } return best; }
-fn featPut(lins: []const tyco.Line, burs: *Burs, tune: tyco.Tune) void { burs.bran = majz(lins, burs.frst, burs.last, tune, "bran"); burs.mode = majz(lins, burs.frst, burs.last, tune, "mode"); burs.colr = majz(lins, burs.frst, burs.last, tune, "colr"); }
+fn featPutz(lins: []const tyco.Line, burs: *Burs, tune: tyco.Tune) void { burs.bran = majz(lins, burs.frst, burs.last, tune, "bran"); burs.mode = majz(lins, burs.frst, burs.last, tune, "mode"); burs.colr = majz(lins, burs.frst, burs.last, tune, "colr"); }
 fn spliRunz(allo: std.mem.Allocator, lins: []const tyco.Line, slot: []const tyco.Slot, frst: u32, last: u32, tune: tyco.Tune, outp: *std.ArrayList(Burs)) !void {
 var phot: std.ArrayList(u32) = .empty; defer phot.deinit(allo);
 var indx = frst; while (indx <= last) : (indx += 1) { if (slot[indx].plac == .open and lins[indx].kind == .phot) try phot.append(allo, indx); }
@@ -26,6 +26,6 @@ if (line.kind != .phot) continue;
 if (rfrs) |rfrz| { if (line.tsms - lins[rlas].tsms > tune.burs) { try spliRunz(allo, lins, slot, rfrz, rlas, tune, &outp); rfrs = null; } }
 if (rfrs == null) rfrs = indx; rlas = indx; }
 if (rfrs) |rfrz| try spliRunz(allo, lins, slot, rfrz, rlas, tune, &outp);
-for (outp.items) |*onez| featPut(lins, onez, tune); return outp.items; }
+for (outp.items) |*onez| featPutz(lins, onez, tune); return outp.items; }
 pub fn compOkay(left: Burs, rigt: Burs) bool { if (left.bran.len > 0 and rigt.bran.len > 0 and !eqlc(left.bran, rigt.bran)) return false; if (left.colr.len > 0 and rigt.colr.len > 0 and !eqlc(left.colr, rigt.colr)) return false; if (left.mode.len > 0 and rigt.mode.len > 0 and !eqlc(left.mode, rigt.mode)) return false; return true; }
 pub fn mergOkay(lins: []const tyco.Line, left: Burs, rigt: Burs, tune: tyco.Tune) bool { return lins[rigt.frst].tsms - lins[left.last].tsms <= tune.merg and compOkay(left, rigt); }

@@ -1,0 +1,8 @@
+.{
+.name = .fcs_cars_otos,
+.version = "0.1.0",
+.fingerprint = 0xff089fca77d9d790,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

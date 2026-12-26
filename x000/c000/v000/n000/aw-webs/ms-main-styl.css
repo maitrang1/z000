@@ -40,6 +40,7 @@ svg.lucide{width:15px;height:15px;flex:none}
 .side-pane,.side-shut .side-pane{display:block;position:absolute;inset:0 auto 0 var(--rail-wide);z-index:3;width:200px;visibility:hidden}
 .page-body .side-pane.open-side{visibility:visible}
 .deta-pane{position:absolute;inset:auto 0 0 0;z-index:2;width:auto;max-height:75%;border-left:0;border-top:2px solid var(--tone-main)}
+.pinz-butt{display:none}
 }
 @media(max-width:600px){
 .page-body{flex-direction:column-reverse}
@@ -50,7 +51,7 @@ svg.lucide{width:15px;height:15px;flex:none}
 .main-pane{min-height:0}
 .deta-pane{max-height:100%;top:0;border-top:0}
 .logo-mark,.foot-barz{display:none}
-.find-wrap input,.form-rows input,.form-rows textarea,.form-rows select{font-size:16px}
+.find-wrap input,.find-item input,.find-item select,.form-rows input,.form-rows textarea,.form-rows select{font-size:16px}
 }
 .grip-barz{flex:none;width:5px;margin:0 -2px;z-index:4;cursor:col-resize;touch-action:none}
 .grip-barz:hover,.grip-barz:active{background:var(--tone-main)}

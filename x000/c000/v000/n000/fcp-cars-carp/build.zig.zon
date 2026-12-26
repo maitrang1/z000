@@ -1,0 +1,8 @@
+.{
+.name = .fcp_cars_carp,
+.version = "0.1.0",
+.fingerprint = 0x50b41a4e20c8739c,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

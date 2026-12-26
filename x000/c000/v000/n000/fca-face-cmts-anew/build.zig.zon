@@ -1,0 +1,8 @@
+.{
+.name = .fca_face_cmts_anew,
+.version = "0.1.0",
+.fingerprint = 0x642bc4df5cdf31d2,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

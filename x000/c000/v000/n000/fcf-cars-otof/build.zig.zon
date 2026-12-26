@@ -1,0 +1,8 @@
+.{
+.name = .fcf_cars_otof,
+.version = "0.1.0",
+.fingerprint = 0x4d7413a8f566d33b,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
