@@ -12,7 +12,7 @@
 "msgs_page_path": "/messages/t",
 "page_load_secs": [6, 10],
 "step_wait_secs": [2, 5],
-"scrl_maxz_nums": 3,
+"scrl_maxz_nums": 10,
 "list_wait_secs": 40,
 "fold_labl_list": ["marketplace"],
 "halt_dirz_list": [".", "../fb-frie-addz", "../fb-grou-join", "../fb-prof-post", "../fb-grou-post", "../fca-face-cmts-anew"]

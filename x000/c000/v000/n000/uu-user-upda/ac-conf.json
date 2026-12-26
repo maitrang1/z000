@@ -1,0 +1,11 @@
+{
+"keep_days": 30,
+"time_zone_hour": 7,
+"data_root_path": "",
+"kids_root_path": "",
+"kids": [
+{ "name": "uz-user-zalo", "onon": true, "hour": 48, "maxz": 8000, "secs": 300, "gaps_mins": 4 },
+{ "name": "uf-user-face", "onon": true, "hour": 48, "maxz": 500, "secs": 300, "gaps_mins": 4 },
+{ "name": "um-user-mail", "onon": true, "hour": 48, "maxz": 500, "secs": 300, "gaps_mins": 240 }
+]
+}
