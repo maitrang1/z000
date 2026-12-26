@@ -1,0 +1,16 @@
+{
+"data_root_path": "",
+"prof_dirz_path": "../fb-frie-addz/prof",
+"brow_exec_path": "",
+"wind_size_nums": [400, 1200],
+"wind_left_nums": 0,
+"zoom_perc_nums": 80,
+"brow_time_secs": 60,
+"logi_wait_secs": 300,
+"base_page_urlz": "https://www.facebook.com",
+"noti_page_path": "/notifications",
+"page_load_secs": [6, 10],
+"step_wait_secs": [2, 5],
+"scrl_maxz_nums": 3,
+"halt_dirz_list": [".", "../fb-frie-addz", "../fb-grou-join", "../fb-prof-post", "../fb-grou-post", "../fca-face-cmts-anew"]
+}

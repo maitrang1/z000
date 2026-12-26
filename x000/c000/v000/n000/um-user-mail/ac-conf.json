@@ -1,0 +1,9 @@
+{
+"acct_name": "main",
+"secr_file": "ap-appz-pass.txt",
+"hour_numb": 48,
+"maxz_numb": 500,
+"secs_numb": 300,
+"text_maxz": 500,
+"peek_byte": 65536
+}

@@ -1,0 +1,8 @@
+.{
+.name = .uf_user_face,
+.version = "0.1.0",
+.fingerprint = 0xaede9235d73b3b2c,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
