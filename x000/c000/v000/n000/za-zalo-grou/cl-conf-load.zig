@@ -15,3 +15,4 @@ pub fn dayzStmp(allo: std.mem.Allocator, ctxz: Ctxz) ![]const u8 { const mill = 
 pub fn nowzMill(iozz: std.Io) i64 { return @intCast(std.Io.Clock.real.now(iozz).toMilliseconds()); }
 pub fn rndzRang(iozz: std.Io, lowz: u32, higz: u32) u32 { var bytz: [4]u8 = undefined; iozz.random(&bytz); const rndz = std.mem.readInt(u32, &bytz, .little); return lowz + rndz % (higz - lowz + 1); }
 pub fn napz(iozz: std.Io, secs: [2]u32) void { std.Io.sleep(iozz, .fromMilliseconds(@as(i64, rndzRang(iozz, secs[0] * 1000, secs[1] * 1000))), .awake) catch {}; }
+test "root is beside z000" { try std.testing.expectEqualStrings("/home/a", rootFind("/home/a/z000/x000/app").?); try std.testing.expectEqualStrings("/home/a", rootFind("/home/a/z000").?); try std.testing.expect(rootFind("/tmp/other") == null); }

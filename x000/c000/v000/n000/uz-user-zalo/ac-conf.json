@@ -1,0 +1,19 @@
+{
+"data_dirz_path": "",
+"prof_dirz_path": "",
+"brow_exec_path": "",
+"brow_head_mode": false,
+"brow_wind_widt": 400,
+"brow_wind_high": 1200,
+"brow_wind_scal": 0.8,
+"brow_wind_left": 0,
+"brow_time_secs": 60,
+"zalo_page_urlz": "https://chat.zalo.me/",
+"logi_wait_secs": 300,
+"runz_hour_nums": 48,
+"runz_maxz_nums": 500,
+"runz_time_secs": 300,
+"sync_wait_secs": 10,
+"halt_word_list": ["bị khóa", "khóa tạm thời", "CAPTCHA"],
+"away_word_list": ["đăng nhập ở nơi khác", "logged in elsewhere", "Zalo trên một Tab khác"]
+}

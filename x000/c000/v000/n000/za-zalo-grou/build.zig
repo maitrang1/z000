@@ -11,5 +11,7 @@ buil.step("run", "Build and run za-zalo-grou").dependOn(&runz.step);
 const tmod = buil.createModule(.{ .root_source_file = buil.path("mm-mime-fill.zig"), .target = targ, .optimize = opti, .link_libc = true });
 tmod.addCSourceFile(.{ .file = buil.path(CF.sqld ++ "/sqlite3.c"), .flags = CF.sqlf });
 const tstz = buil.addTest(.{ .root_module = tmod });
-buil.step("test", "Run unit tests").dependOn(&buil.addRunArtifact(tstz).step);
+const cmod = buil.createModule(.{ .root_source_file = buil.path("cl-conf-load.zig"), .target = targ, .optimize = opti });
+const tstc = buil.addTest(.{ .root_module = cmod });
+const tsts = buil.step("test", "Run unit tests"); tsts.dependOn(&buil.addRunArtifact(tstz).step); tsts.dependOn(&buil.addRunArtifact(tstc).step);
 }

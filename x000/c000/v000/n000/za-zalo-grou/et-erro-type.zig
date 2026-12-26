@@ -5,7 +5,7 @@ pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 }
 pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.UsagFail, error.ConfFail => CONS.usag, error.BridNone, error.RecoFail => CONS.find, error.Halt, error.NeedLogi, error.NeedLive, error.CapsFull, error.GrouNone => CONS.bloc, else => CONS.fail }; }
 pub fn mesgAnyz(erro: anyerror) Mesg { return switch (erro) {
 error.UsagFail => .{ .what = "bad usage", .whyz = "unknown command, flag or word", .fixz = "run: za-zalo-grou help" },
-error.ConfFail => .{ .what = "bad config", .whyz = "ac-conf.json has an unknown key or a bad value", .fixz = "fix the key or remove the file for defaults" },
+error.ConfFail => .{ .what = "bad config", .whyz = "bad ac-conf.json or no z000 folder, see the line above", .fixz = "fix what the line above says" },
 error.NeedLive => .{ .what = "dry-run only", .whyz = "this command touches Zalo or the network", .fixz = "add --live to run it for real" },
 error.NeedLogi => .{ .what = "login needed", .whyz = "Zalo Web shows the QR page", .fixz = "run: za-zalo-grou logi --live and scan the QR with the Zalo phone app" },
 error.Halt => .{ .what = "halted", .whyz = "lock, captcha, warning or login-elsewhere seen on the page", .fixz = "open Zalo by hand, clear it, then run again" },

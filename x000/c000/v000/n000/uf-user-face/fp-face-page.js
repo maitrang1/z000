@@ -25,7 +25,7 @@ return JSON.stringify({okay:true,text:lowz(main.innerText).slice(0,600),rowz})}
 if(mode==='chat'){
 const rowz=[],seen=new Set();
 for(const link of document.querySelectorAll('a[href*="/messages/t/"],a[href*="/messages/e2ee/t/"]')){
-if(main&&main.contains(link))continue;
+if((main&&main.contains(link))||!link.getClientRects().length)continue;
 const hitz=link.getAttribute('href').match(/\/messages\/(?:e2ee\/)?t\/([^\/?#]+)/),line=lins(link);
 if(!hitz||seen.has(hitz[1])||!line.length)continue;
 seen.add(hitz[1]);
@@ -36,6 +36,17 @@ const elem=labl(argz);
 if(!elem||elem.closest('a[href*="/messages"]'))return '';
 const rect=elem.getBoundingClientRect();
 return (rect.left+rect.width/2)+' '+(rect.top+rect.height/2)}
+if(mode==='fold'){
+const pops=[...document.querySelectorAll('[role="dialog"]')].find(pane=>pane.querySelector('a[href*="/messages/"]'));
+if(!pops)return '';
+const elem=[...pops.querySelectorAll('a,[role="button"],[role="link"],[role="row"],[tabindex="0"]')].find(item=>{const high=item.getBoundingClientRect().height;return high>0&&high<=120&&argz.includes(lowz(lins(item).find(line=>!/^(unread|chưa đọc)$/i.test(line))))});
+if(!elem)return '';
+const link=elem.closest('a[href]')||elem.querySelector('a[href]'),href=link?link.getAttribute('href'):'';
+if(/\/messages\/(e2ee\/)?t\/|^(https:\/\/[^\/]+)?\/marketplace/.test(href))return 'link';
+elem.scrollIntoView({block:'center',behavior:'instant'});
+const rect=elem.getBoundingClientRect();
+const xpos=rect.left+rect.width/2,ypos=rect.top+rect.height/2,over=document.elementFromPoint(xpos,ypos);
+return rect.width&&over&&elem.contains(over)?xpos+' '+ypos:''}
 if(mode==='badg'){
 const elem=labl(argz);
 return elem?String((elem.getAttribute('aria-label').match(/\d+/)||[0])[0]):''}
