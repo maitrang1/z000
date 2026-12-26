@@ -7,7 +7,7 @@ logz.star(init.io); const allo = init.arena.allocator(); var rept: erro.Rept = .
 var argv: std.ArrayList([]const u8) = .empty; var iter = init.minimal.args.iterateAllocator(allo) catch std.process.exit(1); _ = iter.next(); while (iter.next()) |item| argv.append(allo, item) catch std.process.exit(1);
 const args = targ.pars(argv.items) catch { logz.logz("main", .erro, "bad usage", "unknown command or flag", "run: cs-clou-sync help"); std.process.exit(2); };
 if (std.mem.eql(u8, args.cmdz, "help")) { sayz(init.io, allo, HELP); return; }
-const ctxz = cfgz.load(init, args, &rept) catch { logz.logz("conf", .erro, "bad config", "ac-conf.json has an unknown key or bad value", "fix it"); std.process.exit(2); };
+const ctxz = cfgz.load(init, args, &rept) catch |errz| { if (errz == error.RepoNone) logz.logz("conf", .erro, "no z000 folder above the app", "cs-clou-sync must run from inside z000", "run the exe built in z000") else logz.logz("conf", .erro, "bad config", "ac-conf.json has an unknown key or bad value", "fix it"); std.process.exit(2); };
 rout(&ctxz) catch |errz| { if (errz == error.LockHeld) rept.addz("lock", .bloc, "another run is active") else if (errz != error.ToolGone) rept.addz("main", .fail, @errorName(errz)); };
 if (args.json) sayz(init.io, allo, std.json.Stringify.valueAlloc(allo, .{ .okay = rept.code == .okay, .code = @intFromEnum(rept.code), .fact = rept.list.items }, .{}) catch "{}") else for (rept.list.items) |fact| sayz(init.io, allo, std.fmt.allocPrint(allo, "{s} {s} {s}", .{ @tagName(fact.code), fact.name, fact.note }) catch continue);
 std.process.exit(@intFromEnum(rept.code)); }
