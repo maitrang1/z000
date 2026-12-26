@@ -29,8 +29,9 @@ if(mode==='pinz'){
 const text=lowz(document.body.innerText);
 return argz.find(word=>text.includes(lowz(word)))||''}
 if(mode==='load'){
-const grid=document.querySelector('[role="grid"]');
-return grid&&!wait(grid)?'done':''}
+const grids=[...document.querySelectorAll('[role="grid"]')].filter(grid=>grid.getBoundingClientRect().height>0);
+if(!grids.length||grids.some(wait))return '';
+return String([...document.querySelectorAll('a[href*="/messages/t/"],a[href*="/messages/e2ee/t/"]')].filter(link=>link.getClientRects().length).length)}
 if(mode==='chat'){
 const rowz=[],seen=new Set();
 let busy=0;

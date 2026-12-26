@@ -1,6 +1,7 @@
 {
 "data_dirz_path": "",
 "brow_exec_path": "",
+"prof_dirz_path": "../uf-user-face/prof",
 "brow_head_mode": false,
 "brow_time_secs": 60,
 "wind_size_nums": [400, 1200],
@@ -11,8 +12,8 @@
 "path_requ_page": "/friends/requests",
 "path_sugg_page": "/friends/suggestions",
 "path_inbx_page": "/marketplace/inbox",
-"acce_caps_nums": 30,
-"send_caps_nums": 30,
+"acce_caps_nums": 4,
+"send_caps_nums": 1,
 "acti_hour_list": [7, 22],
 "acce_gaps_secs": [20, 60],
 "send_gaps_secs": [40, 120],
