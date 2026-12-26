@@ -5,7 +5,7 @@ pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 }
 pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.UsagFail, error.ConfFail, error.GtinFail, error.PareFail, error.KindFail, error.UnitFail, error.PricFail, error.AttrFail => CONS.usag, error.IndxDrif => CONS.drif, error.SharFull => CONS.bloc, else => CONS.fail }; }
 pub fn mesgAnyz(erro: anyerror) Mesg { return switch (erro) {
 error.UsagFail => .{ .what = "bad usage", .whyz = "unknown command, flag or value", .fixz = "run: ap-prod help" },
-error.ConfFail => .{ .what = "bad config", .whyz = "ac-conf.json has an unknown key or a bad value", .fixz = "fix the key or remove the file for defaults" },
+error.ConfFail => .{ .what = "bad config", .whyz = "bad ac-conf.json or no z000 folder, see the line above", .fixz = "fix what the line above says" },
 error.ProdNone => .{ .what = "product not found", .whyz = "no product matches that id or code", .fixz = "run: ap-prod find --name <text>" },
 error.SharFull => .{ .what = "no room for a new shard", .whyz = "every group folder is full", .fixz = "raise fold_file_maxz or move old shards away" },
 error.IndxDrif => .{ .what = "index differs from the shard files", .whyz = "indx.db is a cache and fell behind", .fixz = "run: ap-prod indx" },
