@@ -5,7 +5,7 @@ pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 }
 pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.UsagFail, error.ConfFail => CONS.usag, error.SourDrft => CONS.find, error.SourNone => CONS.bloc, else => CONS.fail }; }
 pub fn mesgAnyz(erro: anyerror) Mesg { return switch (erro) {
 error.UsagFail => .{ .what = "bad usage", .whyz = "unknown command, flag or word", .fixz = "run: cb-cars-bund help" },
-error.ConfFail => .{ .what = "bad config", .whyz = "ac-conf.json has an unknown key or a bad value", .fixz = "fix the key or remove the file for defaults" },
+error.ConfFail => .{ .what = "bad config", .whyz = "bad ac-conf.json or no z000 folder, see the log above", .fixz = "fix the config or run the app from inside z000" },
 error.SourNone => .{ .what = "no source", .whyz = "a source DB file was not found", .fixz = "set sour_path_zalo and scan_path_data in ac-conf.json" },
 error.SourDrft => .{ .what = "source changed", .whyz = "a source DB lacks a table or column cb needs", .fixz = "update sr-sour-read for that source" },
 error.ChekFail => .{ .what = "recount failed", .whyz = "a line is lost, doubled or points to no bundle", .fixz = "run: cb-cars-bund chek, then runz --live" },
