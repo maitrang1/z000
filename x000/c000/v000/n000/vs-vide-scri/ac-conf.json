@@ -8,7 +8,7 @@
 "voic_mini_nums": 80,
 "voic_maxz_nums": 300,
 "desc_maxz_nums": 400,
-"trys_maxz_nums": 4,
+"trys_maxz_nums": 6,
 "keep_days_nums": 7,
 "tmot_secs_nums": 300
 }

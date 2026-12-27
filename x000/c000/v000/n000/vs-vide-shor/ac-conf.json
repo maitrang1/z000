@@ -2,14 +2,17 @@
 "data_root_path": "",
 "ffmp_exec_path": "ffmpeg",
 "scri_exec_path": "../vs-vide-scri/zig-out/bin/vs-vide-scri",
+"voic_exec_path": "../vs-vide-voic/zig-out/bin/vs-vide-voic",
+"voic_padz_msec": 600,
+"musi_gain_perc": 12,
 "font_file_path": "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
 "musi_dirz_path": "",
 "shot_secs_nums": 4,
 "shot_mini_nums": 4,
-"shot_maxz_nums": 6,
+"shot_maxz_nums": 10,
 "band_topz_perc": 58,
 "band_high_perc": 0,
 "keep_days_nums": 7,
 "runz_maxz_nums": 1,
-"tmot_secs_nums": 600
+"tmot_secs_nums": 900
 }
