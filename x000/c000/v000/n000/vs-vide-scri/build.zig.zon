@@ -1,0 +1,8 @@
+.{
+.name = .vs_vide_scri,
+.version = "0.1.0",
+.fingerprint = 0x549f1c0540374929,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
