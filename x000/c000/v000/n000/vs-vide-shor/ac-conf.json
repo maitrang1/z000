@@ -1,6 +1,7 @@
 {
 "data_root_path": "",
 "ffmp_exec_path": "ffmpeg",
+"scri_exec_path": "../vs-vide-scri/zig-out/bin/vs-vide-scri",
 "font_file_path": "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
 "musi_dirz_path": "",
 "shot_secs_nums": 4,

@@ -1,0 +1,10 @@
+{
+"data_root_path": "",
+"text_exec_path": "../tr-text-read/zig-out/bin/tr-text-read",
+"ctaz_text": "Mời anh chị qua xem và lái thử, hỗ trợ trả góp.",
+"line_maxz_nums": 42,
+"desc_maxz_nums": 400,
+"trys_maxz_nums": 3,
+"keep_days_nums": 7,
+"tmot_secs_nums": 300
+}
