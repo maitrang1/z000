@@ -26,7 +26,9 @@ var mine = [].filter.call(D.querySelectorAll("#messageViewContainer [id^=bb_msg_
 var imgs = [], msgs = [];
 mine.forEach(function(e) { [].forEach.call(e.querySelectorAll("[id^=img-]"), function(i) { if (imgs.indexOf(i.id) < 0) imgs.push(i.id); }); msgs.push({ iden: e.id, text: String(e.innerText || "") }); });
 var s = D.querySelectorAll("#messageViewContainer .bubble-message-status");
-return { titl: t ? nrm(t.textContent) : "", draf: b ? String(b.innerText || "") : "", mark: s.length ? String(s[s.length - 1].innerText || "").trim() : "", imgs: imgs, msgs: msgs };
+var mark = s.length ? String(s[s.length - 1].innerText || "").trim() : ""; var last = mine[mine.length - 1];
+if (!mark && last && [].some.call(D.querySelectorAll("#messageViewContainer .seen-msg-stt__preview-item"), function(e) { return last.contains(e) || (last.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING); })) mark = "Đã xem";
+return { titl: t ? nrm(t.textContent) : "", draf: b ? String(b.innerText || "") : "", mark: mark, imgs: imgs, msgs: msgs };
 };
 F.paste = function(text) { var b = D.querySelector("#richInput"); if (!b) return { okay: false }; b.focus(); var dt = new DataTransfer(); dt.setData("text/plain", text); b.dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true })); return { okay: true }; };
 F.norm = function(name) { return nrm(name); };
