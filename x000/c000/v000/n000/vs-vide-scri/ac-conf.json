@@ -1,10 +1,14 @@
 {
 "data_root_path": "",
 "text_exec_path": "../tr-text-read/zig-out/bin/tr-text-read",
-"ctaz_text": "Mời anh chị qua xem và lái thử, hỗ trợ trả góp.",
+"text_only_name": "gemi",
+"invi_list": ["Anh chị ghé {loca} check xe với lái thử nha, ưng ý là em bớt lộc xíu cho mình, bên em có hỗ trợ trả góp nữa.", "Xe có sẵn ở {loca} đó anh chị, mình qua xem kỹ rồi lái thử cho yên tâm. Hợp mắt thì em thương lượng nhẹ, trả góp em hỗ trợ hết.", "Anh chị cứ rủ người rành xe qua {loca} check cùng cho chắc nha. Lái thử xong ưng thì em fix nhẹ, bên em có hỗ trợ trả góp.", "Anh chị đừng chốt qua video, qua {loca} xem xe thật cho yên tâm nha. Ưng ý thì em bớt lộc chút ít, có hỗ trợ trả góp nữa."],
+"call_list": ["Anh chị muốn xem xe thì gọi hoặc nhắn Zalo em số {sdt}. Nhớ nhấn theo dõi để xem thêm nhiều xe mới nha.", "Cần hỏi thêm thì anh chị cứ alo em, số {sdt}, nhắn Zalo cũng được. Bấm theo dõi kênh em để xem nhiều xe khác nha.", "Số của em là {sdt}, anh chị gọi hay nhắn Zalo đều được. Hẹn giờ qua xem thoải mái nha."],
 "line_maxz_nums": 42,
+"voic_mini_nums": 80,
+"voic_maxz_nums": 300,
 "desc_maxz_nums": 400,
-"trys_maxz_nums": 3,
+"trys_maxz_nums": 4,
 "keep_days_nums": 7,
 "tmot_secs_nums": 300
 }
