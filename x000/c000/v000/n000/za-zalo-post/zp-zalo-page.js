@@ -28,6 +28,7 @@ mine.forEach(function(e) { [].forEach.call(e.querySelectorAll("[id^=img-]"), fun
 var s = D.querySelectorAll("#messageViewContainer .bubble-message-status");
 return { titl: t ? nrm(t.textContent) : "", draf: b ? String(b.innerText || "") : "", mark: s.length ? String(s[s.length - 1].innerText || "").trim() : "", imgs: imgs, msgs: msgs };
 };
+F.paste = function(text) { var b = D.querySelector("#richInput"); if (!b) return { okay: false }; b.focus(); var dt = new DataTransfer(); dt.setData("text/plain", text); b.dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true })); return { okay: true }; };
 F.norm = function(name) { return nrm(name); };
 F.prob = function() {
 function desc(e) { var at = []; for (var i = 0; i < e.attributes.length; i++) { var a = e.attributes[i]; if (/^(id|type|accept|multiple|contenteditable|data-id|data-translate-inner|data-translate-placeholder|role)$/.test(a.name)) at.push(a.name + '=' + a.value.replace(/\d{4,}/g, 'N').slice(0, 60)); } return e.tagName.toLowerCase() + ' .' + String(e.className && e.className.baseVal === undefined ? e.className : '').slice(0, 80) + ' ' + at.join(' ') + (seen(e) ? '' : ' (hidden)'); }
