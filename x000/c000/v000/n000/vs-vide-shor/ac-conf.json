@@ -1,0 +1,14 @@
+{
+"data_root_path": "",
+"ffmp_exec_path": "ffmpeg",
+"font_file_path": "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+"musi_dirz_path": "",
+"shot_secs_nums": 4,
+"shot_mini_nums": 4,
+"shot_maxz_nums": 6,
+"band_topz_perc": 58,
+"band_high_perc": 24,
+"keep_days_nums": 7,
+"runz_maxz_nums": 1,
+"tmot_secs_nums": 600
+}

@@ -1,0 +1,8 @@
+.{
+.name = .vs_vide_shor,
+.version = "0.1.0",
+.fingerprint = 0x2dc3561495231166,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
