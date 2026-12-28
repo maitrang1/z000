@@ -1,6 +1,6 @@
 const std = @import("std"); const cfgz = @import("cl-conf-load.zig"); const logz = @import("ll-logz-line.zig");
 const CONS = .{ .outz = 1 << 20 };
-pub const Scri = struct { name: []const u8 = "", titl: []const u8 = "", desc: []const u8 = "", tags: []const []const u8 = &.{}, line: []const []const u8 = &.{}, voic: []const []const u8 = &.{} };
+pub const Scri = struct { name: []const u8 = "", titl: []const u8 = "", desc: []const u8 = "", tags: []const []const u8 = &.{}, line: []const []const u8 = &.{}, voic: []const []const u8 = &.{}, note: []const u8 = "" };
 pub const Voic = struct { voic: []const u8 = "", path: []const []const u8 = &.{}, msec: []const u64 = &.{} };
 pub fn make(ctxz: cfgz.Ctxz, iden: []const u8, phot: []const []const u8) !Scri { if (ctxz.scri.len == 0) return .{}; const allo = ctxz.allo; var argv: std.ArrayList([]const u8) = .empty; try argv.appendSlice(allo, &.{ ctxz.scri, "make", "--live", "--iden", iden }); for (phot) |path| try argv.appendSlice(allo, &.{ "--phot", path });
 const outc = try std.process.run(allo, ctxz.iozz, .{ .argv = argv.items, .stdout_limit = .limited(CONS.outz), .stderr_limit = .limited(CONS.outz), .timeout = .{ .duration = .{ .raw = .fromSeconds(ctxz.conf.tmot_secs_nums), .clock = .awake } } }); const good = switch (outc.term) { .exited => |numb| numb == 0, else => false }; if (!good) { const trim = std.mem.trim(u8, outc.stderr, " \r\n"); logz.logz("scri", .erro, "no script for this car", trim[trim.len -| 250..], "run vs-vide-scri by hand, or set scri_exec_path to empty"); return error.ScriFail; }
