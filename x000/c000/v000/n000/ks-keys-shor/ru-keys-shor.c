@@ -19,6 +19,7 @@ static Display *d;
 static Window root;
 static KeyCode last_code;
 static unsigned last_state;
+static int web;           /* front() saw a browser */
 
 static const unsigned long GRAB[] = {
     XK_F1, XK_F2, XK_F3, XK_F4, XK_F5, XK_F6, XK_F7, XK_F8, XK_F9, XK_F10, XK_F11, XK_F12,
@@ -116,6 +117,7 @@ static enum kf_app front(void)
 {
     Atom type; int format; unsigned long n = 0, left; unsigned char *data = NULL;
     enum kf_app app = APP_OTHER;
+    web = 0;
     if (XGetWindowProperty(d, root, XInternAtom(d, "_NET_ACTIVE_WINDOW", False), 0, 1, False,
                            AnyPropertyType, &type, &format, &n, &left, &data) || !data) return app;
     XClassHint hint = {0};
@@ -126,6 +128,7 @@ static enum kf_app front(void)
         else if (!strcmp(c, "Thunar")) app = APP_FILES;
         else if (strstr(c, "ousepad") || !strcmp(c, "Xfce4-notes")) app = APP_EDIT;
         else if (!strcmp(c, "XTerm") || !strcmp(c, "WifiKey")) app = APP_TERM;
+        web = !strncmp(c, "he-", 3) || strstr(c, "elium") || strstr(c, "irefox") || strstr(c, "hrom");
         XFree(hint.res_name); XFree(hint.res_class);
     }
     XFree(data);
@@ -212,6 +215,8 @@ static void send(const char *k)
         const char *m = kf_map(app, k);
         /* Claude Code pastes an image with Ctrl+V; Ctrl+Shift+V pastes text only */
         if (app == APP_CC && !strcmp(m, "^+v") && image_copied()) m = "^v";
+        /* F12 x2: the first tap opened a blank tab, so close it before reopening */
+        if (web && !strcmp(k, "^+t")) combo("^w");
         combo(m);
     }
     if (kf_grave_held())                /* keep digits away from the app */
