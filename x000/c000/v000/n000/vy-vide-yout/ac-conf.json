@@ -1,8 +1,8 @@
 {
 "post_view_mode": "public",
 "post_auto_okay": true,
-"post_caps_dayz": 2,
-"post_gapz_mins": 240,
+"post_caps_dayz": 8,
+"post_gapz_mins": 8,
 "fail_maxz_nums": 3,
 "time_zone_hour": 7,
 "logi_wait_secs": 300,
