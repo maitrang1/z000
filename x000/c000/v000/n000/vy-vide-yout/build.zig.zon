@@ -1,0 +1,8 @@
+.{
+.name = .vy_vide_yout,
+.version = "0.1.0",
+.fingerprint = 0xfcd0a79f646366c5,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
