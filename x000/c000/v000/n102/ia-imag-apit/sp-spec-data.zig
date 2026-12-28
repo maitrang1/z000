@@ -1,0 +1,18 @@
+pub const name = "ia-imag-apit";
+pub const host = "rest.apitemplate.io";
+pub const modl = "";
+pub const usag = " ARG1 ARG2 ARG3";
+pub const need: usize = 3;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "X-API-KEY";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/v2/create-image?template_id={1}";
+pub const body = "{\"overrides\":[{\"name\":\"{2}\",\"text\":\"{3}\"}]}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v2/list-templates";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

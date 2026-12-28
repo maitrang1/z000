@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sg-ship-ghtk"; pub const hint = " - put a GHTK API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "services.giaohangtietkiem.vn" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "token", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/services/authenticated", .say = "up" }, .{ .name = "feez", .meth = .get, .help = "from-province from-district to-province to-district grams", .argn = 5, .urlz = "https://{{c.host}}/services/shipment/fee?pick_province={{1}}&pick_district={{2}}&province={{3}}&district={{4}}&weight={{5}}", .pick = "fee" }, .{ .name = "trak", .meth = .get, .help = "label", .argn = 1, .urlz = "https://{{c.host}}/services/shipment/v2/{{1}}", .pick = "order" } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pp-pers-phqz"; pub const hint = " - this app needs no key";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "emit", .meth = .emit, .body = "PHQ-9 and GAD-7 ask how often, over the last 2 weeks, each problem bothered you: 0 not at all, 1 several days, 2 over half the days, 3 nearly every day. Full items: https://www.phqscreeners.com\n", .kind = .text }, .{ .name = "phqs", .meth = .exec, .help = "nine", .argn = 1, .body = "awk\n-v\ns={{1}}\nBEGIN{n=split(s,a,\",\");for(i=1;i<=n;i++)t+=a[i];print n==9?\"phq9 \"t:\"need 9 comma values\"}", .kind = .text }, .{ .name = "gads", .meth = .exec, .help = "sevn", .argn = 1, .body = "awk\n-v\ns={{1}}\nBEGIN{n=split(s,a,\",\");for(i=1;i<=n;i++)t+=a[i];print n==7?\"gad7 \"t:\"need 7 comma values\"}", .kind = .text } };

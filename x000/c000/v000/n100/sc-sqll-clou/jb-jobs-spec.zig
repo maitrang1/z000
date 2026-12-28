@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sc-sqll-clou"; pub const hint = " - put a Cloudflare API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.cloudflare.com" }, .{ "acct", "" }, .{ "dbid", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/d1/database/{{c.dbid}}", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/d1/database", .pick = "result[].name" }, .{ .name = "runz", .meth = .post, .help = "sqll", .argn = 1, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/d1/database/{{c.dbid}}/query", .body = "{\"sql\":\"{{1}}\"}", .kind = .json, .pick = "result[].results[]", .live = true } };

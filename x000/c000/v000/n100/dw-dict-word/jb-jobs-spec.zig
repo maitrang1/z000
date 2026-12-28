@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "dw-dict-word"; pub const hint = " - put a Wordnik API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.wordnik.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v4/words.json/wordOfTheDay?api_key={{k}}", .say = "up" }, .{ .name = "defz", .meth = .get, .help = "word", .argn = 1, .urlz = "https://{{c.host}}/v4/word.json/{{1}}/definitions?limit=5&api_key={{k}}", .pick = "[].text" }, .{ .name = "syno", .meth = .get, .help = "word", .argn = 1, .urlz = "https://{{c.host}}/v4/word.json/{{1}}/relatedWords?relationshipTypes=synonym&api_key={{k}}", .pick = "[].words[]" } };

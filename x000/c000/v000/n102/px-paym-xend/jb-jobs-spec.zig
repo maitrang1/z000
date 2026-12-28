@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "px-paym-xend"; pub const hint = " - put SECRETKEY: (a test secret key, then a colon) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.xendit.co" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/balance", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v2/invoices?limit=20", .pick = "[].id" }, .{ .name = "make", .meth = .post, .help = "ext-id amount", .argn = 2, .urlz = "https://{{c.host}}/v2/invoices", .body = "{\"external_id\":\"{{1}}\",\"amount\":{{j2}}}", .kind = .json, .pick = "invoice_url", .live = true } };

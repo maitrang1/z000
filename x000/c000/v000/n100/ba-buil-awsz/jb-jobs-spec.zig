@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ba-buil-awsz"; pub const hint = " - put the AWS keys as ACCESSKEYID:SECRET in the secret dir file ke-keys.txt"; pub const sign = @import("sv-sign-vfor.zig");
+pub const conf = [_][2][]const u8{ .{ "regn", "us-east-1" }, .{ "svcz", "codeartifact" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://codeartifact.{{c.regn}}.amazonaws.com/v1/domains", .body = "{}", .kind = .json, .say = "up" }, .{ .name = "list", .meth = .post, .urlz = "https://codeartifact.{{c.regn}}.amazonaws.com/v1/domains", .body = "{}", .kind = .json }, .{ .name = "repo", .meth = .post, .urlz = "https://codeartifact.{{c.regn}}.amazonaws.com/v1/repositories", .body = "{}", .kind = .json } };

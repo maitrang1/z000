@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sc-spre-coda"; pub const hint = " - put a Coda API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "coda.io" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/apis/v1/whoami", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/apis/v1/docs?limit=20" }, .{ .name = "rows", .meth = .get, .help = "docz tabl", .argn = 2, .urlz = "https://{{c.host}}/apis/v1/docs/{{1}}/tables/{{2}}/rows?limit=50&useColumnNames=true" }, .{ .name = "push", .meth = .post, .help = "docz tabl json", .argn = 3, .urlz = "https://{{c.host}}/apis/v1/docs/{{1}}/tables/{{2}}/rows", .body = "{\"rows\":[{\"cells\":{{j3}}}]}", .kind = .json, .say = "queued", .live = true } };

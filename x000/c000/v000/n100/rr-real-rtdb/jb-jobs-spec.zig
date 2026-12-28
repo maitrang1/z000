@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "rr-real-rtdb"; pub const hint = " - put a Google OAuth access token (gcloud auth print-access-token; expires in 1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.hosn}}/.json?shallow=true&access_token={{k}}", .say = "up" }, .{ .name = "getz", .meth = .get, .help = "path", .argn = 1, .urlz = "https://{{c.hosn}}/{{p1}}.json?access_token={{k}}" }, .{ .name = "putz", .meth = .put, .help = "path value-json", .argn = 2, .urlz = "https://{{c.hosn}}/{{p1}}.json?access_token={{k}}", .body = "{{j2}}", .kind = .json, .live = true } };

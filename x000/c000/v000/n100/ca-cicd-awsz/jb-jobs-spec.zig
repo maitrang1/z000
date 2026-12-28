@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ca-cicd-awsz"; pub const hint = " - this app needs no key";
+pub const conf = [_][2][]const u8{ .{ "regn", "us-east-1" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .exec, .body = "aws\nsts\nget-caller-identity", .kind = .text, .say = "up" }, .{ .name = "list", .meth = .exec, .body = "aws\ncodepipeline\nlist-pipelines\n--region\n{{c.regn}}", .kind = .text }, .{ .name = "getz", .meth = .exec, .help = "name", .argn = 1, .body = "aws\ncodepipeline\nget-pipeline-state\n--region\n{{c.regn}}\n--name\n{{1}}", .kind = .text }, .{ .name = "runz", .meth = .exec, .help = "name", .argn = 1, .body = "aws\ncodepipeline\nstart-pipeline-execution\n--region\n{{c.regn}}\n--name\n{{1}}", .kind = .text, .live = true } };

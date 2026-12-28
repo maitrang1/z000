@@ -1,0 +1,17 @@
+pub const name = "ro-rout-ors";
+pub const host = "api.openrouteservice.org";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .rawz;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/v2/directions/driving-car?start={1}&end={2}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v2/directions/driving-car?start=8.68%2C49.41&end=8.69%2C49.42";
+pub const stbo = "";
+pub const accp = "application/geo+json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

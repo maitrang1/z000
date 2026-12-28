@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cg-cale-goog"; pub const hint = " - put a Google OAuth access token with calendar scope (expires in 1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "www.googleapis.com" }, .{ "cale", "primary" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/calendar/v3/users/me/calendarList?maxResults=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/calendar/v3/calendars/{{c.cale}}/events?singleEvents=true&maxResults=20&orderBy=startTime", .pick = "items[].summary" }, .{ .name = "find", .meth = .get, .help = "text", .argn = 1, .urlz = "https://{{c.host}}/calendar/v3/calendars/{{c.cale}}/events?singleEvents=true&q={{1}}" } };

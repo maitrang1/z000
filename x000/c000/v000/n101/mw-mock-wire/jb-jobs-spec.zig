@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "mw-mock-wire"; pub const hint = " - put a WireMock Cloud API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Token {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.hosn}}/__admin/mappings?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.hosn}}/__admin/mappings" }, .{ .name = "stub", .meth = .post, .help = "path json", .argn = 2, .urlz = "https://{{c.hosn}}/__admin/mappings", .body = "{\"request\":{\"method\":\"GET\",\"url\":\"{{1}}\"},\"response\":{\"status\":200,\"jsonBody\":{{j2}}}}", .kind = .json, .pick = "id", .live = true } };

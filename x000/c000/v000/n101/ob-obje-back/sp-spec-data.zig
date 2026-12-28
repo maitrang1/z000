@@ -1,0 +1,17 @@
+pub const name = "ob-obje-back";
+pub const host = "api.backblazeb2.com";
+pub const modl = "";
+pub const usag = "";
+pub const need: usize = 0;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .basc;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/b2api/v3/b2_authorize_account";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/b2api/v3/b2_authorize_account";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

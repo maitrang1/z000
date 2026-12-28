@@ -1,0 +1,17 @@
+pub const name = "tmi-text-mine-ibmz";
+pub const host = "{a}";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .basc;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/v1/analyze?version=2022-04-07";
+pub const body = "{\"text\":\"{1}\",\"features\":{\"keywords\":{},\"entities\":{},\"sentiment\":{}}}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v1/models?version=2022-04-07";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

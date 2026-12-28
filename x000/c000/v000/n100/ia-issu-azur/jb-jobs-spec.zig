@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ia-issu-azur"; pub const hint = " - put :TOKEN (a colon, then an Azure DevOps access token) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "dev.azure.com" }, .{ "orga", "" }, .{ "proj", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/{{c.orga}}/_apis/projects?api-version=7.1", .say = "up" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/{{c.orga}}/{{c.proj}}/_apis/wit/workitems/{{1}}?api-version=7.1", .pick = "fields" }, .{ .name = "find", .meth = .post, .help = "wiql", .argn = 1, .urlz = "https://{{c.host}}/{{c.orga}}/{{c.proj}}/_apis/wit/wiql?api-version=7.1", .body = "{\"query\":\"{{1}}\"}", .kind = .json, .pick = "workItems[].id" } };

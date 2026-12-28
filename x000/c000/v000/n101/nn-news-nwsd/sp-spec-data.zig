@@ -1,0 +1,17 @@
+pub const name = "nn-news-nwsd";
+pub const host = "newsdata.io";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "X-ACCESS-KEY";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/api/1/latest?q={1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/api/1/latest?q=news&size=1";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

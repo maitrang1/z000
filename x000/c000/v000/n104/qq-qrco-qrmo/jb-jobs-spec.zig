@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "qq-qrco-qrmo"; pub const hint = " - put a RapidAPI key subscribed to QRCode Monkey in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "qrcode-monkey.p.rapidapi.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-rapidapi-key", "{{k}}" }, .{ "x-rapidapi-host", "qrcode-monkey.p.rapidapi.com" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/qr/custom?data=stat&size=100&file=png", .say = "up" }, .{ .name = "make", .meth = .post, .help = "text outf", .argn = 2, .urlz = "https://{{c.host}}/qr/custom", .body = "{\"data\":\"{{1}}\",\"size\":600,\"file\":\"png\",\"download\":false}", .kind = .json, .save = 2, .live = true } };

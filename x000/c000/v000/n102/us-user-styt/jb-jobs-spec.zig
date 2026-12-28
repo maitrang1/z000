@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "us-user-styt"; pub const hint = " - put the Stytch project id and secret as ID:SECRET in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "test.stytch.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/v1/users/search", .body = "{\"limit\":1}", .kind = .json, .say = "up" }, .{ .name = "list", .meth = .post, .urlz = "https://{{c.host}}/v1/users/search", .body = "{\"limit\":25}", .kind = .json, .pick = "results[]" }, .{ .name = "link", .meth = .post, .help = "mail", .argn = 1, .urlz = "https://{{c.host}}/v1/magic_links/email/login_or_create", .body = "{\"email\":\"{{1}}\"}", .kind = .json, .say = "sent", .live = true } };

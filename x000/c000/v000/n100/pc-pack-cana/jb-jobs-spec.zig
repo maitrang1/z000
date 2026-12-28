@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pc-pack-cana"; pub const hint = " - put user:password of the Canada Post API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "soa-gw.canadapost.ca" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" }, .{ "accept", "application/vnd.cpc.track-v2+xml" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/vis/track/pin/1371134583769923/summary", .say = "up" }, .{ .name = "trac", .meth = .get, .help = "pin", .argn = 1, .urlz = "https://{{c.host}}/vis/track/pin/{{1}}/summary" }, .{ .name = "full", .meth = .get, .help = "pin", .argn = 1, .urlz = "https://{{c.host}}/vis/track/pin/{{1}}/detail" } };

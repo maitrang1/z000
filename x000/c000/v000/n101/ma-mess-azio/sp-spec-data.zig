@@ -1,0 +1,17 @@
+pub const name = "ma-mess-azio";
+pub const host = "{a}.azure-devices.net";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .rawz;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/devices/{1}/messages/events?api-version=2021-04-12";
+pub const body = "{\"text\":\"{2}\"}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/devices?api-version=2021-04-12";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

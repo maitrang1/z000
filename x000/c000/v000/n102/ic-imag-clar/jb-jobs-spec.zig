@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ic-imag-clar"; pub const hint = " - put a Clarifai personal access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.clarifai.com" }, .{ "modl", "general-image-recognition" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Key {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v2/users/clarifai/apps/main/models/{{c.modl}}", .say = "up" }, .{ .name = "view", .meth = .post, .help = "link", .argn = 1, .urlz = "https://{{c.host}}/v2/users/clarifai/apps/main/models/{{c.modl}}/outputs", .body = "{\"inputs\":[{\"data\":{\"image\":{\"url\":\"{{1}}\"}}}]}", .kind = .json, .pick = "outputs[].data.concepts[].name", .live = true } };

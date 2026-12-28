@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "rd-remo-dopp"; pub const hint = " - put a Doppler service token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.doppler.com" }, .{ "proj", "" }, .{ "conf", "dev" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v3/me", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v3/configs/config/secrets/names?project={{c.proj}}&config={{c.conf}}", .pick = "names[]" }, .{ .name = "getz", .meth = .get, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/v3/configs/config/secret?project={{c.proj}}&config={{c.conf}}&name={{1}}", .pick = "value.computed" } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ttc-text-tran-cohe"; pub const hint = " - put a Cohere trial key (non-commercial) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.cohere.com" }, .{ "modl", "command-a-translate-08-2025" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/models?page_size=1", .say = "up" }, .{ .name = "tran", .meth = .post, .help = "lang text", .argn = 2, .urlz = "https://{{c.host}}/v2/chat", .body = "{\"model\":\"{{c.modl}}\",\"messages\":[{\"role\":\"user\",\"content\":\"Translate into {{1}}. Reply with the translation only: {{2}}\"}]}", .kind = .json, .pick = "message.content[].text" } };

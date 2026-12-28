@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ce-cron-easy"; pub const hint = " - put an EasyCron API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "www.easycron.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/rest/timezone?token={{k}}", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/rest/list?token={{k}}", .pick = "cron_jobs[].url" }, .{ .name = "make", .meth = .get, .help = "link expr", .argn = 2, .urlz = "https://{{c.host}}/rest/add?token={{k}}&url={{1}}&cron_expression={{2}}", .live = true }, .{ .name = "drop", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/rest/delete?token={{k}}&id={{1}}", .live = true } };

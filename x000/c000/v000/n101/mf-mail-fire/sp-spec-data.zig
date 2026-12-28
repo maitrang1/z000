@@ -1,0 +1,17 @@
+pub const name = "mf-mail-fire";
+pub const host = "relay.firefox.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .pref;
+pub const hdnm = "";
+pub const pref = "Token ";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/api/v1/relayaddresses/";
+pub const body = "{\"description\":\"{1}\",\"enabled\":true}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/api/v1/relayaddresses/";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

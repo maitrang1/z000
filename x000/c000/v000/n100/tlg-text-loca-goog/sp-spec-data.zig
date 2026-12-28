@@ -1,0 +1,4 @@
+pub const name = "tlg-text-loca-goog"; pub const keyn: usize = 1; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "x-goog-api-key", "{k1}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "tran", .help = "target text", .argc = 2, .verb = "POST", .urlz = "https://translation.googleapis.com/language/translate/v2", .ctyp = "application/json", .body = "{\"q\":\"{2}\",\"target\":\"{1}\",\"format\":\"text\"}", .pick = "data.translations.0.translatedText" }, .{ .name = "lang", .help = "", .argc = 0, .verb = "GET", .urlz = "https://translation.googleapis.com/language/translate/v2/languages" } };

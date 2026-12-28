@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sb-spor-ball"; pub const hint = " - put a BallDontLie API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.balldontlie.io" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/teams", .say = "up" }, .{ .name = "team", .meth = .get, .urlz = "https://{{c.host}}/v1/teams", .pick = "data[].full_name" }, .{ .name = "play", .meth = .get, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/v1/players?search={{1}}", .pick = "data" }, .{ .name = "game", .meth = .get, .help = "date", .argn = 1, .urlz = "https://{{c.host}}/v1/games?dates[]={{1}}", .pick = "data" } };

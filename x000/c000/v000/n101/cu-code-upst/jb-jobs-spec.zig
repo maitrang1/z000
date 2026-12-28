@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cu-code-upst"; pub const hint = " - put an Upstash Box API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "us-east-1.box.upstash.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-box-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v2/box", .say = "up" }, .{ .name = "make", .meth = .post, .help = "runt", .argn = 1, .urlz = "https://{{c.host}}/v2/box", .body = "{\"runtime\":\"{{1}}\"}", .kind = .json, .live = true }, .{ .name = "exec", .meth = .post, .help = "iden comd", .argn = 2, .urlz = "https://{{c.host}}/v2/box/{{1}}/exec", .body = "{\"command\":[\"sh\",\"-c\",\"{{2}}\"]}", .kind = .json, .live = true } };

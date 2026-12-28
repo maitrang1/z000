@@ -1,0 +1,17 @@
+pub const name = "ns-noti-slac";
+pub const host = "hooks.slack.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .path;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/services/{K}";
+pub const body = "{\"text\":\":rotating_light: {1}\"}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "-";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

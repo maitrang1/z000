@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "dh-dnsz-hetz"; pub const hint = " - put a Hetzner API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.hetzner.cloud" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/zones?per_page=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1/zones", .pick = "zones[].name" }, .{ .name = "recs", .meth = .get, .help = "zone", .argn = 1, .urlz = "https://{{c.host}}/v1/zones/{{1}}/rrsets", .pick = "rrsets" }, .{ .name = "make", .meth = .post, .help = "zone name value", .argn = 3, .urlz = "https://{{c.host}}/v1/zones/{{1}}/rrsets", .body = "{\"name\":\"{{2}}\",\"type\":\"A\",\"ttl\":300,\"records\":[{\"value\":\"{{3}}\"}]}", .kind = .json, .live = true } };

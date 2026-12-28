@@ -1,0 +1,4 @@
+pub const name = "ta-trac-axio"; pub const keyn: usize = 1; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Bearer {k1}" }, .{ "x-axiom-dataset", "{v.dset}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "send", .help = "otlp.json", .argc = 1, .verb = "POST", .urlz = "https://{v.host}/v1/traces", .ctyp = "application/json", .body = "@1" }, .{ .name = "quer", .help = "apl from to", .argc = 3, .verb = "POST", .urlz = "https://{v.host}/v1/datasets/_apl?format=tabular", .ctyp = "application/json", .body = "{\"apl\":\"{1}\",\"startTime\":\"{2}\",\"endTime\":\"{3}\"}" } };

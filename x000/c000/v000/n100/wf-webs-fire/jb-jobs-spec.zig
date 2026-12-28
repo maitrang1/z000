@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "wf-webs-fire"; pub const hint = " - put an fc- API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.firecrawl.dev" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v2/team/credit-usage", .say = "up" }, .{ .name = "scra", .meth = .post, .help = "url", .argn = 1, .urlz = "https://{{c.host}}/v2/scrape", .body = "{\"url\":\"{{1}}\",\"formats\":[\"markdown\"]}", .kind = .json, .pick = "data.markdown" }, .{ .name = "find", .meth = .post, .help = "query", .argn = 1, .urlz = "https://{{c.host}}/v2/search", .body = "{\"query\":\"{{1}}\",\"limit\":10}", .kind = .json, .pick = "data.web[].url" } };

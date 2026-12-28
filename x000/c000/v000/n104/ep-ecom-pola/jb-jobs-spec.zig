@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ep-ecom-pola"; pub const hint = " - put a Polar organization access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.polar.sh" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/products/?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1/products/" }, .{ .name = "ordr", .meth = .get, .urlz = "https://{{c.host}}/v1/orders/?limit=20" }, .{ .name = "link", .meth = .post, .help = "prod", .argn = 1, .urlz = "https://{{c.host}}/v1/checkout-links/", .body = "{\"product_id\":\"{{1}}\",\"payment_processor\":\"stripe\"}", .kind = .json, .pick = "url", .live = true } };

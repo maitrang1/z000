@@ -1,0 +1,18 @@
+pub const name = "ps-push-simp";
+pub const host = "api.simplepush.io";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .path;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/send";
+pub const body = "key={k}&msg={1}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "-";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = true;

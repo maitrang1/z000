@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "mm-mail-mtml"; pub const hint = " - put a Mutant Mail API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "app.mutantmail.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "x-requested-with", "XMLHttpRequest" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v1/account-details", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/v1/aliases", .pick = "data[].email" }, .{ .name = "make", .meth = .post, .help = "text", .argn = 1, .urlz = "https://{{c.host}}/api/v1/aliases", .body = "{\"description\":\"{{1}}\"}", .kind = .json, .live = true } };

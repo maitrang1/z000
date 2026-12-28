@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sf-serv-fire"; pub const hint = " - put a Google OAuth access token or ID token (expires in 1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "cloudfunctions.googleapis.com" }, .{ "hosf", "" }, .{ "proj", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v2/projects/{{c.proj}}/locations/-/functions?pageSize=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v2/projects/{{c.proj}}/locations/-/functions", .pick = "functions[].name" }, .{ .name = "call", .meth = .post, .help = "func json", .argn = 2, .urlz = "https://{{c.hosf}}/{{1}}", .body = "{\"data\":{{j2}}}", .kind = .json, .live = true } };

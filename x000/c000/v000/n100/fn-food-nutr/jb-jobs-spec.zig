@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "fn-food-nutr"; pub const hint = " - put the Nutritionix app id and key as ID:KEY in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-app-id", "{{k1}}" }, .{ "x-app-key", "{{k2}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://trackapi.nutritionix.com/v2/search/instant?query=egg", .say = "up" }, .{ .name = "find", .meth = .get, .help = "word", .argn = 1, .urlz = "https://trackapi.nutritionix.com/v2/search/instant?query={{1}}" }, .{ .name = "info", .meth = .post, .help = "text", .argn = 1, .urlz = "https://trackapi.nutritionix.com/v2/natural/nutrients", .body = "{\"query\":\"{{1}}\"}", .kind = .json, .pick = "foods[]" } };

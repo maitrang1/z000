@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "gs-game-scre"; pub const hint = " - put devid:devpassword of ScreenScraper in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.screenscraper.fr" }, .{ "soft", "n000" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api2/ssinfraInfos.php?devid={{k1}}&devpassword={{k2}}&softname={{c.soft}}&output=json", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api2/systemesListe.php?devid={{k1}}&devpassword={{k2}}&softname={{c.soft}}&output=json" }, .{ .name = "game", .meth = .get, .help = "system-id rom-name", .argn = 2, .urlz = "https://{{c.host}}/api2/jeuInfos.php?devid={{k1}}&devpassword={{k2}}&softname={{c.soft}}&output=json&systemeid={{1}}&romnom={{2}}" } };

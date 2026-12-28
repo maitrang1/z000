@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ua-user-ampl"; pub const hint = " - put the Amplitude API key and secret as KEY:SECRET in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://amplitude.com/api/2/events/list", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://amplitude.com/api/2/events/list", .pick = "data[].name" }, .{ .name = "send", .meth = .post, .help = "user name", .argn = 2, .urlz = "https://api2.amplitude.com/2/httpapi", .body = "{\"api_key\":\"{{k1}}\",\"events\":[{\"user_id\":\"{{1}}\",\"event_type\":\"{{2}}\"}]}", .kind = .json, .say = "sent", .live = true } };

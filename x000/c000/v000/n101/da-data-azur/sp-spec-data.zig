@@ -1,0 +1,17 @@
+pub const name = "da-data-azur";
+pub const host = "{a}.blob.core.windows.net";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .sasz;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/{1}?restype=container&comp=list";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/?comp=list";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

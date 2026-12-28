@@ -1,0 +1,17 @@
+pub const name = "tn-trac-newr";
+pub const host = "trace-api.newrelic.com";
+pub const modl = "";
+pub const usag = " ARG1 ARG2 ARG3";
+pub const need: usize = 3;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "Api-Key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/trace/v1";
+pub const body = "[{\"spans\":[{\"trace.id\":\"{1}\",\"id\":\"{2}\",\"attributes\":{\"name\":\"{3}\",\"duration.ms\":1}}]}]";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "-";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{ "Data-Format", "newrelic" };
+pub const form = false;

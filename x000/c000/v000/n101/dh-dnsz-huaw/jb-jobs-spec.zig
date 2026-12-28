@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "dh-dnsz-huaw"; pub const hint = " - put a Huawei Cloud IAM token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "dns.ap-southeast-1.myhuaweicloud.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-auth-token", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.hosn}}/v2/zones?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.hosn}}/v2/zones" }, .{ .name = "recs", .meth = .get, .help = "zone", .argn = 1, .urlz = "https://{{c.hosn}}/v2/zones/{{1}}/recordsets" }, .{ .name = "push", .meth = .post, .help = "zone name type valu", .argn = 4, .urlz = "https://{{c.hosn}}/v2/zones/{{1}}/recordsets", .body = "{\"name\":\"{{2}}\",\"type\":\"{{3}}\",\"records\":[\"{{4}}\"]}", .kind = .json, .pick = "id", .live = true } };

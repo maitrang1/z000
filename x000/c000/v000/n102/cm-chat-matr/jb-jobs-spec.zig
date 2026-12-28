@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cm-chat-matr"; pub const hint = " - put a Matrix access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "matrix.org" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/_matrix/client/v3/account/whoami", .pick = "user_id" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/_matrix/client/v3/joined_rooms", .pick = "joined_rooms[]" }, .{ .name = "send", .meth = .put, .help = "room txid text", .argn = 3, .urlz = "https://{{c.host}}/_matrix/client/v3/rooms/{{1}}/send/m.room.message/{{2}}", .body = "{\"msgtype\":\"m.text\",\"body\":\"{{3}}\"}", .kind = .json, .pick = "event_id", .live = true } };

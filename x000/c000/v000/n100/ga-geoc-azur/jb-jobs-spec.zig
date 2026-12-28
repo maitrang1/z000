@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ga-geoc-azur"; pub const hint = " - put an Azure Maps subscription key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "atlas.microsoft.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "subscription-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/geocode?api-version=2025-01-01&query=London&top=1", .say = "up" }, .{ .name = "find", .meth = .get, .help = "address", .argn = 1, .urlz = "https://{{c.host}}/geocode?api-version=2025-01-01&query={{1}}&top=5", .pick = "features" }, .{ .name = "back", .meth = .get, .help = "lon lat", .argn = 2, .urlz = "https://{{c.host}}/reverseGeocode?api-version=2025-01-01&coordinates={{1}},{{2}}", .pick = "features" } };

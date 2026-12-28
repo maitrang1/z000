@@ -1,0 +1,4 @@
+pub const name = "hn-hlth-npir"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "show", .help = "npi", .argc = 1, .verb = "GET", .urlz = "https://npiregistry.cms.hhs.gov/api/?version=2.1&number={1}" }, .{ .name = "srch", .help = "lastname state", .argc = 2, .verb = "GET", .urlz = "https://npiregistry.cms.hhs.gov/api/?version=2.1&last_name={1}&state={2}&limit=10" } };

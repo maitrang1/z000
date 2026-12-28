@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cg-cdnz-gith"; pub const hint = " - put a GitHub token with Pages rights in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "user", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "accept", "application/vnd.github+json" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.github.com/user", .pick = "login" }, .{ .name = "info", .meth = .get, .help = "repo", .argn = 1, .urlz = "https://api.github.com/repos/{{c.user}}/{{1}}/pages" }, .{ .name = "getz", .meth = .get, .help = "path", .argn = 1, .urlz = "https://{{c.user}}.github.io/{{p1}}" }, .{ .name = "pubz", .meth = .post, .help = "repo", .argn = 1, .urlz = "https://api.github.com/repos/{{c.user}}/{{1}}/pages/builds", .say = "queued", .live = true } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "smt-stok-mark-trad"; pub const hint = " - put a Tradier access token (needs a US account) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.tradier.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "accept", "application/json" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/markets/clock", .say = "up" }, .{ .name = "quot", .meth = .get, .help = "symbols", .argn = 1, .urlz = "https://{{c.host}}/v1/markets/quotes?symbols={{1}}", .pick = "quotes" }, .{ .name = "hist", .meth = .get, .help = "symbol", .argn = 1, .urlz = "https://{{c.host}}/v1/markets/history?symbol={{1}}", .pick = "history" } };

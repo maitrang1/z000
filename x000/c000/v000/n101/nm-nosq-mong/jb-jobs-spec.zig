@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "nm-nosq-mong"; pub const hint = " - put an Atlas service account access token (expires in 1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "cloud.mongodb.com" }, .{ "proj", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "accept", "application/vnd.atlas.2024-08-05+json" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/atlas/v2/groups", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/atlas/v2/groups/{{c.proj}}/clusters" }, .{ .name = "getz", .meth = .get, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/api/atlas/v2/groups/{{c.proj}}/clusters/{{1}}" } };

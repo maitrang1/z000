@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "lo-logs-orac"; pub const hint = "";
+pub const conf = [_][2][]const u8{ .{ "tool", "oci" }, .{ "logz", "" }, .{ "comp", "" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .exec, .body = "{{c.tool}} --version" }, .{ .name = "list", .meth = .exec, .body = "{{c.tool}} logging log-group list --compartment-id {{c.comp}}" }, .{ .name = "send", .meth = .exec, .help = "entries-json", .argn = 1, .body = "{{c.tool}} logging-ingestion put-logs --log-id {{c.logz}} --specversion 1.0 --log-entry-batches {{1}}", .live = true }, .{ .name = "find", .meth = .exec, .help = "query start end", .argn = 3, .body = "{{c.tool}} logging-search search-logs --search-query {{1}} --time-start {{2}} --time-end {{3}}" } };

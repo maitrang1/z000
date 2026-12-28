@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pv-proj-viku"; pub const hint = " - put a Vikunja API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "127.0.0.1:3456" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v1/user", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/v1/projects", .pick = "[].title" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/api/v1/tasks/{{1}}" }, .{ .name = "make", .meth = .put, .help = "project-id title", .argn = 2, .urlz = "https://{{c.host}}/api/v1/projects/{{1}}/tasks", .body = "{\"title\":\"{{2}}\"}", .kind = .json, .pick = "id", .live = true } };

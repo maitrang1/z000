@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "dn-docs-noti"; pub const hint = " - put an internal integration secret in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.notion.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "notion-version", "2022-06-28" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/users/me", .say = "up" }, .{ .name = "find", .meth = .post, .help = "query", .argn = 1, .urlz = "https://{{c.host}}/v1/search", .body = "{\"query\":\"{{1}}\",\"page_size\":20}", .kind = .json, .pick = "results[].id" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/v1/blocks/{{1}}/children?page_size=100", .pick = "results[]" } };

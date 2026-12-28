@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cp-cron-pref"; pub const hint = " - put a Prefect API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.prefect.cloud" }, .{ "acct", "" }, .{ "work", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/api/accounts/{{c.acct}}/workspaces/{{c.work}}/flows/count", .body = "{}", .kind = .json, .say = "up" }, .{ .name = "list", .meth = .post, .urlz = "https://{{c.host}}/api/accounts/{{c.acct}}/workspaces/{{c.work}}/deployments/filter", .body = "{}", .kind = .json }, .{ .name = "runz", .meth = .post, .help = "depl-id", .argn = 1, .urlz = "https://{{c.host}}/api/accounts/{{c.acct}}/workspaces/{{c.work}}/deployments/{{1}}/create_flow_run", .body = "{}", .kind = .json, .live = true } };

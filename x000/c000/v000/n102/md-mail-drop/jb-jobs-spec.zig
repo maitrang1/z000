@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "md-mail-drop"; pub const hint = " - put a DropMail API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://dropmail.me/api/graphql/{{k}}?query=query%7Bdomains%7Bname%7D%7D", .say = "up" }, .{ .name = "make", .meth = .post, .urlz = "https://dropmail.me/api/graphql/{{k}}", .body = "{\"query\":\"mutation{introduceSession{id,expiresAt,addresses{address}}}\"}", .kind = .json, .pick = "data.introduceSession" }, .{ .name = "list", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://dropmail.me/api/graphql/{{k}}?query=query%7Bsession(id%3A%22{{1}}%22)%7Bmails%7BfromAddr%2CheaderSubject%2Ctext%7D%7D%7D" } };

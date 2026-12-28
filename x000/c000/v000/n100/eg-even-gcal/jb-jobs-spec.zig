@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "eg-even-gcal"; pub const hint = " - put a Google API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "www.googleapis.com" }, .{ "cale", "en.usa#holiday@group.v.calendar.google.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/calendar/v3/calendars/{{c.cale}}/events?maxResults=1&key={{k}}", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/calendar/v3/calendars/{{c.cale}}/events?maxResults=50&singleEvents=true&orderBy=startTime&key={{k}}", .pick = "items[].summary" }, .{ .name = "find", .meth = .get, .help = "text", .argn = 1, .urlz = "https://{{c.host}}/calendar/v3/calendars/{{c.cale}}/events?q={{1}}&key={{k}}" } };

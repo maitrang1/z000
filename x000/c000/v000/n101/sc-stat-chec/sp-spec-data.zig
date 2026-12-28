@@ -1,0 +1,17 @@
+pub const name = "sc-stat-chec";
+pub const host = "api.checklyhq.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .bear;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/v1/status-pages/{1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v1/status-pages";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{ "x-checkly-account", "{a}" };
+pub const form = false;

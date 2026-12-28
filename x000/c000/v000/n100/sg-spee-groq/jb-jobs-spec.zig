@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sg-spee-groq"; pub const hint = " - put the Groq API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "modl", "whisper-large-v3-turbo" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "content-type", "multipart/form-data; boundary=zz0boundary0zz" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.groq.com/openai/v1/models", .say = "up" }, .{ .name = "read", .meth = .post, .help = "link", .argn = 1, .urlz = "https://api.groq.com/openai/v1/audio/transcriptions", .body = "--zz0boundary0zz\\r\\nContent-Disposition: form-data; name=\"model\"\\r\\n\\r\\n{{c.modl}}\\r\\n--zz0boundary0zz\\r\\nContent-Disposition: form-data; name=\"url\"\\r\\n\\r\\n{{1}}\\r\\n--zz0boundary0zz--\\r\\n", .kind = .text, .pick = "text" } };

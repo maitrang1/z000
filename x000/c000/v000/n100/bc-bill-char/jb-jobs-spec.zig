@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "bc-bill-char"; pub const hint = " - put the site API key followed by a colon (key:) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.hosn}}/api/v2/customers?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.hosn}}/api/v2/subscriptions?limit=20", .pick = "list[].subscription.id" }, .{ .name = "make", .meth = .post, .help = "email", .argn = 1, .urlz = "https://{{c.hosn}}/api/v2/customers", .body = "email={{1}}", .kind = .form, .pick = "customer.id", .live = true } };

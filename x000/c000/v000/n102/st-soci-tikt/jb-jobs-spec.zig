@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "st-soci-tikt"; pub const hint = " - put a TikTok user access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://open.tiktokapis.com/v2/user/info/?fields=display_name", .say = "up" }, .{ .name = "send", .meth = .post, .help = "link titl", .argn = 2, .urlz = "https://open.tiktokapis.com/v2/post/publish/video/init/", .body = "{\"post_info\":{\"title\":\"{{2}}\",\"privacy_level\":\"SELF_ONLY\"},\"source_info\":{\"source\":\"PULL_FROM_URL\",\"video_url\":\"{{1}}\"}}", .kind = .json, .pick = "data.publish_id", .live = true } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "qc-qrco-clou"; pub const hint = " - put a Cloudmersive API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.cloudmersive.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "apikey", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/barcode/generate/qrcode", .body = "\"ping\"", .kind = .json, .say = "up" }, .{ .name = "qrco", .meth = .post, .help = "text out-png", .argn = 2, .urlz = "https://{{c.host}}/barcode/generate/qrcode", .body = "\"{{1}}\"", .kind = .json, .save = 2, .live = true }, .{ .name = "code", .meth = .post, .help = "text out-png", .argn = 2, .urlz = "https://{{c.host}}/barcode/generate/code128-by-value", .body = "\"{{1}}\"", .kind = .json, .save = 2, .live = true } };

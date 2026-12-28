@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ivn-imag-view-nvid"; pub const hint = " - put an NVIDIA API key (nvapi-...) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "integrate.api.nvidia.com" }, .{ "modl", "meta/llama-3.2-11b-vision-instruct" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/models", .say = "up" }, .{ .name = "askz", .meth = .post, .help = "prmt file", .argn = 2, .urlz = "https://{{c.host}}/v1/chat/completions", .body = "{\"model\":\"{{c.modl}}\",\"max_tokens\":1024,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"{{1}}\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/jpeg;base64,{{b2}}\"}}]}]}", .kind = .json, .pick = "choices[].message.content" } };

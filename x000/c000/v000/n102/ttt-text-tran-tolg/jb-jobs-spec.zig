@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ttt-text-tran-tolg"; pub const hint = " - put the Tolgee project API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "app.tolgee.io" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "X-API-Key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v2/api-keys/current", .say = "up" }, .{ .name = "list", .meth = .get, .help = "lang", .argn = 1, .urlz = "https://{{c.host}}/v2/projects/translations/{{1}}" }, .{ .name = "putz", .meth = .post, .help = "name lang text", .argn = 3, .urlz = "https://{{c.host}}/v2/projects/translations", .body = "{\"key\":\"{{1}}\",\"translations\":{\"{{2}}\":\"{{3}}\"}}", .kind = .json, .say = "stored", .live = true } };

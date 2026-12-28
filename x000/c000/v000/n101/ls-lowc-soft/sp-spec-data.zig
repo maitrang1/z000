@@ -1,0 +1,4 @@
+pub const name = "ls-lowc-soft"; pub const keyn: usize = 1; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "softr-api-key", "{k1}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "base", .help = "", .argc = 0, .verb = "GET", .urlz = "https://tables-api.softr.io/api/v1/databases" }, .{ .name = "tabz", .help = "dbid", .argc = 1, .verb = "GET", .urlz = "https://tables-api.softr.io/api/v1/databases/{1}/tables" }, .{ .name = "list", .help = "dbid tableid", .argc = 2, .verb = "GET", .urlz = "https://tables-api.softr.io/api/v1/databases/{1}/tables/{2}/records?limit=50" } };

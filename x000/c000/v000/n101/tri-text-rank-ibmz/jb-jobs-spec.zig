@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "tri-text-rank-ibmz"; pub const hint = " - put an IBM Cloud IAM access token (expires in 1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "us-south.ml.cloud.ibm.com" }, .{ "proj", "" }, .{ "modl", "cross-encoder/ms-marco-minilm-l-12-v2" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.hosn}}/ml/v1/foundation_model_specs?version=2024-05-01&limit=1", .say = "up" }, .{ .name = "rank", .meth = .post, .help = "text docs", .argn = 2, .urlz = "https://{{c.hosn}}/ml/v1/text/rerank?version=2024-05-01", .body = "{\"model_id\":\"{{c.modl}}\",\"project_id\":\"{{c.proj}}\",\"query\":\"{{1}}\",\"inputs\":{{j2}}}", .kind = .json, .pick = "results" } };

@@ -1,0 +1,4 @@
+pub const name = "my-malw-yarf"; pub const keyn: usize = 1; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "auth-key", "{k1}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "hash", .help = "hash", .argc = 1, .verb = "POST", .urlz = "https://yaraify-api.abuse.ch/api/v1/", .ctyp = "application/json", .body = "{\"query\":\"lookup_hash\",\"search_term\":\"{1}\"}" }, .{ .name = "yara", .help = "rule", .argc = 1, .verb = "POST", .urlz = "https://yaraify-api.abuse.ch/api/v1/", .ctyp = "application/json", .body = "{\"query\":\"get_yara\",\"search_term\":\"{1}\",\"result_max\":25}" } };

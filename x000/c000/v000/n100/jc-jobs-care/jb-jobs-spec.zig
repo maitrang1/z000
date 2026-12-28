@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "jc-jobs-care"; pub const hint = " - put APIKEY: (the publisher API key, then a colon) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "search.api.careerjet.net" }, .{ "loca", "en_GB" }, .{ "page", "" }, .{ "uaip", "" }, .{ "agen", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" }, .{ "referer", "{{c.page}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v4/query?locale_code={{c.loca}}&keywords=developer&page_size=1&user_ip={{c.uaip}}&user_agent={{c.agen}}", .say = "up" }, .{ .name = "find", .meth = .get, .help = "words place", .argn = 2, .urlz = "https://{{c.host}}/v4/query?locale_code={{c.loca}}&keywords={{1}}&location={{2}}&user_ip={{c.uaip}}&user_agent={{c.agen}}", .pick = "jobs[].title" } };

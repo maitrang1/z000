@@ -1,0 +1,4 @@
+pub const name = "sd-subd-dese"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Token {k1}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "list", .help = "", .argc = 0, .verb = "GET", .urlz = "https://desec.io/api/v1/domains/" }, .{ .name = "recs", .help = "domain", .argc = 1, .verb = "GET", .urlz = "https://desec.io/api/v1/domains/{1}/rrsets/" }, .{ .name = "make", .help = "name.dedyn.io", .argc = 1, .verb = "POST", .urlz = "https://desec.io/api/v1/domains/", .ctyp = "application/json", .body = "{\"name\":\"{1}\"}" } };

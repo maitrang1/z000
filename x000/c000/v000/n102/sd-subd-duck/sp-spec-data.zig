@@ -1,0 +1,18 @@
+pub const name = "sd-subd-duck";
+pub const host = "www.duckdns.org";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .quer;
+pub const hdnm = "token";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/update?domains={1}&ip={2}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "-";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

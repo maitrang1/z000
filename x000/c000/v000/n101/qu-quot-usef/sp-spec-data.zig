@@ -1,0 +1,4 @@
+pub const name = "qu-quot-usef"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "rand", .help = "", .argc = 0, .verb = "GET", .urlz = "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en", .pick = "text" }, .{ .name = "tody", .help = "", .argc = 0, .verb = "GET", .urlz = "https://uselessfacts.jsph.pl/api/v2/facts/today?language=en", .pick = "text" } };

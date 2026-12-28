@@ -1,0 +1,17 @@
+pub const name = "ec-econ-cens";
+pub const host = "api.census.gov";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .quer;
+pub const hdnm = "key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/data/2023/acs/acs1?get=NAME,B01001_001E&for=state:{1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/data/2023/acs/acs1?get=NAME&for=state:06";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

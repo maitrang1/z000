@@ -1,0 +1,3 @@
+const std = @import("std"); const Io = std.Io; const et = @import("et-erro-type.zig"); const xp = @import("xp-expd-text.zig"); const spec = @import("sp-spec-data.zig"); pub const Ctxz = xp.Ctxz;
+fn emit(ctxz: Ctxz, data: []const u8) !void { if (ctxz.outz) |path| return Io.Dir.cwd().writeFile(ctxz.iozz, .{ .sub_path = path, .data = data }) catch et.Fail.OutzFail; Io.File.stdout().writeStreamingAll(ctxz.iozz, data) catch return et.Fail.OutzFail; if (data.len > 0 and data[data.len - 1] != '\n') Io.File.stdout().writeStreamingAll(ctxz.iozz, "\n") catch {}; }
+pub fn runz(ctxz: Ctxz, cmdz: spec.Cmdz) !void { try emit(ctxz, try xp.expd(ctxz, cmdz.path, .rawz)); }

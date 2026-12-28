@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ss-spre-shdb"; pub const hint = " - put a SheetDB bearer token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "sheetdb.io" }, .{ "apid", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v1/{{c.apid}}/count", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/v1/{{c.apid}}", .pick = "[]" }, .{ .name = "find", .meth = .get, .help = "column value", .argn = 2, .urlz = "https://{{c.host}}/api/v1/{{c.apid}}/search?{{1}}={{2}}", .pick = "[]" }, .{ .name = "adds", .meth = .post, .help = "row-json", .argn = 1, .urlz = "https://{{c.host}}/api/v1/{{c.apid}}", .body = "{\"data\":[{{j1}}]}", .kind = .json, .live = true } };

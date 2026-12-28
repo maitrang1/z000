@@ -1,0 +1,2 @@
+const std = @import("std"); const et = @import("et-erro-type.zig"); const tmpl = @import("tm-tmpl-fill.zig");
+pub fn run(ctxz: tmpl.Ctxz, argv: []const []const u8) !void { var list: std.ArrayList([]const u8) = .empty; for (argv) |item| try list.append(ctxz.aren, try tmpl.fill(ctxz, item, .argv)); var chld = std.process.spawn(ctxz.iozz, .{ .argv = list.items }) catch return et.Fail.ExecMiss; const term = chld.wait(ctxz.iozz) catch return et.Fail.ExecFail; if (term != .exited or term.exited != 0) return et.Fail.ExecFail; }

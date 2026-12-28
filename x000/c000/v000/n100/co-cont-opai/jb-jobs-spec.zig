@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "co-cont-opai"; pub const hint = " - put the OpenAI API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "modl", "omni-moderation-latest" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.openai.com/v1/models", .say = "up" }, .{ .name = "chek", .meth = .post, .help = "text", .argn = 1, .urlz = "https://api.openai.com/v1/moderations", .body = "{\"model\":\"{{c.modl}}\",\"input\":\"{{1}}\"}", .kind = .json, .pick = "results[]" }, .{ .name = "file", .meth = .post, .help = "path", .argn = 1, .urlz = "https://api.openai.com/v1/moderations", .body = "{\"model\":\"{{c.modl}}\",\"input\":\"{{t1}}\"}", .kind = .json, .pick = "results[]" } };

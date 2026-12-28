@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cb-curr-bxco"; pub const hint = " - put a Banxico SIE token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "www.banxico.org.mx" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "Bmx-Token", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "usdm", .meth = .get, .urlz = "https://{{c.host}}/SieAPIRest/service/v1/series/SF43718/datos/oportuno", .pick = "bmx.series[].datos[].dato" }, .{ .name = "last", .meth = .get, .help = "serie", .argn = 1, .urlz = "https://{{c.host}}/SieAPIRest/service/v1/series/{{1}}/datos/oportuno" }, .{ .name = "span", .meth = .get, .help = "serie from to", .argn = 3, .urlz = "https://{{c.host}}/SieAPIRest/service/v1/series/{{1}}/datos/{{2}}/{{3}}" } };

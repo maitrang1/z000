@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ea-edge-appw"; pub const hint = " - put an Appwrite API key with execution scope in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "cloud.appwrite.io" }, .{ "proj", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-appwrite-key", "{{k}}" }, .{ "x-appwrite-project", "{{c.proj}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/functions", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1/functions" }, .{ .name = "runz", .meth = .post, .help = "func body", .argn = 2, .urlz = "https://{{c.host}}/v1/functions/{{1}}/executions", .body = "{\"body\":\"{{2}}\"}", .kind = .json, .pick = "responseBody", .live = true } };

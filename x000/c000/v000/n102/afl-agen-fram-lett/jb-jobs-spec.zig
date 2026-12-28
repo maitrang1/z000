@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "afl-agen-fram-lett"; pub const hint = " - put the Letta API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.letta.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/agents?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1/agents", .pick = "[].id" }, .{ .name = "send", .meth = .post, .help = "agnt text", .argn = 2, .urlz = "https://{{c.host}}/v1/agents/{{1}}/messages", .body = "{\"messages\":[{\"role\":\"user\",\"content\":\"{{2}}\"}]}", .kind = .json, .pick = "messages[]", .live = true } };

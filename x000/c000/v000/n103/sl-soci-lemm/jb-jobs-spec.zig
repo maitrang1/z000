@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sl-soci-lemm"; pub const hint = " - put a Lemmy login token (jwt) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "lemmy.ml" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v3/site", .say = "up" }, .{ .name = "list", .meth = .get, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/api/v3/post/list?community_name={{1}}&limit=10", .pick = "posts[].post.name" }, .{ .name = "post", .meth = .post, .help = "community-id title text", .argn = 3, .urlz = "https://{{c.host}}/api/v3/post", .body = "{\"community_id\":{{j1}},\"name\":\"{{2}}\",\"body\":\"{{3}}\"}", .kind = .json, .pick = "post_view.post.id", .live = true } };

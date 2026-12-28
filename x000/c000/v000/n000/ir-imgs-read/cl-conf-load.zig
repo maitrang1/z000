@@ -1,5 +1,5 @@
 const std = @import("std"); const builtin = @import("builtin"); const Io = std.Io; const erro = @import("et-erro-type.zig"); pub const confName = "ac-conf.json";
-pub const Vend = struct { name: []const u8, exec_path: []const u8, modl_name: []const u8 = "", limt_coun: u64 = 0, wind_type: []const u8 = "aday", cool_secs: u32 = 300, chck_date: []const u8 = "" };
+pub const Vend = struct { name: []const u8, exec_path: []const u8, modl_name: []const u8 = "", limt_coun: u64 = 0, tier_numb: u8 = 2, wind_type: []const u8 = "aday", cool_secs: u32 = 300, chck_date: []const u8 = "" };
 pub const Conf = struct { time_secs: u32 = 180, loca_path: []const u8 = "", vend_list: []const Vend = &.{} };
 pub const Bund = struct { conf: Conf, dire: []const u8 };
 fn readDire(iozz: Io, aren: std.mem.Allocator, dire: []const u8) ?[]u8 { const path = std.fs.path.join(aren, &.{ dire, confName }) catch return null; return Io.Dir.cwd().readFileAlloc(iozz, path, aren, .limited(65536)) catch null; }

@@ -1,0 +1,17 @@
+pub const name = "bz-back-zoho";
+pub const host = "api.catalyst.zoho.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .pref;
+pub const hdnm = "";
+pub const pref = "Zoho-oauthtoken ";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/baas/v1/project/{a}/table/{1}/row";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/baas/v1/project/{a}/table";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

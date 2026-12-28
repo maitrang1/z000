@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "em-erro-memf"; pub const hint = " - put email:apikey of memfault in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.memfault.com" }, .{ "orga", "" }, .{ "proj", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v0/organizations/{{c.orga}}/projects/{{c.proj}}/devices?per_page=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/v0/organizations/{{c.orga}}/projects/{{c.proj}}/devices", .pick = "data[].device_serial" }, .{ .name = "isue", .meth = .get, .urlz = "https://{{c.host}}/api/v0/organizations/{{c.orga}}/projects/{{c.proj}}/issues" } };

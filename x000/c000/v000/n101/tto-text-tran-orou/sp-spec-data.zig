@@ -1,0 +1,17 @@
+pub const name = "tto-text-tran-orou";
+pub const host = "openrouter.ai";
+pub const modl = "openrouter/free";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .bear;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/api/v1/chat/completions";
+pub const body = "{\"model\":\"{m}\",\"messages\":[{\"role\":\"user\",\"content\":\"Translate to {2}. Reply with the translation only: {1}\"}]}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/api/v1/key";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

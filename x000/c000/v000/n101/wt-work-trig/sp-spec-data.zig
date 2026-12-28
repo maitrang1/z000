@@ -1,0 +1,17 @@
+pub const name = "wt-work-trig";
+pub const host = "api.trigger.dev";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .bear;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/api/v1/tasks/{1}/trigger";
+pub const body = "{\"payload\":{\"text\":\"{2}\"}}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/api/v1/runs?page%5Bsize%5D=10";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

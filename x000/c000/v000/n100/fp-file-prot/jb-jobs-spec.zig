@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "fp-file-prot"; pub const hint = " - this app needs no key";
+pub const conf = [_][2][]const u8{ .{ "remo", "proton" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .exec, .body = "rclone\nabout\n{{c.remo}}:", .kind = .text }, .{ .name = "list", .meth = .exec, .help = "path", .argn = 1, .body = "rclone\nlsf\n{{c.remo}}:{{1}}", .kind = .text }, .{ .name = "send", .meth = .exec, .help = "path dest", .argn = 2, .body = "rclone\ncopy\n--ignore-existing\n{{1}}\n{{c.remo}}:{{2}}", .kind = .text, .say = "sent", .live = true }, .{ .name = "link", .meth = .exec, .help = "path", .argn = 1, .body = "rclone\nlink\n{{c.remo}}:{{1}}", .kind = .text, .live = true } };

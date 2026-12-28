@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sb-sess-bett"; pub const hint = " - put a Better Stack API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "uptime.betterstack.com" }, .{ "sour", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v2/monitors?per_page=1", .say = "up" }, .{ .name = "code", .meth = .emit, .body = "<script>\n(function(w,d,s,u){w.betterstack=w.betterstack||function(){(w.betterstack.q=w.betterstack.q||[]).push(arguments)};var e=d.createElement(s);e.async=1;e.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(e,f)})(window,document,\"script\",\"https://betterstack.net/b.js\");\nbetterstack(\"init\",\"{{c.sour}}\",{sessionReplay:true});\n</script>\n", .kind = .text } };

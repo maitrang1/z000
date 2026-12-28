@@ -1,0 +1,18 @@
+pub const name = "fo-full-oram";
+pub const host = "cloud.orama.run";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .quer;
+pub const hdnm = "api-key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/v1/indexes/{a}/search";
+pub const body = "q=%7B%22term%22%3A%22{1}%22%7D";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "-";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = true;

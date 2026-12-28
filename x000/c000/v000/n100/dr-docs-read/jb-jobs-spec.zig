@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "dr-docs-read"; pub const hint = " - put a Read the Docs API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "readthedocs.org" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Token {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v3/projects/?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/v3/projects/", .pick = "results[].slug" }, .{ .name = "logs", .meth = .get, .help = "project", .argn = 1, .urlz = "https://{{c.host}}/api/v3/projects/{{1}}/builds/?limit=5" }, .{ .name = "make", .meth = .post, .help = "project version", .argn = 2, .urlz = "https://{{c.host}}/api/v3/projects/{{1}}/versions/{{2}}/builds/", .pick = "build.id", .live = true } };

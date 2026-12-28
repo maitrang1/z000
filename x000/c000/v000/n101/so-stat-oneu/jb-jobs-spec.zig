@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "so-stat-oneu"; pub const hint = " - put a OneUptime project API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "oneuptime.com" }, .{ "proj", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "apikey", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/api/monitor/count", .body = "{\"query\":{\"projectId\":\"{{c.proj}}\"}}", .kind = .json, .say = "up" }, .{ .name = "list", .meth = .post, .urlz = "https://{{c.host}}/api/monitor/get-list?limit=20&skip=0", .body = "{\"query\":{\"projectId\":\"{{c.proj}}\"},\"select\":{\"name\":true}}", .kind = .json }, .{ .name = "inci", .meth = .post, .urlz = "https://{{c.host}}/api/incident/get-list?limit=20&skip=0", .body = "{\"query\":{\"projectId\":\"{{c.proj}}\"},\"select\":{\"title\":true}}", .kind = .json } };

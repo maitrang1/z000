@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "rg-rout-grou"; pub const hint = " - put a Google Maps Platform API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "routes.googleapis.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "X-Goog-Api-Key", "{{k}}" }, .{ "X-Goog-FieldMask", "routes.distanceMeters,routes.duration" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/directions/v2:computeRoutes", .body = "{\"origin\":{\"address\":\"Hanoi\"},\"destination\":{\"address\":\"Hue\"}}", .kind = .json, .say = "up" }, .{ .name = "rout", .meth = .post, .help = "from to", .argn = 2, .urlz = "https://{{c.host}}/directions/v2:computeRoutes", .body = "{\"origin\":{\"address\":\"{{1}}\"},\"destination\":{\"address\":\"{{2}}\"},\"travelMode\":\"DRIVE\"}", .kind = .json, .pick = "routes[]" } };

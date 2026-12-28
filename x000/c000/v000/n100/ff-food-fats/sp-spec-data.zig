@@ -1,0 +1,4 @@
+pub const name = "ff-food-fats"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = "https://oauth.fatsecret.com/connect/token"; pub const tokBody = "grant_type=client_credentials&scope=basic"; pub const tokBasic = true;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Bearer {tokn}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "srch", .help = "food", .argc = 1, .verb = "GET", .urlz = "https://platform.fatsecret.com/rest/foods/search/v1?search_expression={1}&format=json" }, .{ .name = "show", .help = "foodid", .argc = 1, .verb = "GET", .urlz = "https://platform.fatsecret.com/rest/food/v4?food_id={1}&format=json" } };

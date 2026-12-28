@@ -1,0 +1,17 @@
+pub const name = "pt-pate-tsdr";
+pub const host = "tsdrapi.uspto.gov";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "USPTO-API-KEY";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/ts/cd/casestatus/sn{1}/info.json";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/ts/cd/casestatus/sn78787878/info.json";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

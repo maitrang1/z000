@@ -1,0 +1,4 @@
+pub const name = "rs-real-scld"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Basic {basc}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "send", .help = "room message", .argc = 2, .verb = "POST", .urlz = "https://api2.scaledrone.com/{k1}/{1}/publish", .ctyp = "application/json", .body = "{\"message\":\"{2}\"}" }, .{ .name = "stat", .help = "", .argc = 0, .verb = "GET", .urlz = "https://api2.scaledrone.com/{k1}/stats" } };

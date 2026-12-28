@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sd-spre-dire"; pub const hint = " - put a Directus static token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "127.0.0.1:8055" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/users/me", .say = "up" }, .{ .name = "list", .meth = .get, .help = "coll", .argn = 1, .urlz = "https://{{c.host}}/items/{{1}}?limit=25", .pick = "data" }, .{ .name = "getz", .meth = .get, .help = "coll iden", .argn = 2, .urlz = "https://{{c.host}}/items/{{1}}/{{2}}", .pick = "data" }, .{ .name = "make", .meth = .post, .help = "coll json", .argn = 2, .urlz = "https://{{c.host}}/items/{{1}}", .body = "{{j2}}", .kind = .json, .live = true } };

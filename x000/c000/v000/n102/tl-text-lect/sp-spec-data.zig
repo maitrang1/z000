@@ -1,0 +1,4 @@
+pub const name = "tl-text-lect"; pub const keyn: usize = 1; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "x-api-key", "{k1}" }, .{ "accept", "application/json" } };
+pub const cmds = [_]Cmdz{ .{ .name = "tran", .help = "target text", .argc = 2, .verb = "POST", .urlz = "https://api.lecto.ai/v1/translate/text", .ctyp = "application/json", .body = "{\"texts\":[\"{2}\"],\"to\":[\"{1}\"],\"from\":\"en\"}", .pick = "translations.0.translated.0" } };

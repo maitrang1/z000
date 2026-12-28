@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "gd-gpuz-data"; pub const hint = " - put a Datalore API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "datalore.jetbrains.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .help = "notebook", .argn = 1, .urlz = "https://{{c.host}}/api/reports/v1/{{1}}", .say = "up" }, .{ .name = "runz", .meth = .post, .help = "notebook", .argn = 1, .urlz = "https://{{c.host}}/api/run/v1/{{1}}/run", .body = "{}", .kind = .json, .live = true }, .{ .name = "logs", .meth = .get, .help = "notebook run", .argn = 2, .urlz = "https://{{c.host}}/api/run/v1/{{1}}/runs/{{2}}" } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "tmg-text-mine-groq"; pub const hint = " - put a Groq API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.groq.com" }, .{ "modl", "llama-3.1-8b-instant" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/openai/v1/models", .say = "up" }, .{ .name = "mine", .meth = .post, .help = "text", .argn = 1, .urlz = "https://{{c.host}}/openai/v1/chat/completions", .body = "{\"model\":\"{{c.modl}}\",\"response_format\":{\"type\":\"json_object\"},\"messages\":[{\"role\":\"system\",\"content\":\"Reply as JSON with keys entities, keywords, sentiment, summary.\"},{\"role\":\"user\",\"content\":\"{{1}}\"}]}", .kind = .json, .pick = "choices[].message.content" } };

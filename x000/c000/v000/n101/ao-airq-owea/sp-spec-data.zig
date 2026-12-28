@@ -1,0 +1,17 @@
+pub const name = "ao-airq-owea";
+pub const host = "api.openweathermap.org";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .quer;
+pub const hdnm = "appid";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/data/2.5/air_pollution?lat={1}&lon={2}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/data/2.5/air_pollution?lat=0&lon=0";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

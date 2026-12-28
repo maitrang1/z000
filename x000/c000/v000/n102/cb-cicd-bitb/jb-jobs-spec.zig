@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cb-cicd-bitb"; pub const hint = " - put a Bitbucket login as email:apitoken in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "repo", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.bitbucket.org/2.0/repositories/{{c.repo}}", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://api.bitbucket.org/2.0/repositories/{{c.repo}}/pipelines/?sort=-created_on", .pick = "values[]" }, .{ .name = "runz", .meth = .post, .help = "brch", .argn = 1, .urlz = "https://api.bitbucket.org/2.0/repositories/{{c.repo}}/pipelines/", .body = "{\"target\":{\"type\":\"pipeline_ref_target\",\"ref_type\":\"branch\",\"ref_name\":\"{{1}}\"}}", .kind = .json, .pick = "uuid", .live = true } };

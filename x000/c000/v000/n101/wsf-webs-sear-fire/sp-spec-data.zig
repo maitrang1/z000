@@ -1,0 +1,4 @@
+pub const name = "wsf-webs-sear-fire"; pub const keyn: usize = 1; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Bearer {k1}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "srch", .help = "query", .argc = 1, .verb = "POST", .urlz = "https://api.firecrawl.dev/v2/search", .ctyp = "application/json", .body = "{\"query\":\"{1}\",\"limit\":5}" }, .{ .name = "scra", .help = "url", .argc = 1, .verb = "POST", .urlz = "https://api.firecrawl.dev/v2/scrape", .ctyp = "application/json", .body = "{\"url\":\"{1}\",\"formats\":[\"markdown\"]}", .pick = "data.markdown" } };

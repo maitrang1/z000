@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sp-subd-page"; pub const hint = " - put a Cloudflare API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.cloudflare.com" }, .{ "acct", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/pages/projects", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/pages/projects", .pick = "result[].subdomain" }, .{ .name = "make", .meth = .post, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/pages/projects", .body = "{\"name\":\"{{1}}\",\"production_branch\":\"main\"}", .kind = .json, .pick = "result.subdomain", .live = true } };

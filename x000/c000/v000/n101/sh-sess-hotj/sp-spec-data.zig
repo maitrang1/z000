@@ -1,0 +1,4 @@
+pub const name = "sh-sess-hotj"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = "https://api.hotjar.io/v1/oauth/token"; pub const tokBody = "grant_type=client_credentials&client_id={k1}&client_secret={k2}"; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Bearer {tokn}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "surv", .help = "siteid", .argc = 1, .verb = "GET", .urlz = "https://api.hotjar.io/v1/sites/{1}/surveys" }, .{ .name = "resp", .help = "siteid surveyid", .argc = 2, .verb = "GET", .urlz = "https://api.hotjar.io/v1/sites/{1}/surveys/{2}/responses" } };

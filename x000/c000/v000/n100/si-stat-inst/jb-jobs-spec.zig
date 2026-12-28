@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "si-stat-inst"; pub const hint = " - put the Instatus API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "page", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.instatus.com/v2/pages", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://api.instatus.com/v1/{{c.page}}/components" }, .{ .name = "make", .meth = .post, .help = "name text", .argn = 2, .urlz = "https://api.instatus.com/v1/{{c.page}}/incidents", .body = "{\"name\":\"{{1}}\",\"message\":\"{{2}}\",\"status\":\"INVESTIGATING\",\"notify\":false}", .kind = .json, .pick = "id", .live = true } };

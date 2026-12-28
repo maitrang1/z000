@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "vp-vect-pris"; pub const hint = " - this app needs no key";
+pub const conf = [_][2][]const u8{ .{ "dbur", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .exec, .body = "psql\n{{c.dbur}}\n-Atc\nselect 1", .kind = .text, .say = "up" }, .{ .name = "list", .meth = .exec, .body = "psql\n{{c.dbur}}\n-Atc\n\\\\dt", .kind = .text }, .{ .name = "init", .meth = .exec, .body = "psql\n{{c.dbur}}\n-c\ncreate extension if not exists vector", .kind = .text, .live = true }, .{ .name = "find", .meth = .exec, .help = "tabl vect", .argn = 2, .body = "psql\n{{c.dbur}}\n-v\nt={{1}}\n-v\nv={{2}}\n-Atc\nselect * from :\"t\" order by embedding <-> :'v' limit 10", .kind = .text } };

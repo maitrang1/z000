@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pg-priv-gdlp"; pub const hint = " - put a Google OAuth access token (gcloud auth print-access-token; expires in 1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "dlp.googleapis.com" }, .{ "proj", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v2/infoTypes?pageSize=1", .say = "up" }, .{ .name = "scan", .meth = .post, .help = "text", .argn = 1, .urlz = "https://{{c.host}}/v2/projects/{{c.proj}}/content:inspect", .body = "{\"item\":{\"value\":\"{{1}}\"},\"inspectConfig\":{\"includeQuote\":true}}", .kind = .json, .pick = "result" } };

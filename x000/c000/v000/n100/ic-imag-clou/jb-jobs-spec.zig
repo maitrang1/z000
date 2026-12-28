@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ic-imag-clou"; pub const hint = " - put a Cloudflare API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.cloudflare.com" }, .{ "acct", "" }, .{ "modl", "@cf/black-forest-labs/flux-1-schnell" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/ai/models/search?per_page=1", .say = "up" }, .{ .name = "make", .meth = .post, .help = "prompt out.jpg", .argn = 2, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/ai/run/{{c.modl}}", .body = "{\"prompt\":\"{{1}}\"}", .kind = .json, .pick = "result.image", .save = 2 } };

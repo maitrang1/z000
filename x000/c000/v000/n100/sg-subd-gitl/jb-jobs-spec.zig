@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sg-subd-gitl"; pub const hint = " - put a GitLab personal access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "PRIVATE-TOKEN", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://gitlab.com/api/v4/user", .pick = "username" }, .{ .name = "info", .meth = .get, .help = "proj", .argn = 1, .urlz = "https://gitlab.com/api/v4/projects/{{1}}/pages" }, .{ .name = "list", .meth = .get, .help = "proj", .argn = 1, .urlz = "https://gitlab.com/api/v4/projects/{{1}}/pages/domains" }, .{ .name = "make", .meth = .post, .help = "proj doma", .argn = 2, .urlz = "https://gitlab.com/api/v4/projects/{{1}}/pages/domains", .body = "{\"domain\":\"{{2}}\"}", .kind = .json, .live = true } };

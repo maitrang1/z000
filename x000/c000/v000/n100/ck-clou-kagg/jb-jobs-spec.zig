@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ck-clou-kagg"; pub const hint = " - put username:apikey from kaggle.json in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "www.kaggle.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v1/kernels/list?pageSize=1", .say = "up" }, .{ .name = "list", .meth = .get, .help = "user", .argn = 1, .urlz = "https://{{c.host}}/api/v1/kernels/list?user={{1}}&pageSize=20", .pick = "[].ref" }, .{ .name = "getz", .meth = .get, .help = "user slug", .argn = 2, .urlz = "https://{{c.host}}/api/v1/kernels/pull?userName={{1}}&kernelSlug={{2}}" }, .{ .name = "logs", .meth = .get, .help = "user slug", .argn = 2, .urlz = "https://{{c.host}}/api/v1/kernels/status?userName={{1}}&kernelSlug={{2}}" } };

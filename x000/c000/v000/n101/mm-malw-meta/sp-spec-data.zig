@@ -1,0 +1,17 @@
+pub const name = "mm-malw-meta";
+pub const host = "api.metadefender.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "apikey";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/v4/hash/{1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v4/apikey/";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

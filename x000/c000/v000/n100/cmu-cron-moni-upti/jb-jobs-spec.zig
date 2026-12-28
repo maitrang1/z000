@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cmu-cron-moni-upti"; pub const hint = " - put a UptimeRobot API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.uptimerobot.com" }, .{ "hosh", "heartbeat.uptimerobot.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/v2/getAccountDetails", .body = "api_key={{k}}&format=json", .kind = .form, .say = "up" }, .{ .name = "list", .meth = .post, .urlz = "https://{{c.host}}/v2/getMonitors", .body = "api_key={{k}}&format=json&types=5", .kind = .form, .pick = "monitors[].friendly_name" }, .{ .name = "ping", .meth = .get, .help = "heartbeat-path", .argn = 1, .urlz = "https://{{c.hosh}}/{{p1}}", .live = true } };

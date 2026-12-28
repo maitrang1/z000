@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cp-code-phrg"; pub const hint = " - put a Conduit API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.hosn}}/api/user.whoami", .body = "api.token={{k}}", .kind = .form, .say = "up" }, .{ .name = "list", .meth = .post, .urlz = "https://{{c.hosn}}/api/maniphest.search", .body = "api.token={{k}}&queryKey=open", .kind = .form, .pick = "result.data[].fields.name" }, .{ .name = "adds", .meth = .post, .help = "title", .argn = 1, .urlz = "https://{{c.hosn}}/api/maniphest.createtask", .body = "api.token={{k}}&title={{1}}", .kind = .form, .live = true } };

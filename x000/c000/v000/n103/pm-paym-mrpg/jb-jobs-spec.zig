@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pm-paym-mrpg"; pub const hint = " - put a Mercado Pago access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.mercadopago.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/payment_methods", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1/payments/search?sort=date_created&criteria=desc", .pick = "results[]" }, .{ .name = "make", .meth = .post, .help = "title price", .argn = 2, .urlz = "https://{{c.host}}/checkout/preferences", .body = "{\"items\":[{\"title\":\"{{1}}\",\"quantity\":1,\"unit_price\":{{j2}}}]}", .kind = .json, .pick = "init_point", .live = true } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cb-cron-bett"; pub const hint = " - put the Better Stack API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://uptime.betterstack.com/api/v2/heartbeats", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://uptime.betterstack.com/api/v2/heartbeats" }, .{ .name = "make", .meth = .post, .help = "name secs", .argn = 2, .urlz = "https://uptime.betterstack.com/api/v2/heartbeats", .body = "{\"name\":\"{{1}}\",\"period\":\"{{2}}\",\"grace\":\"300\"}", .kind = .json, .pick = "data.attributes.url", .live = true }, .{ .name = "beat", .meth = .get, .help = "tokn", .argn = 1, .urlz = "https://uptime.betterstack.com/api/v1/heartbeat/{{1}}", .say = "sent", .live = true } };

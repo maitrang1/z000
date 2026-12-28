@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "tsn-text-spee-nimz"; pub const hint = " - put an NVIDIA API key (any value for a local NIM) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "voic", "Magpie-Multilingual.EN-US.Aria" }, .{ "lang", "en-US" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/health/ready", .say = "up" }, .{ .name = "make", .meth = .post, .help = "text out-wav", .argn = 2, .urlz = "https://{{c.host}}/v1/audio/synthesize", .body = "{\"text\":\"{{1}}\",\"voice\":\"{{c.voic}}\",\"language\":\"{{c.lang}}\"}", .kind = .json, .save = 2, .live = true } };

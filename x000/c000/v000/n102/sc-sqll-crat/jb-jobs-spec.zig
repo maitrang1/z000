@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sc-sqll-crat"; pub const hint = " - put the CrateDB login as user:password in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}:4200/_sql", .body = "{\"stmt\":\"select 1\"}", .kind = .json, .say = "up" }, .{ .name = "read", .meth = .post, .help = "quer", .argn = 1, .urlz = "https://{{c.host}}:4200/_sql", .body = "{\"stmt\":\"{{1}}\"}", .kind = .json, .pick = "rows[]" }, .{ .name = "runz", .meth = .post, .help = "quer", .argn = 1, .urlz = "https://{{c.host}}:4200/_sql", .body = "{\"stmt\":\"{{1}}\"}", .kind = .json, .live = true } };

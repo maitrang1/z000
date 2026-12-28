@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ep-erro-play"; pub const hint = " - put a Google OAuth access token with Play Developer Reporting scope (1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "pack", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://playdeveloperreporting.googleapis.com/v1beta1/apps:search", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://playdeveloperreporting.googleapis.com/v1beta1/apps/{{c.pack}}/errorIssues:search?pageSize=20" }, .{ .name = "rate", .meth = .get, .urlz = "https://playdeveloperreporting.googleapis.com/v1beta1/apps/{{c.pack}}/crashRateMetricSet" } };

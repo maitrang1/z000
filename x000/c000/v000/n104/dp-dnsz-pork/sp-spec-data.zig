@@ -1,0 +1,18 @@
+pub const name = "dp-dnsz-pork";
+pub const host = "api.porkbun.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .pair;
+pub const hdnm = "X-API-Key";
+pub const pref = "X-Secret-API-Key";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/api/json/v3/dns/retrieve/{1}";
+pub const body = "{}";
+pub const stme: @import("std").http.Method = .POST;
+pub const stpa = "/api/json/v3/ping";
+pub const stbo = "login_token={k}&format=json";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

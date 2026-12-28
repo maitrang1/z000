@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ra-real-ably"; pub const hint = " - put an Ably API key \"name:secret\" in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "rest.ably.io" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/time", .say = "up" }, .{ .name = "push", .meth = .post, .help = "chan json", .argn = 2, .urlz = "https://{{c.host}}/channels/{{1}}/messages", .body = "{\"name\":\"update\",\"data\":{{j2}}}", .kind = .json, .say = "sent", .live = true }, .{ .name = "hist", .meth = .get, .help = "chan", .argn = 1, .urlz = "https://{{c.host}}/channels/{{1}}/messages?limit=20" } };

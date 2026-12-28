@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cc-cust-civi"; pub const hint = " - put a CiviCRM contact API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "127.0.0.1:8080" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-civi-auth", "Bearer {{k}}" }, .{ "x-requested-with", "XMLHttpRequest" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/civicrm/ajax/api4/Contact/get", .body = "params=%7B%22limit%22%3A1%7D", .kind = .form, .say = "up" }, .{ .name = "list", .meth = .post, .urlz = "https://{{c.host}}/civicrm/ajax/api4/Contact/get", .body = "params=%7B%22limit%22%3A25%7D", .kind = .form, .pick = "values[].display_name" }, .{ .name = "find", .meth = .post, .help = "params-json", .argn = 1, .urlz = "https://{{c.host}}/civicrm/ajax/api4/Contact/get", .body = "params={{1}}", .kind = .form, .pick = "values" } };

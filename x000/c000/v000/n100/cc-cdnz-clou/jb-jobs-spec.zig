@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cc-cdnz-clou"; pub const hint = " - put a Cloudflare API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.cloudflare.com" }, .{ "zone", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/client/v4/zones/{{c.zone}}", .say = "up" }, .{ .name = "info", .meth = .get, .urlz = "https://{{c.host}}/client/v4/zones/{{c.zone}}", .pick = "result.status" }, .{ .name = "purg", .meth = .post, .help = "url", .argn = 1, .urlz = "https://{{c.host}}/client/v4/zones/{{c.zone}}/purge_cache", .body = "{\"files\":[\"{{1}}\"]}", .kind = .json, .live = true, .say = "purged" } };

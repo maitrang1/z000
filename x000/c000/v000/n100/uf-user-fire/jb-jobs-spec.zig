@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "uf-user-fire"; pub const hint = " - put the Firebase web API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "identitytoolkit.googleapis.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-goog-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "make", .meth = .post, .help = "email pass-file", .argn = 2, .urlz = "https://{{c.host}}/v1/accounts:signUp", .body = "{\"email\":\"{{1}}\",\"password\":\"{{t2}}\",\"returnSecureToken\":true}", .kind = .json, .pick = "localId", .live = true }, .{ .name = "chek", .meth = .post, .help = "token-file", .argn = 1, .urlz = "https://{{c.host}}/v1/accounts:lookup", .body = "{\"idToken\":\"{{t1}}\"}", .kind = .json, .pick = "users[].localId" } };

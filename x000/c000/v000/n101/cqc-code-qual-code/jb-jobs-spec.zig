@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cqc-code-qual-code"; pub const hint = " - put a Codecov API access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.codecov.io" }, .{ "serv", "github" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .help = "ownr", .argn = 1, .urlz = "https://{{c.host}}/api/v2/{{c.serv}}/{{1}}/repos/?page_size=1", .say = "up" }, .{ .name = "list", .meth = .get, .help = "ownr", .argn = 1, .urlz = "https://{{c.host}}/api/v2/{{c.serv}}/{{1}}/repos/" }, .{ .name = "cove", .meth = .get, .help = "ownr repo", .argn = 2, .urlz = "https://{{c.host}}/api/v2/{{c.serv}}/{{1}}/repos/{{2}}/", .pick = "totals" } };

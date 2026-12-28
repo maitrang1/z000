@@ -1,0 +1,17 @@
+pub const name = "dd-dnsz-dnsp";
+pub const host = "api.dnspod.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .path;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/Record.List";
+pub const body = "login_token={k}&format=json&domain={1}";
+pub const stme: @import("std").http.Method = .POST;
+pub const stpa = "/Info.Version";
+pub const stbo = "login_token={k}&format=json";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = true;

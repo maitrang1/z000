@@ -1,0 +1,17 @@
+pub const name = "az-agen-zill";
+pub const host = "{a}";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .bear;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/v2/vectordb/entities/query";
+pub const body = "{\"collectionName\":\"{1}\",\"filter\":\"{2}\",\"limit\":10}";
+pub const stme: @import("std").http.Method = .POST;
+pub const stpa = "/v2/vectordb/collections/list";
+pub const stbo = "{}";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

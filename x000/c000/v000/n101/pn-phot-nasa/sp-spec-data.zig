@@ -1,0 +1,17 @@
+pub const name = "pn-phot-nasa";
+pub const host = "images-api.nasa.gov";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .none;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/search?q={1}&media_type=image";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/search?q=moon&page_size=1";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

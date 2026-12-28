@@ -1,0 +1,4 @@
+pub const name = "vdf-vehi-data-fuel"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "accept", "application/json" } };
+pub const cmds = [_]Cmdz{ .{ .name = "makz", .help = "year", .argc = 1, .verb = "GET", .urlz = "https://www.fueleconomy.gov/ws/rest/vehicle/menu/make?year={1}" }, .{ .name = "modz", .help = "year make", .argc = 2, .verb = "GET", .urlz = "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year={1}&make={2}" }, .{ .name = "show", .help = "vehicleid", .argc = 1, .verb = "GET", .urlz = "https://www.fueleconomy.gov/ws/rest/vehicle/{1}" } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pi-pate-ipau"; pub const hint = " - put an IP Australia OAuth access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "production.api.ipaustralia.gov.au" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/public/australian-trade-mark-search-api/v1/trade-mark/100000", .say = "up" }, .{ .name = "find", .meth = .post, .help = "text", .argn = 1, .urlz = "https://{{c.host}}/public/australian-trade-mark-search-api/v1/search/quick", .body = "{\"query\":\"{{1}}\"}", .kind = .json, .live = true }, .{ .name = "getz", .meth = .get, .help = "numb", .argn = 1, .urlz = "https://{{c.host}}/public/australian-trade-mark-search-api/v1/trade-mark/{{1}}" } };

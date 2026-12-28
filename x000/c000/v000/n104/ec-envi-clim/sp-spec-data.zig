@@ -1,0 +1,18 @@
+pub const name = "ec-envi-clim";
+pub const host = "api.climatiq.io";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .bear;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/data/v1/search?query={1}&data_version=%5E0";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/data/v1/data-versions";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

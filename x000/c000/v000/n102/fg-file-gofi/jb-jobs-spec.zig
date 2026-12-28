@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "fg-file-gofi"; pub const hint = " - put the Gofile account token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "content-type", "multipart/form-data; boundary=zz0boundary0zz" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.gofile.io/servers", .say = "up" }, .{ .name = "send", .meth = .post, .help = "path name", .argn = 2, .urlz = "https://upload.gofile.io/uploadfile", .body = "--zz0boundary0zz\\r\\nContent-Disposition: form-data; name=\"file\"; filename=\"{{2}}\"\\r\\nContent-Type: text/plain\\r\\n\\r\\n{{t1}}\\r\\n--zz0boundary0zz--\\r\\n", .kind = .text, .pick = "data.downloadPage", .live = true } };

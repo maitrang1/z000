@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "nw-noti-webp"; pub const hint = "";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "clie", .meth = .emit, .help = "pubk", .argn = 1, .body = "navigator.serviceWorker.register(\"sw.js\").then((reg) => reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: \"{{1}}\"})).then((sub) => console.log(JSON.stringify(sub)));\n", .kind = .text }, .{ .name = "work", .meth = .emit, .body = "self.addEventListener(\"push\", (e) => {\n  const data = e.data ? e.data.json() : {title: \"ping\", body: \"\"};\n  e.waitUntil(self.registration.showNotification(data.title, {body: data.body}));\n});\n", .kind = .text }, .{ .name = "keys", .meth = .emit, .body = "npx web-push generate-vapid-keys\n", .kind = .text } };

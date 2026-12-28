@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "vg-virt-gith"; pub const hint = " - put a GitHub token with codespace scope in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.github.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "x-github-api-version", "2022-11-28" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/user", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/user/codespaces", .pick = "codespaces[].name" }, .{ .name = "runz", .meth = .post, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/user/codespaces/{{1}}/start", .pick = "state", .live = true }, .{ .name = "stop", .meth = .post, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/user/codespaces/{{1}}/stop", .pick = "state", .live = true } };

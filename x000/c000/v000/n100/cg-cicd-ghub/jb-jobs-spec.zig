@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cg-cicd-ghub"; pub const hint = " - put a GitHub personal access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.github.com" }, .{ "repo", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/repos/{{c.repo}}/actions/workflows", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/repos/{{c.repo}}/actions/runs?per_page=20", .pick = "workflow_runs[]" }, .{ .name = "runz", .meth = .post, .help = "file ref", .argn = 2, .urlz = "https://{{c.host}}/repos/{{c.repo}}/actions/workflows/{{1}}/dispatches", .body = "{\"ref\":\"{{2}}\"}", .kind = .json, .live = true, .say = "started" } };

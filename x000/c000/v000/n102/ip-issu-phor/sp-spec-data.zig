@@ -1,0 +1,18 @@
+pub const name = "ip-issu-phor";
+pub const host = "{a}";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .path;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/api/maniphest.search";
+pub const body = "api.token={k}&constraints[query]={1}";
+pub const stme: @import("std").http.Method = .POST;
+pub const stpa = "/api/user.whoami";
+pub const stbo = "api.token={k}";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = true;

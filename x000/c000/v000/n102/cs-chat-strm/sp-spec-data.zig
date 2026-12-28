@@ -1,0 +1,18 @@
+pub const name = "cs-chat-strm";
+pub const host = "chat.stream-io-api.com";
+pub const modl = "";
+pub const usag = " ARG1 ARG2 ARG3";
+pub const need: usize = 3;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .rawz;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/channels/messaging/{1}/message?api_key={a}";
+pub const body = "{\"message\":{\"text\":\"{2}\",\"user_id\":\"{3}\"}}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/app?api_key={a}";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{ "stream-auth-type", "jwt" };
+pub const mult = "";
+pub const form = false;

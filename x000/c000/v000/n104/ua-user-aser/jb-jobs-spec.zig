@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ua-user-aser"; pub const hint = " - put an Aserto authorizer API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "authorizer.prod.aserto.com" }, .{ "tent", "" }, .{ "poli", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "basic {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v2/info", .say = "up" }, .{ .name = "chek", .meth = .post, .help = "user path", .argn = 2, .urlz = "https://{{c.host}}/api/v2/authz/is", .body = "{\"identity_context\":{\"type\":\"IDENTITY_TYPE_SUB\",\"identity\":\"{{1}}\"},\"policy_context\":{\"path\":\"{{2}}\",\"decisions\":[\"allowed\"]},\"policy_instance\":{\"name\":\"{{c.poli}}\"}}", .kind = .json, .pick = "decisions" } };

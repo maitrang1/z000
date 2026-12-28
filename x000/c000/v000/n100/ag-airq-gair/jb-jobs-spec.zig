@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ag-airq-gair"; pub const hint = " - put a Google Maps Platform API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "airquality.googleapis.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-goog-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/v1/currentConditions:lookup", .body = "{\"location\":{\"latitude\":10.77,\"longitude\":106.7}}", .kind = .json, .say = "up" }, .{ .name = "airz", .meth = .post, .help = "lati long", .argn = 2, .urlz = "https://{{c.host}}/v1/currentConditions:lookup", .body = "{\"location\":{\"latitude\":{{j1}},\"longitude\":{{j2}}}}", .kind = .json, .pick = "indexes[]" } };

@@ -1,0 +1,4 @@
+pub const name = "sb-serv-back"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "x-parse-application-id", "{k1}" }, .{ "x-parse-rest-api-key", "{k2}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "call", .help = "function", .argc = 1, .verb = "POST", .urlz = "https://parseapi.back4app.com/functions/{1}", .ctyp = "application/json", .body = "{}" }, .{ .name = "send", .help = "function text", .argc = 2, .verb = "POST", .urlz = "https://parseapi.back4app.com/functions/{1}", .ctyp = "application/json", .body = "{\"text\":\"{2}\"}" } };

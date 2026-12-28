@@ -1,0 +1,4 @@
+pub const name = "pu-pack-upsz"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = "https://onlinetools.ups.com/security/v1/oauth/token"; pub const tokBody = "grant_type=client_credentials"; pub const tokBasic = true;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Bearer {tokn}" }, .{ "transid", "cli-req" }, .{ "transactionsrc", "cli" } };
+pub const cmds = [_]Cmdz{ .{ .name = "trac", .help = "number", .argc = 1, .verb = "GET", .urlz = "https://onlinetools.ups.com/api/track/v1/details/{1}" } };

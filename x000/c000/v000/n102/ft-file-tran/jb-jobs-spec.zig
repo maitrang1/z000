@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ft-file-tran"; pub const hint = " - put the Transloadit auth key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "tmpl", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api2.transloadit.com/instances", .say = "up" }, .{ .name = "conv", .meth = .post, .help = "link", .argn = 1, .urlz = "https://api2.transloadit.com/assemblies", .body = "params=%7B%22auth%22%3A%7B%22key%22%3A%22{{k}}%22%7D%2C%22template_id%22%3A%22{{c.tmpl}}%22%2C%22fields%22%3A%7B%22url%22%3A%22{{1}}%22%7D%7D", .kind = .form, .pick = "assembly_ssl_url", .live = true }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://api2.transloadit.com/assemblies/{{1}}" } };

@@ -1,0 +1,4 @@
+pub const name = "bl-back-lean"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "x-lc-id", "{k1}" }, .{ "x-lc-key", "{k2}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "list", .help = "class", .argc = 1, .verb = "GET", .urlz = "https://{v.host}/1.1/classes/{1}?limit=20" }, .{ .name = "make", .help = "class object.json", .argc = 2, .verb = "POST", .urlz = "https://{v.host}/1.1/classes/{1}", .ctyp = "application/json", .body = "@2" } };

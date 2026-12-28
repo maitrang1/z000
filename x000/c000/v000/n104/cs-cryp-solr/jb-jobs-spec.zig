@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cs-cryp-solr"; pub const hint = " - this app needs no key";
+pub const conf = [_][2][]const u8{ .{ "host", "api.mainnet-beta.solana.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/", .body = "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"getHealth\"}", .kind = .json, .pick = "result" }, .{ .name = "bala", .meth = .post, .help = "addr", .argn = 1, .urlz = "https://{{c.host}}/", .body = "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"getBalance\",\"params\":[\"{{1}}\"]}", .kind = .json, .pick = "result.value" }, .{ .name = "supl", .meth = .post, .help = "mint", .argn = 1, .urlz = "https://{{c.host}}/", .body = "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"getTokenSupply\",\"params\":[\"{{1}}\"]}", .kind = .json, .pick = "result.value" } };

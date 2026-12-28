@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "av-anim-vndb"; pub const hint = "";
+pub const conf = [_][2][]const u8{ .{ "host", "api.vndb.org" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/kana/stats", .say = "up" }, .{ .name = "srch", .meth = .post, .help = "text", .argn = 1, .urlz = "https://{{c.host}}/kana/vn", .body = "{\"filters\":[\"search\",\"=\",\"{{1}}\"],\"fields\":\"title,released,rating\",\"results\":10}", .kind = .json, .pick = "results" }, .{ .name = "info", .meth = .post, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/kana/vn", .body = "{\"filters\":[\"id\",\"=\",\"{{1}}\"],\"fields\":\"title,description,released\"}", .kind = .json, .pick = "results" } };

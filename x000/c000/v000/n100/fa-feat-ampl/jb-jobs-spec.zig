@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "fa-feat-ampl"; pub const hint = " - put an Amplitude Experiment management API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "experiment.amplitude.com" }, .{ "hose", "api.lab.amplitude.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/1/flags?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/1/flags", .pick = "flags[].key" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/api/1/flags/{{1}}" }, .{ .name = "flip", .meth = .patch, .help = "iden bool", .argn = 2, .urlz = "https://{{c.host}}/api/1/flags/{{1}}", .body = "{\"enabled\":{{j2}}}", .kind = .json, .live = true } };

@@ -1,0 +1,4 @@
+pub const name = "msr-mail-send-rese"; pub const keyn: usize = 1; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Bearer {k1}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "send", .help = "to subject text", .argc = 3, .verb = "POST", .urlz = "https://api.resend.com/emails", .ctyp = "application/json", .body = "{\"from\":\"{v.from}\",\"to\":[\"{1}\"],\"subject\":\"{2}\",\"text\":\"{3}\"}" }, .{ .name = "show", .help = "emailid", .argc = 1, .verb = "GET", .urlz = "https://api.resend.com/emails/{1}" } };

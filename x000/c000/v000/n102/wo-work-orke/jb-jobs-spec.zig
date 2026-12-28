@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "wo-work-orke"; pub const hint = " - put an Orkes access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "developer.orkescloud.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "X-Authorization", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/metadata/workflow", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/metadata/workflow", .pick = "[].name" }, .{ .name = "runz", .meth = .post, .help = "name json", .argn = 2, .urlz = "https://{{c.host}}/api/workflow/{{1}}", .body = "{{j2}}", .kind = .json, .live = true }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/api/workflow/{{1}}" } };

@@ -1,0 +1,18 @@
+pub const name = "pp-push-peng";
+pub const host = "api.pushengage.com";
+pub const modl = "";
+pub const usag = " ARG1 ARG2 ARG3";
+pub const need: usize = 3;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "api_key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/apiv1/notifications";
+pub const body = "notification_title={1}&notification_message={2}&notification_url={3}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "-";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = true;

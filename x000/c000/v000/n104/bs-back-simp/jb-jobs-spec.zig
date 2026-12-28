@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "bs-back-simp"; pub const hint = " - put a Simperium access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.simperium.com" }, .{ "appz", "" }, .{ "bckt", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "X-Simperium-Token", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/1/{{c.appz}}/{{c.bckt}}/index?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/1/{{c.appz}}/{{c.bckt}}/index" }, .{ .name = "getz", .meth = .get, .help = "id", .argn = 1, .urlz = "https://{{c.host}}/1/{{c.appz}}/{{c.bckt}}/i/{{1}}" }, .{ .name = "put", .meth = .post, .help = "id json", .argn = 2, .urlz = "https://{{c.host}}/1/{{c.appz}}/{{c.bckt}}/i/{{1}}", .body = "{{j2}}", .kind = .json, .live = true } };

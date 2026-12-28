@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "vy-vide-yout"; pub const hint = " - put a Google API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "www.googleapis.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-goog-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/youtube/v3/videos?part=id&id=dQw4w9WgXcQ", .say = "up" }, .{ .name = "find", .meth = .get, .help = "query", .argn = 1, .urlz = "https://{{c.host}}/youtube/v3/search?part=snippet&type=video&maxResults=20&q={{1}}", .pick = "items[].snippet.title" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/youtube/v3/videos?part=snippet,statistics&id={{1}}", .pick = "items[]" } };

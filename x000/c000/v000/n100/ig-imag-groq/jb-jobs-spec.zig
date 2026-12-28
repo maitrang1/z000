@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ig-imag-groq"; pub const hint = " - put the Groq API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "modl", "meta-llama/llama-4-scout-17b-16e-instruct" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.groq.com/openai/v1/models", .say = "up" }, .{ .name = "read", .meth = .post, .help = "jpeg", .argn = 1, .urlz = "https://api.groq.com/openai/v1/chat/completions", .body = "{\"model\":\"{{c.modl}}\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Transcribe all text in this image. Output only the text.\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/jpeg;base64,{{b1}}\"}}]}]}", .kind = .json, .pick = "choices[].message.content" } };

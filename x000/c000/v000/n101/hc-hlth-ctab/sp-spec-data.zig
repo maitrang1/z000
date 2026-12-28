@@ -1,0 +1,4 @@
+pub const name = "hc-hlth-ctab"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "icdx", .help = "term", .argc = 1, .verb = "GET", .urlz = "https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search?sf=code,name&terms={1}" }, .{ .name = "drug", .help = "term", .argc = 1, .verb = "GET", .urlz = "https://clinicaltables.nlm.nih.gov/api/rxterms/v3/search?terms={1}" }, .{ .name = "loin", .help = "term", .argc = 1, .verb = "GET", .urlz = "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms={1}" } };

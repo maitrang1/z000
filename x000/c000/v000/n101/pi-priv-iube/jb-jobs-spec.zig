@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pi-priv-iube"; pub const hint = "";
+pub const conf = [_][2][]const u8{ .{ "host", "www.iubenda.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/en", .say = "up" }, .{ .name = "poli", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/api/privacy-policy/{{1}}/no-markup", .pick = "content" }, .{ .name = "code", .meth = .emit, .help = "iden", .argn = 1, .body = "<a href=\"https://www.iubenda.com/privacy-policy/{{1}}\" class=\"iubenda-white iubenda-embed\" title=\"Privacy Policy\">Privacy Policy</a>\n<script src=\"https://cdn.iubenda.com/iubenda.js\"></script>\n", .kind = .text } };

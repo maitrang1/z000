@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cv-cust-vtig"; pub const hint = " - put the Vtiger login as user@example.com:accesskey in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/restapi/v1/vtiger/default/me", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/restapi/v1/vtiger/default/query?query=select%20*%20from%20Contacts%20limit%2025%3B", .pick = "result[]" }, .{ .name = "make", .meth = .post, .help = "json", .argn = 1, .urlz = "https://{{c.host}}/restapi/v1/vtiger/default/create?elementType=Contacts", .body = "element={{1}}", .kind = .form, .live = true } };

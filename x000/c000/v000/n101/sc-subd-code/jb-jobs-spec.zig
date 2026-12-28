@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sc-subd-code"; pub const hint = " - put a Codeberg access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "codeberg.org" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "token {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v1/user", .say = "up" }, .{ .name = "make", .meth = .post, .urlz = "https://{{c.host}}/api/v1/user/repos", .body = "{\"name\":\"pages\",\"auto_init\":true}", .kind = .json, .pick = "html_url", .live = true }, .{ .name = "file", .meth = .post, .help = "ownr path file", .argn = 3, .urlz = "https://{{c.host}}/api/v1/repos/{{1}}/pages/contents/{{p2}}", .body = "{\"content\":\"{{b3}}\",\"message\":\"add page\"}", .kind = .json, .pick = "commit.sha", .live = true } };

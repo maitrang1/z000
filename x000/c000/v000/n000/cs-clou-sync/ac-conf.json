@@ -5,6 +5,6 @@
 "devi_name_main": "dev1",
 "publ_urlz_list": ["git@github.com:maitrang1/z000.git", "git@gitlab.com:z000/z000.git"],
 "priv_urlz_list": ["git@github.com:maitrang1/z000-encz.git", "git@gitlab.com:z000-encz/z000-encz.git"],
-"publ_allo_list": ["x000/c000/v000/n000/ve-vend/", "x000/c000/v000/n000/cs-cont-scan/rp-rule-pric.zig", "x000/c000/v000/n000/cs-clou-sync/pg-publ-gate-test.zig", "LICENSE"],
+"publ_allo_list": ["x000/c000/v000/n000/ve-vend/", "x000/c000/v000/n000/cs-cont-scan/rp-rule-pric.zig", "x000/c000/v000/n000/cs-clou-sync/pg-publ-gate-test.zig", "LICENSE", "x000/c000/v000/n100/eg-even-gcal/ac-conf.json", "x000/c000/v000/n100/eg-even-gcal/jb-jobs-spec.zig", "x000/c000/v000/n100/msr-mail-send-rese/ac-conf.json", "x000/c000/v000/n101/nr-noti-rese/ac-conf.json", "x000/c000/v000/n101/tl-tunl-lhrz/sp-spec-data.zig"],
 "repo_extn_list": [".txt", ".md", "za-zalo-grou/ag-grou.json"]
 }

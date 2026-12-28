@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "tc-trac-clou"; pub const hint = " - put a Cloudflare API token with Workers Observability read in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.cloudflare.com" }, .{ "acct", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/workers/scripts", .say = "up" }, .{ .name = "keyz", .meth = .post, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/workers/observability/telemetry/keys", .body = "{}", .kind = .json, .pick = "result" }, .{ .name = "find", .meth = .post, .help = "body-json", .argn = 1, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/workers/observability/telemetry/query", .body = "{{j1}}", .kind = .json, .pick = "result" } };

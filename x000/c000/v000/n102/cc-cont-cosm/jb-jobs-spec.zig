@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cc-cont-cosm"; pub const hint = " - put the Cosmic bucket read key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "buck", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.cosmicjs.com/v3/buckets/{{c.buck}}/objects?read_key={{k}}&limit=1&query=%7B%7D", .say = "up" }, .{ .name = "list", .meth = .get, .help = "type", .argn = 1, .urlz = "https://api.cosmicjs.com/v3/buckets/{{c.buck}}/objects?read_key={{k}}&query=%7B%22type%22%3A%22{{1}}%22%7D&props=slug,title", .pick = "objects[]" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://api.cosmicjs.com/v3/buckets/{{c.buck}}/objects/{{1}}?read_key={{k}}" } };

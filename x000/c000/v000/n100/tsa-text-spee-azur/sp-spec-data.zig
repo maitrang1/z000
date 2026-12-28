@@ -1,0 +1,4 @@
+pub const name = "tsa-text-spee-azur"; pub const keyn: usize = 1; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "ocp-apim-subscription-key", "{k1}" }, .{ "x-microsoft-outputformat", "audio-24khz-48kbitrate-mono-mp3" } };
+pub const cmds = [_]Cmdz{ .{ .name = "speak", .help = "text", .argc = 1, .verb = "POST", .urlz = "https://{v.regn}.tts.speech.microsoft.com/cognitiveservices/v1", .ctyp = "application/ssml+xml", .body = "<speak version='1.0' xml:lang='{v.lang}'><voice name='{v.voic}'>{1}</voice></speak>" } };

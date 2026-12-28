@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "dd-dnsz-dese"; pub const hint = " - put the deSEC token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Token {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://desec.io/api/v1/domains/", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://desec.io/api/v1/domains/" }, .{ .name = "recs", .meth = .get, .help = "domn", .argn = 1, .urlz = "https://desec.io/api/v1/domains/{{1}}/rrsets/" }, .{ .name = "addz", .meth = .post, .help = "domn subn ipad", .argn = 3, .urlz = "https://desec.io/api/v1/domains/{{1}}/rrsets/", .body = "{\"subname\":\"{{2}}\",\"type\":\"A\",\"ttl\":3600,\"records\":[\"{{3}}\"]}", .kind = .json, .say = "added", .live = true } };

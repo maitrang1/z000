@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "po-push-ones"; pub const hint = " - put a OneSignal app REST API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.onesignal.com" }, .{ "appn", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Key {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/apps/{{c.appn}}", .say = "up" }, .{ .name = "send", .meth = .post, .help = "titl text", .argn = 2, .urlz = "https://{{c.host}}/notifications", .body = "{\"app_id\":\"{{c.appn}}\",\"target_channel\":\"push\",\"included_segments\":[\"Total Subscriptions\"],\"headings\":{\"en\":\"{{1}}\"},\"contents\":{\"en\":\"{{2}}\"}}", .kind = .json, .pick = "id", .live = true } };

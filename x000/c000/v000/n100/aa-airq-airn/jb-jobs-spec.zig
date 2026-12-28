@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "aa-airq-airn"; pub const hint = " - put an AirNow API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "www.airnowapi.org" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/aq/observation/zipCode/current/?format=application/json&zipCode=20002&API_KEY={{k}}", .say = "up" }, .{ .name = "nowz", .meth = .get, .help = "zipcode", .argn = 1, .urlz = "https://{{c.host}}/aq/observation/zipCode/current/?format=application/json&zipCode={{1}}&API_KEY={{k}}" }, .{ .name = "fore", .meth = .get, .help = "zipcode", .argn = 1, .urlz = "https://{{c.host}}/aq/forecast/zipCode/?format=application/json&zipCode={{1}}&API_KEY={{k}}" } };

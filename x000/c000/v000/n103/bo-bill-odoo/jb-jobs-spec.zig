@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "bo-bill-odoo"; pub const hint = " - put an Odoo API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "" }, .{ "dbnm", "" }, .{ "uidz", "2" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.hosn}}/jsonrpc", .body = "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":{\"service\":\"common\",\"method\":\"version\",\"args\":[]}}", .kind = .json, .say = "up" }, .{ .name = "read", .meth = .post, .help = "model", .argn = 1, .urlz = "https://{{c.hosn}}/jsonrpc", .body = "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":{\"service\":\"object\",\"method\":\"execute_kw\",\"args\":[\"{{c.dbnm}}\",{{c.uidz}},\"{{k}}\",\"{{1}}\",\"search_read\",[[]]]}}", .kind = .json, .pick = "result[]" } };

@@ -1,0 +1,17 @@
+pub const name = "jl-jobs-leve";
+pub const host = "api.lever.co";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .none;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/v0/postings/{1}?mode=json";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v0/postings/leverdemo?mode=json&limit=1";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;
