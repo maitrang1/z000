@@ -10,6 +10,7 @@
 "stop_keep_nums": 50,
 "jobs_keep_days": 7,
 "jobs_back_mins": 720,
+"phot_back_mins": 10080,
 "back_keep_nums": 7,
 "push_nums_maxz": 200,
 "push_time_secs": 900,

@@ -1,29 +1,9 @@
-const std = @import("std"); const cfgz = @import("cl-conf-load.zig"); const logz = @import("ll-logz-line.zig"); const gate = @import("jg-jobs-gate.zig");
+const std = @import("std"); const cfgz = @import("cl-conf-load.zig"); const logz = @import("ll-logz-line.zig"); const gate = @import("jg-jobs-gate.zig"); const prom = @import("bp-brid-prom.zig");
+const SUFX = prom.SUFX; const DFLT = prom.DFLT; const BLND = prom.BLND;
 const Line = struct { iden: []const u8, kind: []const u8, rule: []const u8 = "", hint: []const u8 = "", text: []const u8 = "", path: []const u8 = "" };
 const Resu = struct { iden: []const u8, okay: bool, agre: bool = true, valu: []const u8 = "", conf: i64 = 0 };
 const Rply = struct { agre: bool = true, valu: []const u8 = "", conf: i64 = 0 };
-const Dflt = struct { kind: []const u8, text: []const u8 };
 const CONS = .{ .call_secs = 300, .save_msec = 10000, .text_maxz = 20000, .valu_maxz = 600, .exts = [_][]const u8{ ".jpg", ".jpeg", ".png", ".webp" } };
-const SUFX = " Reply with one JSON object only, no other text: {\"agre\":true or false,\"valu\":\"<text>\",\"conf\":<0-100>}";
-const DFLT = [_]Dflt{
-.{ .kind = "inte", .text = "A chat message from a Vietnamese car-sale group. A rule tagged its intent as '{rule}' (sell, buyz or askz). Set agre true if the tag is right. Set valu to your intent: sell, buyz, askz or none. Message: {text}" },
-.{ .kind = "stat", .text = "A chat message from a Vietnamese car-sale group. A rule tagged the product status as '{rule}' (sale = still for sale, sold = sold, deposit taken or deal stopped). Set agre true if right. Set valu to your status: sale, sold or none. Message: {text}" },
-.{ .kind = "spam", .text = "A chat message from a Vietnamese car-sale group. A rule flagged it as '{rule}' (a repost or an ad). Set agre true if the flag is right. Set valu to spam or ok. Message: {text}" },
-.{ .kind = "repl", .text = "A chat message from a Vietnamese car-sale group that a rule says still needs a reply ('{rule}'). Set agre true if someone should still reply. Set valu to yes or no. Message: {text}" },
-.{ .kind = "lang", .text = "A rule guessed the language of this chat message as '{rule}'. Set agre true if right. Set valu to vi, en or mix. Message: {text}" },
-.{ .kind = "pric", .text = "A rule read a price from this Vietnamese chat message: '{rule}' (VND). Set agre true if right. Set valu to the price in VND as digits only, or none. Message: {text}" },
-.{ .kind = "prod", .text = "Find the product in this chat message. Niche: {hint}. Set valu to brand and model, for example 'VinFast VF5', or none. Message: {text}" },
-.{ .kind = "addr", .text = "Find the place or address in this chat message. Set valu to the place or address, or none. Message: {text}" },
-.{ .kind = "topi", .text = "These are one day of chat lines from a group. Set valu to the main topics, at most 5, comma separated. Chat: {text}" },
-.{ .kind = "mood", .text = "These are one day of chat lines from a group. Set valu to the overall mood: happy, neutral, angry or mixed. Chat: {text}" },
-.{ .kind = "sums", .text = "These are one day of chat lines from a group. Set valu to a summary in at most 3 sentences. Chat: {text}" },
-.{ .kind = "phot", .text = "A photo from a Vietnamese used-car group. Niche: {hint}. Hints, may be wrong, trust the photo: the message text names the product '{rule}'; text read from the photo: {text}. Reply with one JSON object only, no other text: {\"capt\":\"one short line describing the photo\",\"tags\":\"at most 8 tags, comma separated\",\"cars_bran\":\"car brand, or none\",\"cars_mode\":\"car model, or none\",\"capt_conf\":<0-100>,\"tags_conf\":<0-100>,\"cars_bran_conf\":<0-100>,\"cars_mode_conf\":<0-100>,\"desc\":\"3-4 plain sentences describing the photo itself, for a video script written later. Never write the video starts or opens. Cover: shot type and angle (front 3/4, interior, engine bay, close-up); the car color, body style and visible condition (paint, wheels, seats, dents or wear); the surroundings and light; then 1 or 2 standout details worth a close-up. Describe only what you see. No price, no plate number, no guessing the year, no sales talk, no double quotes\",\"desc_conf\":<0-100>}" },
-.{ .kind = "ocrz", .text = "Read all the text in this image. Set valu to the text, or none if there is no text." } };
-const BLND = [_]Dflt{
-.{ .kind = "inte", .text = "A chat message from a Vietnamese car-sale group. Set valu to its intent: sell, buyz, askz or none. Message: {text}" },
-.{ .kind = "stat", .text = "A chat message from a Vietnamese car-sale group. Set valu to the product status: sale (still for sale), sold (sold, deposit taken or deal stopped) or none. Message: {text}" },
-.{ .kind = "lang", .text = "Set valu to the language of this chat message: vi, en or mix. Message: {text}" },
-.{ .kind = "pric", .text = "Set valu to the asking price in this Vietnamese chat message, in VND as digits only, or none. Message: {text}" } };
 fn callLeft(push_secs: u32, used_msec: i64) i64 { const totl = @as(i64, push_secs) * 1000; return @min(@as(i64, CONS.call_secs) * 1000, totl - @min(CONS.save_msec, @divFloor(totl, 10)) - used_msec); }
 fn blndFind(kind: []const u8) ?[]const u8 { for (BLND) |item| { if (std.mem.eql(u8, item.kind, kind)) return item.text; } return null; }
 fn promFind(conf: cfgz.Conf, kind: []const u8) ?[]const u8 { for (conf.prom_list) |item| { if (std.mem.eql(u8, item.kind, kind)) return item.text; } for (DFLT) |item| { if (std.mem.eql(u8, item.kind, kind)) return item.text; } return null; }
@@ -47,7 +27,7 @@ const code: i32 = switch (retn.term) { .exited => |numb| numb, else => 1 };
 if (code == 3 or code == 4) { blok = true; try emit(allo, &outp, .{ .iden = line.iden, .okay = false, .valu = "skip" }); skip += 1; continue; }
 if (ocrk and (code == 0 or (code == 1 and std.mem.indexOf(u8, retn.stderr, "TextNone") != null))) { const tetx = if (code == 0) std.mem.trim(u8, retn.stdout, " \r\n\t") else ""; try emit(allo, &outp, .{ .iden = line.iden, .okay = true, .valu = if (tetx.len == 0) "none" else cutz(tetx, CONS.valu_maxz), .conf = 100 }); okay += 1; continue; }
 if (code != 0) { try emit(allo, &outp, .{ .iden = line.iden, .okay = false }); fail += 1; continue; }
-if (std.mem.eql(u8, line.kind, "phot")) { const phot = photFind(allo, retn.stdout) orelse { try emit(allo, &outp, .{ .iden = line.iden, .okay = false }); fail += 1; continue; }; try emit(allo, &outp, .{ .iden = line.iden, .okay = true, .valu = try std.json.Stringify.valueAlloc(allo, phot, .{}), .conf = phot.cars_bran_conf }); okay += 1; continue; }
+if (std.mem.eql(u8, line.kind, "phot")) { const phot = photFind(allo, retn.stdout) orelse gate.Phot{}; if (phot.mark.len == 0 or phot.view.len == 0) { try emit(allo, &outp, .{ .iden = line.iden, .okay = false }); fail += 1; continue; } try emit(allo, &outp, .{ .iden = line.iden, .okay = true, .valu = try std.json.Stringify.valueAlloc(allo, phot, .{}), .conf = phot.cars_bran_conf }); okay += 1; continue; }
 const rply = rplyFind(allo, retn.stdout) orelse { try emit(allo, &outp, .{ .iden = line.iden, .okay = false }); fail += 1; continue; };
 try emit(allo, &outp, .{ .iden = line.iden, .okay = true, .agre = rply.agre, .valu = cutz(rply.valu, CONS.valu_maxz), .conf = std.math.clamp(rply.conf, 0, 100) }); okay += 1; }
 const olds = std.Io.Dir.cwd().readFileAlloc(iozz, inbf, allo, .limited(64 * 1024 * 1024)) catch ""; const alls = try std.mem.concat(allo, u8, &.{ olds, outp.items }); const part = try std.fmt.allocPrint(allo, "{s}.part", .{inbf}); try std.Io.Dir.cwd().writeFile(iozz, .{ .sub_path = part, .data = alls }); try std.Io.Dir.cwd().rename(part, std.Io.Dir.cwd(), inbf, iozz);
