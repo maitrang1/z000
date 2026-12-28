@@ -14,6 +14,7 @@
 "tick_maxz_nums": 10,
 "tick_caps_nums": 400,
 "grou_caps_nums": 4,
+"lags_maxz_secs": 180,
 "prof_dirz_path": "../uf-user-face/prof",
 "wind_size_nums": [400, 1200],
 "zoom_perc_nums": 80,
