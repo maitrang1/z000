@@ -1,0 +1,4 @@
+{"kids_list":[
+{"name":"yout","exec_path":"../vy-vide-yout/zig-out/bin/vy-vide-yout","onon":true,"tmot_secs_nums":1200},
+{"name":"face","exec_path":"../vf-vide-face/zig-out/bin/vf-vide-face","onon":true,"tmot_secs_nums":1800}
+]}

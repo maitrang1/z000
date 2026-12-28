@@ -1,0 +1,8 @@
+.{
+.name = .vp_vide_publ,
+.version = "0.1.0",
+.fingerprint = 0xfdcbecf64f213934,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
