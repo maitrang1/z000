@@ -1,5 +1,6 @@
 {
-"post_view_mode": "private",
+"post_view_mode": "public",
+"post_auto_okay": true,
 "post_caps_dayz": 2,
 "post_gapz_mins": 240,
 "fail_maxz_nums": 3,
