@@ -12,5 +12,5 @@
 "keep_days_nums": 7,
 "tmot_secs_nums": 120,
 "totl_secs_nums": 600,
-"word_list": ["Prelium=Premium", "PLUS=Plus"]
+"word_list": ["Prelium=Premium", "PLUS=Plus", "Prenium=Premium", "Pre=Premium", "Platium=Platinum", "Titnaium=Titanium", "Caligraphy=Calligraphy", "Lengender=Legender", "Duluxe=Deluxe", "Ambient=Ambiente"]
 }
