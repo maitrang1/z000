@@ -1,6 +1,6 @@
 {
 "data_root_path": "",
 "spea_exec_path": "../ts-text-spea/zig-out/bin/ts-text-spea",
-"keep_days_nums": 7,
+"keep_days_nums": 1,
 "tmot_secs_nums": 620
 }

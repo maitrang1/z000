@@ -9,7 +9,7 @@
 "voic_maxz_nums": 300,
 "desc_maxz_nums": 400,
 "trys_maxz_nums": 6,
-"keep_days_nums": 7,
+"keep_days_nums": 1,
 "tmot_secs_nums": 120,
 "totl_secs_nums": 600,
 "word_list": ["Prelium=Premium", "PLUS=Plus", "Prenium=Premium", "Pre=Premium", "Platium=Platinum", "Titnaium=Titanium", "Caligraphy=Calligraphy", "Lengender=Legender", "Duluxe=Deluxe", "Ambient=Ambiente"]
