@@ -1,2 +1,0 @@
-const std = @import("std"); const Io = std.Io; const et = @import("et-erro-type.zig");
-pub fn keysFrom(iozz: Io, aren: std.mem.Allocator, dire: []const u8, name: []const u8) ![]const u8 { const path = if (std.fs.path.isAbsolute(name)) name else try std.fs.path.join(aren, &.{ dire, name }); const text = Io.Dir.cwd().readFileAlloc(iozz, path, aren, .limited(8192)) catch return et.Fail.KeysMiss; const keyv = std.mem.trim(u8, text, " \t\r\n"); if (keyv.len == 0 or std.mem.indexOfAny(u8, keyv, " \t\r\n") != null) return et.Fail.KeysBadz; return keyv; }

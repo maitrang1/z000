@@ -15,6 +15,8 @@
 "step_gaps_msec": [800, 8000],
 "gapz_mins": [1, 4],
 "send_caps_dayz": 30,
+"send_hour_list": [7, 22],
+"runz_gaps_mins": 30,
 "send_wait_secs": 120,
 "imgs_maxz_nums": 30,
 "imgs_maxz_byte": 25000000,

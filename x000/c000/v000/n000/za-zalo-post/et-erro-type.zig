@@ -21,6 +21,7 @@ error.SentPend => .{ .what = "earlier send unconfirmed", .whyz = "it may or may 
 error.SendFail => .{ .what = "send not confirmed", .whyz = "the message did not show as sent in time", .fixz = "look at the chat before any retry" },
 error.CapsFull => .{ .what = "daily cap reached", .whyz = "send_caps_dayz posts in 24h", .fixz = "retry tomorrow or raise the cap" },
 error.PageDrft => .{ .what = "Zalo page changed", .whyz = "a needed button or box is missing", .fixz = "run: za-zalo-post prob --live" },
+error.PageSlow => .{ .what = "Zalo did not load", .whyz = "no search box in time: slow network or a changed page", .fixz = "if it repeats: za-zalo-post prob --live" },
 error.BrowNone => .{ .what = "no browser", .whyz = "Chrome or Edge not found", .fixz = "install Chrome or set brow_exec_path" },
 error.LaunTime => .{ .what = "browser start timeout", .whyz = "no debug port appeared", .fixz = "close Chrome windows that use this profile" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run, check the 2-line log" } }; }
