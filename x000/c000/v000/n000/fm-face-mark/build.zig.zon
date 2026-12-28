@@ -1,0 +1,8 @@
+.{
+.name = .fm_face_mark,
+.version = "0.1.0",
+.fingerprint = 0x43c9ec90459f47b1,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
