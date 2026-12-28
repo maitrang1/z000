@@ -14,5 +14,6 @@
 "band_high_perc": 0,
 "keep_days_nums": 1,
 "runz_maxz_nums": 1,
+"scor_mini_nums": 65,
 "tmot_secs_nums": 900
 }
