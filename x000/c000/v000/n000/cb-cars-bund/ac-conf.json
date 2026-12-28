@@ -1,6 +1,5 @@
 {
 "data_dirz_path": "",
-"tras_dirz_path": "",
 "sour_path_zalo": "",
 "scan_path_data": "",
 "scan_name_sour": "zalo",
@@ -15,6 +14,13 @@
 "capt_byte_mini": 40,
 "late_gaps_msec": 28800000,
 "scan_back_days": 30,
+"aska_exec_path": "../tr-text-read/zig-out/bin/tr-text-read",
+"aska_conf_perc": 80,
+"aska_caps_nums": 8,
+"aska_gaps_msec": 1800000,
+"aska_phot_mini": 2,
+"kilo_list": ["odo","km","vạn"],
+"year_list": ["đời","Đời","sx"],
 "colr_list": [
 {"word":"black","colr":"blac"},{"word":"white","colr":"whit"},{"word":"silver","colr":"silv"},{"word":"gray","colr":"gray"},{"word":"grey","colr":"gray"},{"word":"red","colr":"redz"},{"word":"blue","colr":"blue"},{"word":"green","colr":"gree"},{"word":"yellow","colr":"yell"},{"word":"orange","colr":"oran"},{"word":"brown","colr":"brow"},{"word":"beige","colr":"beig"},{"word":"pink","colr":"pink"},{"word":"purple","colr":"purp"},{"word":"gold","colr":"gold"}
 ],

@@ -11,4 +11,4 @@ pub const SEND: []const []const u8 = &.{ "Submit", "Gửi" };
 pub const SHUT: []const []const u8 = &.{ "Close", "Đóng", "Exit", "Thoát" };
 pub const AGRE: []const []const u8 = &.{ "agree", "đồng ý", "nội quy", "group rules", "quy tắc" };
 pub const PHON: []const []const u8 = &.{ "phone", "sđt", "sdt", "số điện thoại", "điện thoại", "zalo" };
-pub const HALT: []const []const u8 = &.{ "temporarily blocked", "temporarily restricted", "you can't use this feature", "we limit how often", "security check", "captcha", "join limit", "you can't join", "bạn tạm thời bị chặn", "bạn hiện không dùng được tính năng này", "kiểm tra bảo mật", "giới hạn số nhóm", "bạn không thể tham gia" };
+pub const HALT: []const []const u8 = &.{ "temporarily blocked", "temporarily restricted", "you can't use this feature", "we limit how often", "security check", "captcha", "join limit", "you can't join", "bạn tạm thời bị chặn", "bạn hiện không dùng được tính năng này", "kiểm tra bảo mật", "giới hạn số nhóm", "bạn không thể tham gia", "protect the community from spam", "bảo vệ cộng đồng khỏi spam", "limit how often you can" };

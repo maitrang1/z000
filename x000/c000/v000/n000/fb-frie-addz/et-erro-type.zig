@@ -2,7 +2,7 @@ pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 }
 pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.UsagFail, error.ConfFail => 2, error.PageDrif => 3, error.Halt, error.NeedLogi, error.Rest => 4, else => 1 }; }
 pub fn mesgAnyz(erro: anyerror) Mesg { return switch (erro) {
 error.UsagFail => .{ .what = "bad usage", .whyz = "unknown command, flag or value", .fixz = "run: fb-frie-addz help" },
-error.ConfFail => .{ .what = "bad config", .whyz = "ac-conf.json has an unknown key or a bad value", .fixz = "fix the key or remove the file for defaults" },
+error.ConfFail => .{ .what = "bad config", .whyz = "bad ac-conf.json or no z000 folder, see the log above", .fixz = "fix the config or run the app from inside z000" },
 error.NeedLogi => .{ .what = "login needed", .whyz = "Facebook is not logged in", .fixz = "run: fb-frie-addz logi --live" },
 error.Halt => .{ .what = "halted", .whyz = "block, checkpoint, captcha or limit seen", .fixz = "open Facebook by hand and clear it; runs rest first" },
 error.Rest => .{ .what = "resting", .whyz = "a halt happened less than rest_hour_nums ago", .fixz = "wait, then run again" },

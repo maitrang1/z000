@@ -1,0 +1,11 @@
+{"time_secs":660,"inte_list":[
+{"name":"askz","desc":"asks a question not about price"},
+{"name":"pric","desc":"asks or haggles about price"},
+{"name":"buyz","desc":"wants to buy"},
+{"name":"sell","desc":"offers something for sale"},
+{"name":"cont","desc":"wants to be contacted or asks for phone, address, inbox"},
+{"name":"comp","desc":"complains"},
+{"name":"prai","desc":"praises or thanks"},
+{"name":"gree","desc":"only greets"},
+{"name":"spam","desc":"ad, scam or junk"},
+{"name":"othr","desc":"none of the above"}]}

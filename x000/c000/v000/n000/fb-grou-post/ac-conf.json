@@ -7,7 +7,7 @@
 "post_wait_mins": 60,
 "wind_size_nums": [400, 1200],
 "zoom_perc_nums": 80,
-"prof_dirz_path": "../fb-frie-addz/prof",
+"prof_dirz_path": "../uf-user-face/prof",
 "labl_list": {
 "odoz": ["Odo", "Số km", "Đã đi", "Lăn bánh", "Chạy được", "Odo thực"],
 "colr": ["Màu", "Màu xe", "Màu sơn", "Ngoại thất"],

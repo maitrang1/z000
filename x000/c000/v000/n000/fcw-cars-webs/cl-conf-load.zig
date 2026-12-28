@@ -1,0 +1,9 @@
+const std = @import("std"); const CONS = .{ .maxz = 65536, .base = "x000/c000/v000/n000/fcw-cars-webs", .unxr = ".z000-data", .file = "ac-conf.json" };
+pub const Kidz = struct { name: []const u8, onon: bool = true, maxz: u32 = 8, secs: u32 = 600 };
+pub const Conf = struct { keep_days: u32 = 16, best_nums: u32 = 8, data_root_path: []const u8 = "", kids: []const Kidz = &.{} };
+pub const Ctxz = struct { iozz: std.Io, conf: []const u8, root: []const u8, base: []const u8 };
+pub fn ctxzMake(init: std.process.Init) !Ctxz { const allo = init.arena.allocator(); const exed = try std.process.executableDirPathAlloc(init.io, allo); const root = try std.fs.path.resolve(allo, &.{ exed, "..", "..", ".." }); return .{ .iozz = init.io, .root = root, .conf = try std.fs.path.join(allo, &.{ root, "fcw-cars-webs", CONS.file }), .base = try std.fs.path.join(allo, &.{ root[0..(std.mem.find(u8, root, "/z000/") orelse return error.RootNone)], CONS.unxr }) }; }
+fn nameGood(name: []const u8) bool { if (name.len == 0) return false; for (name) |byte| if (!std.ascii.isAlphanumeric(byte) and byte != '-') return false; return true; }
+pub fn load(ctxz: Ctxz, allo: std.mem.Allocator) !Conf { const byte = try std.Io.Dir.cwd().readFileAlloc(ctxz.iozz, ctxz.conf, allo, .limited(CONS.maxz)); const conf = std.json.parseFromSliceLeaky(Conf, allo, byte, .{ .allocate = .alloc_always }) catch return error.ConfFail; if (conf.keep_days == 0 or conf.best_nums == 0) return error.ConfFail; for (conf.kids) |kidz| if (!nameGood(kidz.name) or kidz.maxz == 0 or kidz.secs == 0) return error.ConfFail; return conf; }
+pub fn exez(ctxz: Ctxz, allo: std.mem.Allocator, name: []const u8) ![]const u8 { return std.fs.path.join(allo, &.{ ctxz.root, name, "zig-out", "bin", name }); }
+pub fn data(ctxz: Ctxz, allo: std.mem.Allocator, conf: Conf) ![]const u8 { const base = if (conf.data_root_path.len > 0) conf.data_root_path else ctxz.base; return std.fs.path.join(allo, &.{ base, CONS.base }); }

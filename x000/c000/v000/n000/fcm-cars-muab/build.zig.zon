@@ -1,0 +1,8 @@
+.{
+.name = .fcm_cars_muab,
+.version = "0.1.0",
+.fingerprint = 0x5c70dfc746223d79,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

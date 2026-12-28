@@ -1,0 +1,4 @@
+const std = @import("std");
+pub const Fail = error{ UsagBadz, ConfFile, ReadMiss, ReadFail, ReadLimt, TimeOutz, ReplBadz, InteUnkn };
+pub fn codeFrom(errz: Fail) u8 { return switch (errz) { error.UsagBadz => 2, error.ConfFile => 3, error.ReadLimt => 4, else => 1 }; }
+pub fn hint(errz: Fail) []const u8 { return switch (errz) { error.UsagBadz => "tm-text-mean <askz|stat> [text], prompt and text up to 30000 bytes", error.ConfFile => "fix ac-conf.json: known keys only, inte_list has unique names", error.ReadMiss => "build tr-text-read in the folder next to this app", error.ReadFail => "tr-text-read failed", error.ReadLimt => "every cloud vendor is rate-limited; wait", error.TimeOutz => "tr-text-read ran past time_secs", error.ReplBadz => "AI reply is not the expected JSON", error.InteUnkn => "AI picked an intent outside inte_list" }; }
