@@ -1,0 +1,2 @@
+{"time_secs":600,"loca_path":"","vend_list":[
+{"name":"gemi","tier_numb":2,"exec_path":"../tse-text-spea-gemi/zig-out/bin/tse-text-spea-gemi","modl_name":"gemini-3.8-flash-tts","limt_coun":20,"wind_type":"aday","cool_secs":300,"chck_date":"2026-12-28"}]}
