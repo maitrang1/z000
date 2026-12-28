@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ef-even-fire"; pub const hint = " - put a Google OAuth access token (gcloud auth print-access-token; 1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "path", "events" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/.json?shallow=true", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/{{c.path}}.json?orderBy=%22$key%22&limitToLast=50" }, .{ .name = "send", .meth = .post, .help = "json", .argn = 1, .urlz = "https://{{c.host}}/{{c.path}}.json", .body = "{{j1}}", .kind = .json, .pick = "name", .live = true } };

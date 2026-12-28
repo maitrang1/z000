@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "mm-maps-mapl"; pub const hint = " - this app needs no key";
+pub const conf = [_][2][]const u8{ .{ "styl", "https://demotiles.maplibre.org/style.json" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://demotiles.maplibre.org/style.json", .say = "up" }, .{ .name = "emit", .meth = .emit, .help = "long latt zoom", .argn = 3, .urlz = "<link href=\"https://unpkg.com/maplibre-gl/dist/maplibre-gl.css\" rel=\"stylesheet\"><script src=\"https://unpkg.com/maplibre-gl/dist/maplibre-gl.js\"></script><div id=\"mapz\" style=\"height:100vh\"></div><script>new maplibregl.Map({container:\"mapz\",style:\"{{c.styl}}\",center:[{{1}},{{2}}],zoom:{{3}}})</script>\\n" } };

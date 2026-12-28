@@ -10,6 +10,7 @@
 #include <unistd.h>
 #include <X11/Xlib.h>
 #include <X11/XKBlib.h>
+#include <X11/Xutil.h>
 #include <X11/extensions/XInput2.h>
 #include <X11/extensions/XTest.h>
 #include "ut-keys-func.h"
@@ -28,20 +29,37 @@ static const unsigned long GRAB[] = {
 static const unsigned LOCKS[] = {0, LockMask, Mod2Mask, LockMask | Mod2Mask};
 
 static const char GUIDE[] =
-"  Esc x2  Close Window     PrtScr  Address Bar\n"
-"  Scroll  Prev Tab         Pause   Next Tab\n"
-"  PageUp  App Forward      PageDn  App Backward\n"
-"  Insert  Hard Refresh     Menu    This Guide\n\n"
-"  F1      Find             F2      Find Replace\n"
-"  F3      Save             F4      Plain Paste\n"
-"  F5      Cut              F6      Select All\n"
-"  F7      Copy             F8      Paste\n"
-"  F9      Undo             F10     Redo\n"
-"  F11     Close Tab        F12     New Tab\n"
-"                           F12 x2  Re-Open Tab\n\n"
-"  Home    Backward         Home x2 DevTools\n"
-"  End     Forward          End x2  SHUTDOWN\n"
-"  Backtick + 1~6  Heading 1-6\n";
+"  F# - TOP LESS-USED KEYS\n"
+"  Escx2 __ Close Window  PrtScr _ Address Bar\n"
+"  Scroll _ Prev Tab      Pause __ Next Tab\n"
+"  PageUp _ App Forward   PageDn _ App Backward\n"
+"  Insert _ Hard Refresh  Menu ___ This Guide\n\n"
+"  F1 _____ Find          F2 _____ Find Replace\n"
+"  F3 _____ Save          F4 _____ Plain Paste\n"
+"  F5 _____ Cut           F6 _____ Select All\n"
+"  F7 _____ Copy          F8 _____ Paste\n"
+"  F9 _____ Undo          F10 ____ Redo\n"
+"  F11 ____ Close Tab     F12 ____ New Tab\n"
+"  Delx2 __ Clear Input   F12x2 __ Re-Open Tab\n"
+"  Home ___ Backward      Homex2 _ DevTools\n"
+"  End ____ Forward       Endx2 __ SHUTDOWN\n"
+"  `+1~6 __ Heading 1-6\n\n"
+"  WIN + # - NUMBER/LETTER\n"
+"  A ______ Menu          RC+1~8 _ Desktop 1~8\n"
+"  RCtrl __ Next Desktop  Sh+RC __ Prev Desktop\n"
+"  E ______ Lite XL       F ______ Files\n"
+"  C ______ Helium CL     M ______ Helium MT\n"
+"  I ______ Helium ZZ     O ______ Helium OI\n"
+"  L ______ Helium LH     S ______ Helium SO\n"
+"  G ______ Helium DH     J ______ Helium TD\n"
+"  V ______ Helium VL     B ______ Helium\n"
+"  P ______ Screenshot    Q ______ Dictionary\n"
+"  U ______ Task Manager  X ______ Calculator\n"
+"  N ______ Note          H ______ Mousepad\n"
+"  Y ______ Clipboard     T ______ Terminal\n"
+"  Z ______ Claude Code   Enter __ New Terminal\n"
+"  W ______ Wi-Fi         K ______ Keyboard\n"
+"  R ______ Restart       D ______ Desktop\n";
 
 static long now_ms(void)
 {
@@ -83,13 +101,85 @@ static void stroke(KeyCode c, int ctrl, int shift, int alt)
     if (grabbed) grab_one(c, 1);
 }
 
-static void spawn(char *const argv[])
+static pid_t spawn(char *const argv[])
 {
-    if (fork() == 0) {
+    pid_t pid = fork();
+    if (pid == 0) {
         close(ConnectionNumber(d));
         execvp(argv[0], argv);
         _exit(127);
     }
+    return pid;
+}
+
+static enum kf_app front(void)
+{
+    Atom type; int format; unsigned long n = 0, left; unsigned char *data = NULL;
+    enum kf_app app = APP_OTHER;
+    if (XGetWindowProperty(d, root, XInternAtom(d, "_NET_ACTIVE_WINDOW", False), 0, 1, False,
+                           AnyPropertyType, &type, &format, &n, &left, &data) || !data) return app;
+    XClassHint hint = {0};
+    if (n && XGetClassHint(d, *(Window *)data, &hint)) {
+        const char *c = hint.res_class;
+        if (!strcmp(c, "com.lite_xl.LiteXL")) app = APP_LITE;
+        else if (!strcmp(c, "Claude")) app = APP_CC;
+        else if (!strcmp(c, "Thunar")) app = APP_FILES;
+        else if (strstr(c, "ousepad") || !strcmp(c, "Xfce4-notes")) app = APP_EDIT;
+        else if (!strcmp(c, "XTerm") || !strcmp(c, "WifiKey")) app = APP_TERM;
+        XFree(hint.res_name); XFree(hint.res_class);
+    }
+    XFree(data);
+    return app;
+}
+
+static void combo(const char *k)
+{
+    int ctrl = 0, shift = 0, alt = 0;
+    for (; *k == '^' || *k == '+' || *k == '!'; k++)
+        if (*k == '^') ctrl = 1; else if (*k == '+') shift = 1; else alt = 1;
+    char name[16];
+    if (*k == '{') snprintf(name, sizeof name, "%.*s", (int)strlen(k) - 2, k + 1);
+    else snprintf(name, sizeof name, "%s", k);
+    KeySym s = !strcmp(name, "`") ? XK_grave : XStringToKeysym(name);
+    KeyCode c = XKeysymToKeycode(d, s);
+    if (c) stroke(c, ctrl, shift, alt);
+}
+
+static long number(const char *name)
+{
+    Atom type; int format; unsigned long n = 0, left; unsigned char *data = NULL;
+    long v = 0;
+    if (XGetWindowProperty(d, root, XInternAtom(d, name, False), 0, 1, False, AnyPropertyType,
+                           &type, &format, &n, &left, &data) || !data) return 0;
+    if (n) v = *(long *)data;
+    XFree(data);
+    return v;
+}
+
+/* moves by step desktops, looping */
+static void desktop(int step)
+{
+    long all = number("_NET_NUMBER_OF_DESKTOPS");
+    if (all < 2) return;
+    XEvent e = {0};
+    e.xclient.type = ClientMessage;
+    e.xclient.window = root;
+    e.xclient.message_type = XInternAtom(d, "_NET_CURRENT_DESKTOP", False);
+    e.xclient.format = 32;
+    e.xclient.data.l[0] = (number("_NET_CURRENT_DESKTOP") + step + all) % all;
+    XSendEvent(d, root, False, SubstructureNotifyMask | SubstructureRedirectMask, &e);
+}
+
+/* only the targets are read, never the clipboard's content */
+static int image_copied(void)
+{
+    FILE *p = popen("timeout 1 xclip -selection clipboard -t TARGETS -o 2>/dev/null", "r");
+    if (!p) return 0;
+    char line[128];
+    int yes = 0;
+    while (fgets(line, sizeof line, p)) yes |= !strncmp(line, "image/", 6);
+    pclose(p);
+    return yes;
 }
 
 static void send(const char *k)
@@ -100,22 +190,29 @@ static void send(const char *k)
             "/home/de01/z000/x000/c000/v000/n000/mc-mach-clos/zig-out/bin/mc-mach-clos || read x", NULL};
         spawn(a);
     } else if (!strcmp(k, "GUIDE")) {
+        static pid_t guide;             /* Menu again closes it */
         XUngrabKeyboard(d, CurrentTime);
-        char *a[] = {"xterm", "-title", "ShortKey Guide (Enter to close)", "-geometry", "52x20",
+        if (guide > 0 && kill(guide, SIGTERM) == 0) { guide = 0; return; }
+        char *a[] = {"xterm", "-name", "kguide", "-title", "SHORTCUTS GUIDE TABLE (enter to close)", "-fs", "16", "-b", "8", "-geometry", "48x34+1281+0",
             "-e", "sh", "-c", "printf '%s' \"$1\"; read x", "sh", (char *)GUIDE, NULL};
-        spawn(a);
+        guide = spawn(a);
     } else if (!strcmp(k, "REPLAY")) {
         stroke(last_code, 0, (last_state & ShiftMask) != 0, 0);
+    } else if (!strcmp(k, "NEXT") || !strcmp(k, "PREV")) {
+        desktop(k[0] == 'N' ? 1 : -1);
+    } else if (!strcmp(k, "ROW")) {
+        /* half the desktops on: same column, other row */
+        desktop((int)number("_NET_NUMBER_OF_DESKTOPS") / 2);
+    } else if (!strcmp(k, "CLEAR")) {
+        char list[64];
+        snprintf(list, sizeof list, "%s", kf_clear(front()));
+        for (char *one = strtok(list, " "); one; one = strtok(NULL, " ")) combo(one);
     } else {
-        int ctrl = 0, shift = 0, alt = 0;
-        for (; *k == '^' || *k == '+' || *k == '!'; k++)
-            if (*k == '^') ctrl = 1; else if (*k == '+') shift = 1; else alt = 1;
-        char name[16];
-        if (*k == '{') snprintf(name, sizeof name, "%.*s", (int)strlen(k) - 2, k + 1);
-        else snprintf(name, sizeof name, "%s", k);
-        KeySym s = !strcmp(name, "`") ? XK_grave : XStringToKeysym(name);
-        KeyCode c = XKeysymToKeycode(d, s);
-        if (c) stroke(c, ctrl, shift, alt);
+        enum kf_app app = front();
+        const char *m = kf_map(app, k);
+        /* Claude Code pastes an image with Ctrl+V; Ctrl+Shift+V pastes text only */
+        if (app == APP_CC && !strcmp(m, "^+v") && image_copied()) m = "^v";
+        combo(m);
     }
     if (kf_grave_held())                /* keep digits away from the app */
         XGrabKeyboard(d, root, False, GrabModeAsync, GrabModeAsync, CurrentTime);
@@ -154,6 +251,7 @@ int main(void)
     unsigned char bits[XIMaskLen(XI_LASTEVENT)] = {0};
     XISetMask(bits, XI_RawKeyPress);
     XISetMask(bits, XI_RawKeyRelease);
+    XISetMask(bits, XI_RawButtonPress);
     XIEventMask mask = {XIAllMasterDevices, sizeof bits, bits};
     XISelectEvents(d, root, &mask, 1);
     XFlush(d);
@@ -170,6 +268,7 @@ int main(void)
             int type = e.xcookie.evtype, code = r->detail, source = r->sourceid;
             XFreeEventData(d, &e.xcookie);
             if (is_xtest(source)) continue; /* our own sends */
+            if (type == XI_RawButtonPress) { kf_cancel(); continue; }
             KeySym s = XkbKeycodeToKeysym(d, code, 0, 0);
             if (type == XI_RawKeyRelease) { kf_release(s, now_ms()); if (s == XK_grave) XUngrabKeyboard(d, CurrentTime); }
             else {
@@ -177,7 +276,7 @@ int main(void)
                 XQueryPointer(d, root, &a, &b, &x, &y, &wx, &wy, &state);
                 last_code = code; last_state = state;
                 unsigned mods = (state & ShiftMask ? M_SHIFT : 0) |
-                                (state & (ControlMask | Mod1Mask | Mod4Mask) ? M_OTHER : 0);
+                                (state & (ControlMask | Mod1Mask | Mod3Mask | Mod4Mask) ? M_OTHER : 0);
                 kf_press(s, mods, now_ms());
             }
             XFlush(d);

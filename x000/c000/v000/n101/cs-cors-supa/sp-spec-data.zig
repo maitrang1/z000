@@ -1,0 +1,17 @@
+pub const name = "cs-cors-supa";
+pub const host = "{a}.supabase.co";
+pub const modl = "cors";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .bear;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/functions/v1/{m}?url={1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/auth/v1/health";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

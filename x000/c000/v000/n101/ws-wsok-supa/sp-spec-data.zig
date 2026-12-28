@@ -1,0 +1,17 @@
+pub const name = "ws-wsok-supa";
+pub const host = "{a}.supabase.co";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "apikey";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/realtime/v1/api/broadcast";
+pub const body = "{\"messages\":[{\"topic\":\"{1}\",\"event\":\"note\",\"payload\":{\"text\":\"{2}\"}}]}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/auth/v1/health";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

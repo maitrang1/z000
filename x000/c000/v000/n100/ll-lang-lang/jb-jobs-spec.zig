@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ll-lang-lang"; pub const hint = " - put the Langfuse keys as public:secret in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "cloud.langfuse.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/public/projects", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/public/traces?limit=20" }, .{ .name = "send", .meth = .post, .help = "iden name", .argn = 2, .urlz = "https://{{c.host}}/api/public/ingestion", .body = "{\"batch\":[{\"id\":\"{{1}}\",\"type\":\"trace-create\",\"timestamp\":\"1970-01-01T00:00:00Z\",\"body\":{\"id\":\"{{1}}\",\"name\":\"{{2}}\"}}]}", .kind = .json, .live = true } };

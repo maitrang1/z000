@@ -1,0 +1,18 @@
+pub const name = "mi-maps-ignz";
+pub const host = "data.geopf.fr";
+pub const modl = "";
+pub const usag = " ARG1 ARG2 ARG3";
+pub const need: usize = 3;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .none;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={1}&TILEROW={2}&TILECOL={3}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/wmts?SERVICE=WMTS&REQUEST=GetCapabilities";
+pub const stbo = "";
+pub const accp = "*/*";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

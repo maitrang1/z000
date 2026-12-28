@@ -1,0 +1,4 @@
+pub const name = "bi-brea-inte"; pub const keyn: usize = 1; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "x-key", "{k1}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "srch", .help = "term", .argc = 1, .verb = "POST", .urlz = "https://{v.host}/intelligent/search", .ctyp = "application/json", .body = "{\"term\":\"{1}\",\"maxresults\":10,\"media\":0,\"timeout\":5}" }, .{ .name = "getz", .help = "searchid", .argc = 1, .verb = "GET", .urlz = "https://{v.host}/intelligent/search/result?id={1}&limit=10" } };

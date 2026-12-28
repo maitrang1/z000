@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ma-mess-awsz"; pub const hint = " - put the AWS keys as ACCESSKEYID:SECRET in the secret dir file ke-keys.txt"; pub const sign = @import("sv-sign-vfor.zig");
+pub const conf = [_][2][]const u8{ .{ "regn", "us-east-1" }, .{ "svcz", "sns" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "accept", "application/json" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://sns.{{c.regn}}.amazonaws.com/?Action=ListTopics&Version=2010-03-31", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://sns.{{c.regn}}.amazonaws.com/?Action=ListTopics&Version=2010-03-31" }, .{ .name = "send", .meth = .post, .help = "arnz text", .argn = 2, .urlz = "https://sns.{{c.regn}}.amazonaws.com/", .body = "Action=Publish&Version=2010-03-31&TopicArn={{1}}&Message={{2}}", .kind = .form, .say = "sent", .live = true } };

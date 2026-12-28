@@ -1,0 +1,17 @@
+pub const name = "tw-text-weav";
+pub const host = "api.embedding.weaviate.io";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .bear;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/v1/embeddings/embed";
+pub const body = "{\"texts\":[\"{1}\"],\"is_search_query\":false}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "-";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{ "X-Weaviate-Cluster-Url", "{a}" };
+pub const form = false;

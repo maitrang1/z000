@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "wd-wrtc-dail"; pub const hint = " - put a Daily API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.daily.co" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1/rooms", .pick = "data[].url" }, .{ .name = "make", .meth = .post, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/v1/rooms", .body = "{\"name\":\"{{1}}\"}", .kind = .json, .pick = "url", .live = true }, .{ .name = "drop", .meth = .delete, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/v1/rooms/{{1}}", .live = true } };

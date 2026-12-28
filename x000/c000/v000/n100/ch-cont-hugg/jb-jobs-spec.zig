@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ch-cont-hugg"; pub const hint = " - put a Hugging Face access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://huggingface.co/api/whoami-v2", .pick = "name" }, .{ .name = "getz", .meth = .get, .help = "user name", .argn = 2, .urlz = "https://huggingface.co/api/spaces/{{1}}/{{2}}/runtime" }, .{ .name = "make", .meth = .post, .help = "name", .argn = 1, .urlz = "https://huggingface.co/api/repos/create", .body = "{\"type\":\"space\",\"name\":\"{{1}}\",\"sdk\":\"docker\",\"private\":true}", .kind = .json, .pick = "url", .live = true } };

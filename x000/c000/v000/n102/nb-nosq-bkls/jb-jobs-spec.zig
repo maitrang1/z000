@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "nb-nosq-bkls"; pub const hint = " - put the Backendless REST API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.backendless.com" }, .{ "appz", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/{{c.appz}}/{{k}}/data/Users?pageSize=1", .say = "up" }, .{ .name = "list", .meth = .get, .help = "tabl", .argn = 1, .urlz = "https://{{c.host}}/{{c.appz}}/{{k}}/data/{{1}}?pageSize=50" }, .{ .name = "make", .meth = .post, .help = "tabl json", .argn = 2, .urlz = "https://{{c.host}}/{{c.appz}}/{{k}}/data/{{1}}", .body = "{{j2}}", .kind = .json, .pick = "objectId", .live = true } };

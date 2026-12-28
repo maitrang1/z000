@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cd-comm-disq"; pub const hint = " - put the Disqus public API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "foru", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://disqus.com/api/3.0/forums/details.json?forum={{c.foru}}&api_key={{k}}", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://disqus.com/api/3.0/forums/listThreads.json?forum={{c.foru}}&api_key={{k}}", .pick = "response[]" }, .{ .name = "post", .meth = .get, .help = "thrd", .argn = 1, .urlz = "https://disqus.com/api/3.0/threads/listPosts.json?thread={{1}}&api_key={{k}}", .pick = "response[]" }, .{ .name = "emit", .meth = .emit, .body = "<div id=\"disqus_thread\"></div><script src=\"https://{{c.foru}}.disqus.com/embed.js\" async></script>\n", .kind = .text } };

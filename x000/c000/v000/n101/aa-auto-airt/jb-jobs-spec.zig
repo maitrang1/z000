@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "aa-auto-airt"; pub const hint = " - put an Airtable personal access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.airtable.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v0/meta/whoami", .say = "up" }, .{ .name = "list", .meth = .get, .help = "base tabl", .argn = 2, .urlz = "https://{{c.host}}/v0/{{1}}/{{2}}?pageSize=20", .pick = "records" }, .{ .name = "push", .meth = .post, .help = "base tabl json", .argn = 3, .urlz = "https://{{c.host}}/v0/{{1}}/{{2}}", .body = "{\"fields\":{{j3}}}", .kind = .json, .pick = "id", .live = true } };

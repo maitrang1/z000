@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "gb-game-bung"; pub const hint = " - put a Bungie API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "www.bungie.net" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/Platform/Destiny2/Manifest/", .say = "up" }, .{ .name = "srch", .meth = .post, .help = "name numb", .argn = 2, .urlz = "https://{{c.host}}/Platform/Destiny2/SearchDestinyPlayerByBungieName/-1/", .body = "{\"displayName\":\"{{1}}\",\"displayNameCode\":{{j2}}}", .kind = .json, .pick = "Response" }, .{ .name = "item", .meth = .get, .help = "word", .argn = 1, .urlz = "https://{{c.host}}/Platform/Destiny2/Armory/Search/DestinyInventoryItemDefinition/{{1}}/", .pick = "Response" } };

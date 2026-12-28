@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ts-text-samb"; pub const hint = " - put the SambaNova API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "modl", "Meta-Llama-3.3-70B-Instruct" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.sambanova.ai/v1/models", .say = "up" }, .{ .name = "tran", .meth = .post, .help = "lang text", .argn = 2, .urlz = "https://api.sambanova.ai/v1/chat/completions", .body = "{\"model\":\"{{c.modl}}\",\"messages\":[{\"role\":\"system\",\"content\":\"Translate the user text to {{1}}. Output only the translation.\"},{\"role\":\"user\",\"content\":\"{{2}}\"}]}", .kind = .json, .pick = "choices[].message.content" } };

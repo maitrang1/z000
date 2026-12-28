@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pp-proj-plan"; pub const hint = " - put a Microsoft Graph access token (1h) with Tasks.ReadWrite in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://graph.microsoft.com/v1.0/me/planner/tasks", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://graph.microsoft.com/v1.0/me/planner/tasks", .pick = "value[].title" }, .{ .name = "make", .meth = .post, .help = "plid text", .argn = 2, .urlz = "https://graph.microsoft.com/v1.0/planner/tasks", .body = "{\"planId\":\"{{1}}\",\"title\":\"{{2}}\"}", .kind = .json, .pick = "id", .live = true } };

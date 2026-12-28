@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "po-proj-open"; pub const hint = " - put the OpenProject API token written as apikey:TOKEN in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v3/users/me", .pick = "name" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/v3/work_packages", .pick = "_embedded.elements[].subject" }, .{ .name = "make", .meth = .post, .help = "proj text", .argn = 2, .urlz = "https://{{c.host}}/api/v3/projects/{{1}}/work_packages", .body = "{\"subject\":\"{{2}}\"}", .kind = .json, .pick = "id", .live = true } };

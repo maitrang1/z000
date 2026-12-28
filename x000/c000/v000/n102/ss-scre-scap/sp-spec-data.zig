@@ -1,0 +1,18 @@
+pub const name = "ss-scre-scap";
+pub const host = "shot.screenshotapi.net";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .quer;
+pub const hdnm = "token";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/screenshot?url={1}&output=json";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "-";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

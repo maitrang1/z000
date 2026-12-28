@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "tec-text-embd-cohe"; pub const hint = " - put a Cohere trial API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.cohere.com" }, .{ "modl", "embed-v4.0" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/models?page_size=1", .say = "up" }, .{ .name = "embd", .meth = .post, .help = "text", .argn = 1, .urlz = "https://{{c.host}}/v2/embed", .body = "{\"model\":\"{{c.modl}}\",\"texts\":[\"{{1}}\"],\"input_type\":\"search_document\",\"embedding_types\":[\"float\"]}", .kind = .json, .pick = "embeddings.float[]", .live = true } };

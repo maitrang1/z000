@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cc-curr-curr"; pub const hint = " - put a CurrencyBeacon API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.currencybeacon.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/latest?base=USD&symbols=EUR", .say = "up" }, .{ .name = "rate", .meth = .get, .help = "base symb", .argn = 2, .urlz = "https://{{c.host}}/v1/latest?base={{1}}&symbols={{2}}", .pick = "response.rates" }, .{ .name = "past", .meth = .get, .help = "base date", .argn = 2, .urlz = "https://{{c.host}}/v1/historical?base={{1}}&date={{2}}", .pick = "response.rates" } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "td-trns-darw"; pub const hint = " - put a Darwin OpenLDBWS token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "lite.realtime.nationalrail.co.uk" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "content-type", "text/xml; charset=utf-8" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "depb", .meth = .post, .help = "crs", .argn = 1, .urlz = "https://{{c.host}}/OpenLDBWS/ldb12.asmx", .body = "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:t=\"http://thalesgroup.com/RTTI/2013-11-28/Token/types\" xmlns:l=\"http://thalesgroup.com/RTTI/2021-11-01/ldb/\"><soap:Header><t:AccessToken><t:TokenValue>{{k}}</t:TokenValue></t:AccessToken></soap:Header><soap:Body><l:GetDepartureBoardRequest><l:numRows>10</l:numRows><l:crs>{{1}}</l:crs></l:GetDepartureBoardRequest></soap:Body></soap:Envelope>", .kind = .text } };

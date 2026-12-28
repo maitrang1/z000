@@ -1,0 +1,17 @@
+pub const name = "su-scre-urls";
+pub const host = "urlscan.io";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "api-key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/api/v1/scan/";
+pub const body = "{\"url\":\"{1}\",\"visibility\":\"unlisted\"}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/user/quotas/";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

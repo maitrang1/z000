@@ -1,0 +1,2 @@
+const std = @import("std"); const et = @import("et-erro-type.zig"); const tmpl = @import("tm-tmpl-fill.zig");
+pub fn run(ctxz: tmpl.Ctxz, _: std.mem.Allocator, main: bool) ![]const u8 { if (main) return std.fmt.allocPrint(ctxz.aren, "vnc://{s}", .{try tmpl.fill(ctxz, "${r1}", .urlz)}); const host = std.Io.net.HostName.init(try tmpl.fill(ctxz, "${host}", .head)) catch return et.Fail.ConfFile; const strm = host.connect(ctxz.iozz, 5900, .{ .mode = .stream }) catch return et.Fail.HttpFail; strm.close(ctxz.iozz); return "port 5900 open"; }

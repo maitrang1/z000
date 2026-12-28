@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "nc-nosq-couc"; pub const hint = " - put the database user and password as USER:PASS in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "buck", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/callerIdentity", .say = "up" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/v1/buckets/{{c.buck}}/scopes/_default/collections/_default/documents/{{1}}" }, .{ .name = "find", .meth = .post, .help = "quer", .argn = 1, .urlz = "https://{{c.host}}/_p/query/query/service", .body = "{\"statement\":\"{{1}}\",\"readonly\":true}", .kind = .json, .pick = "results[]" } };

@@ -1,0 +1,17 @@
+pub const name = "ln-logs-newr";
+pub const host = "log-api.newrelic.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "Api-Key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/log/v1";
+pub const body = "{\"message\":\"{1}\"}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "-";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

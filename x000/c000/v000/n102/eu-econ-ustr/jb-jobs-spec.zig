@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "eu-econ-ustr"; pub const hint = " - this app needs no key";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?page%5Bsize%5D=1", .say = "up" }, .{ .name = "debt", .meth = .get, .urlz = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page%5Bsize%5D=10", .pick = "data[]" }, .{ .name = "getz", .meth = .get, .help = "path", .argn = 1, .urlz = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/{{p1}}", .pick = "data[]" } };

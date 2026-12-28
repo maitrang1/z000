@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "tn-text-nimz"; pub const hint = " - put an NVIDIA build API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "ai.api.nvidia.com" }, .{ "hosm", "integrate.api.nvidia.com" }, .{ "path", "v1/retrieval/nvidia/llama-3.2-nv-rerankqa-1b-v2/reranking" }, .{ "modl", "nvidia/llama-3.2-nv-rerankqa-1b-v2" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.hosm}}/v1/models", .say = "up" }, .{ .name = "rank", .meth = .post, .help = "query passages-json", .argn = 2, .urlz = "https://{{c.host}}/{{c.path}}", .body = "{\"model\":\"{{c.modl}}\",\"query\":{\"text\":\"{{1}}\"},\"passages\":{{j2}}}", .kind = .json, .pick = "rankings", .live = true } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sn-spre-noco"; pub const hint = " - put a NocoDB API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "app.nocodb.com" }, .{ "tabl", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "xc-token", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v2/tables/{{c.tabl}}/records?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/v2/tables/{{c.tabl}}/records?limit=25", .pick = "list" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/api/v2/tables/{{c.tabl}}/records/{{1}}" }, .{ .name = "make", .meth = .post, .help = "json", .argn = 1, .urlz = "https://{{c.host}}/api/v2/tables/{{c.tabl}}/records", .body = "{{j1}}", .kind = .json, .live = true } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "bf-back-flut"; pub const hint = " - put a FlutterFlow API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.flutterflow.io" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/v2/l/listProjects", .body = "{\"project_type\":\"ALL\",\"deserialize_response\":true}", .kind = .json, .say = "up" }, .{ .name = "list", .meth = .post, .urlz = "https://{{c.host}}/v2/l/listProjects", .body = "{\"project_type\":\"ALL\",\"deserialize_response\":true}", .kind = .json, .pick = "value" }, .{ .name = "file", .meth = .post, .help = "proj", .argn = 1, .urlz = "https://{{c.host}}/v2/listPartitionedFileNames?projectId={{1}}", .body = "{}", .kind = .json } };

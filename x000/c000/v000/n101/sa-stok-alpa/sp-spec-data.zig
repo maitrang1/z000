@@ -1,0 +1,17 @@
+pub const name = "sa-stok-alpa";
+pub const host = "data.alpaca.markets";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .pair;
+pub const hdnm = "APCA-API-KEY-ID";
+pub const pref = "APCA-API-SECRET-KEY";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/v2/stocks/{1}/quotes/latest?feed=iex";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v2/stocks/AAPL/quotes/latest?feed=iex";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

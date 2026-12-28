@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "uw-user-work"; pub const hint = " - put the WorkOS API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "clid", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.workos.com/user_management/users?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://api.workos.com/user_management/users?limit=25", .pick = "data[].email" }, .{ .name = "emit", .meth = .emit, .help = "redi", .argn = 1, .urlz = "https://api.workos.com/user_management/authorize?client_id={{c.clid}}&redirect_uri={{1}}&response_type=code&provider=authkit\\n" } };

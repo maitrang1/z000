@@ -1,0 +1,18 @@
+pub const name = "eu-econ-uisz";
+pub const host = "api.uis.unesco.org";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .none;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/api/public/data/indicators?indicator={1}&geoUnit={2}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/api/public/versions/default";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

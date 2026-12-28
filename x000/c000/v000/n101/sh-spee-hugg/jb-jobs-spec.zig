@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sh-spee-hugg"; pub const hint = " - put a Hugging Face access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "openai-whisper.hf.space" }, .{ "rout", "predict" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.hosn}}/config", .say = "up" }, .{ .name = "send", .meth = .post, .help = "link", .argn = 1, .urlz = "https://{{c.hosn}}/gradio_api/call/{{c.rout}}", .body = "{\"data\":[{\"path\":\"{{1}}\",\"meta\":{\"_type\":\"gradio.FileData\"}},\"transcribe\"]}", .kind = .json, .pick = "event_id" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.hosn}}/gradio_api/call/{{c.rout}}/{{1}}" } };

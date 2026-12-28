@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ci-cryp-infu"; pub const hint = " - put an Infura API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "mainnet.infura.io" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/v3/{{k}}", .body = "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_blockNumber\",\"params\":[]}", .kind = .json, .say = "up" }, .{ .name = "gasz", .meth = .post, .urlz = "https://{{c.host}}/v3/{{k}}", .body = "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_gasPrice\",\"params\":[]}", .kind = .json, .pick = "result" }, .{ .name = "bala", .meth = .post, .help = "addr", .argn = 1, .urlz = "https://{{c.host}}/v3/{{k}}", .body = "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_getBalance\",\"params\":[\"{{1}}\",\"latest\"]}", .kind = .json, .pick = "result" } };

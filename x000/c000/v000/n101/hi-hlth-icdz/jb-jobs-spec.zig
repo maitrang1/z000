@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "hi-hlth-icdz"; pub const hint = " - put the access token from icdaccessmanagement (client credentials, expires in 1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "id.who.int" }, .{ "rele", "2024-01" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "api-version", "v2" }, .{ "accept-language", "en" }, .{ "accept", "application/json" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/icd/release/11/{{c.rele}}/mms", .say = "up" }, .{ .name = "srch", .meth = .get, .help = "text", .argn = 1, .urlz = "https://{{c.host}}/icd/release/11/{{c.rele}}/mms/search?q={{1}}" }, .{ .name = "code", .meth = .get, .help = "code", .argn = 1, .urlz = "https://{{c.host}}/icd/release/11/{{c.rele}}/mms/codeinfo/{{1}}" } };

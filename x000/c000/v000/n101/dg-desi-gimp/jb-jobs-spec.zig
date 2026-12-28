@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "dg-desi-gimp"; pub const hint = "";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "conv", .meth = .emit, .help = "srcz dest", .argn = 2, .body = "gimp-console -idf --batch-interpreter=plug-in-script-fu-eval -b '(let* ((i (car (gimp-file-load RUN-NONINTERACTIVE \"{{1}}\")))) (gimp-file-save RUN-NONINTERACTIVE i \"{{2}}\"))' --quit\n", .kind = .text }, .{ .name = "size", .meth = .emit, .help = "srcz wide high dest", .argn = 4, .body = "gimp-console -idf --batch-interpreter=plug-in-script-fu-eval -b '(let* ((i (car (gimp-file-load RUN-NONINTERACTIVE \"{{1}}\")))) (gimp-image-scale i {{2}} {{3}}) (gimp-file-save RUN-NONINTERACTIVE i \"{{4}}\"))' --quit\n", .kind = .text } };

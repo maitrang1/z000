@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ta-time-axio"; pub const hint = " - put the Axiom API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.axiom.co" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v2/datasets", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v2/datasets", .pick = "[].name" }, .{ .name = "find", .meth = .post, .help = "quer", .argn = 1, .urlz = "https://{{c.host}}/v1/datasets/_apl?format=tabular", .body = "{\"apl\":\"{{1}}\"}", .kind = .json }, .{ .name = "send", .meth = .post, .help = "sets json", .argn = 2, .urlz = "https://{{c.host}}/v1/datasets/{{1}}/ingest", .body = "[{{j2}}]", .kind = .json, .live = true } };

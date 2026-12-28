@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ds-docs-slit"; pub const hint = " - put the Slite API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-slite-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.slite.com/v1/me", .say = "up" }, .{ .name = "find", .meth = .get, .help = "word", .argn = 1, .urlz = "https://api.slite.com/v1/search-notes?query={{1}}" }, .{ .name = "read", .meth = .get, .help = "idnt", .argn = 1, .urlz = "https://api.slite.com/v1/notes/{{1}}" }, .{ .name = "make", .meth = .post, .help = "titl text", .argn = 2, .urlz = "https://api.slite.com/v1/notes", .body = "{\"title\":\"{{1}}\",\"markdown\":\"{{2}}\"}", .kind = .json, .pick = "id", .live = true } };

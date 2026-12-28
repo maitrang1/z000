@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "an-appz-newr"; pub const hint = " - put the New Relic user API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "acct", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "API-Key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://api.newrelic.com/graphql", .body = "{\"query\":\"{actor{user{name}}}\"}", .kind = .json, .say = "up" }, .{ .name = "find", .meth = .post, .help = "nrql", .argn = 1, .urlz = "https://api.newrelic.com/graphql", .body = "{\"query\":\"query($q:Nrql!){actor{account(id:{{c.acct}}){nrql(query:$q){results}}}}\",\"variables\":{\"q\":\"{{1}}\"}}", .kind = .json, .pick = "data.actor.account.nrql.results[]" } };

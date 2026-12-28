@@ -1,0 +1,4 @@
+pub const name = "fl-form-lime"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "sess", .help = "", .argc = 0, .verb = "POST", .urlz = "{v.base}/index.php/admin/remotecontrol", .ctyp = "application/json", .body = "{\"method\":\"get_session_key\",\"params\":[\"{k1}\",\"{k2}\"],\"id\":1}" }, .{ .name = "list", .help = "sessionkey", .argc = 1, .verb = "POST", .urlz = "{v.base}/index.php/admin/remotecontrol", .ctyp = "application/json", .body = "{\"method\":\"list_surveys\",\"params\":[\"{1}\"],\"id\":1}" } };

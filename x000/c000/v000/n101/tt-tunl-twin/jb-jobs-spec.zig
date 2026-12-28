@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "tt-tunl-twin"; pub const hint = " - put a Twingate API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.hosn}}/api/graphql/", .body = "{\"query\":\"{resources(first:1){pageInfo{hasNextPage}}}\"}", .kind = .json, .say = "up" }, .{ .name = "list", .meth = .post, .urlz = "https://{{c.hosn}}/api/graphql/", .body = "{\"query\":\"{resources{edges{node{id name address{value}}}}}\"}", .kind = .json }, .{ .name = "conn", .meth = .post, .urlz = "https://{{c.hosn}}/api/graphql/", .body = "{\"query\":\"{connectors{edges{node{id name state}}}}\"}", .kind = .json } };

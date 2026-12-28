@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "fc-file-carb"; pub const hint = " - put the Carbone API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.carbone.io" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "carbone-version", "4" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/status", .say = "up" }, .{ .name = "rend", .meth = .post, .help = "tmpl data", .argn = 2, .urlz = "https://{{c.host}}/render/{{1}}", .body = "{\"data\":{{j2}},\"convertTo\":\"pdf\"}", .kind = .json, .pick = "data.renderId", .live = true }, .{ .name = "getz", .meth = .get, .help = "rndr outp", .argn = 2, .urlz = "https://{{c.host}}/render/{{1}}", .save = 2 } };

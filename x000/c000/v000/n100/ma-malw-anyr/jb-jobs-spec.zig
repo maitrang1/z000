@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ma-malw-anyr"; pub const hint = " - put the ANY.RUN API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "API-Key {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.any.run/v1/user", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://api.any.run/v1/analysis/" }, .{ .name = "scan", .meth = .post, .help = "link", .argn = 1, .urlz = "https://api.any.run/v1/analysis", .body = "{\"obj_type\":\"url\",\"obj_url\":\"{{1}}\"}", .kind = .json, .pick = "data.taskid", .live = true }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://api.any.run/v1/analysis/{{1}}" } };

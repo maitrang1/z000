@@ -1,0 +1,18 @@
+pub const name = "bs-back-strm";
+pub const host = "api.stream-io-api.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .rawz;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/api/v1.0/feed/user/{1}/?api_key={a}&limit=20";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/api/v1.0/app/?api_key={a}";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{ "stream-auth-type", "jwt" };
+pub const mult = "";
+pub const form = false;

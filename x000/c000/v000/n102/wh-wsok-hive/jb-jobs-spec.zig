@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "wh-wsok-hive"; pub const hint = " - put the HiveMQ username and password as USER:PASS in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .exec, .body = "mosquitto_pub\n-h\n{{c.host}}\n-p\n8883\n--tls-use-os-certs\n-u\n{{k1}}\n-P\n{{k2}}\n-t\nstat\n-n", .kind = .text, .say = "up" }, .{ .name = "send", .meth = .exec, .help = "topc text", .argn = 2, .body = "mosquitto_pub\n-h\n{{c.host}}\n-p\n8883\n--tls-use-os-certs\n-u\n{{k1}}\n-P\n{{k2}}\n-t\n{{1}}\n-m\n{{2}}", .kind = .text, .say = "sent", .live = true }, .{ .name = "read", .meth = .exec, .help = "topc", .argn = 1, .body = "mosquitto_sub\n-h\n{{c.host}}\n-p\n8883\n--tls-use-os-certs\n-u\n{{k1}}\n-P\n{{k2}}\n-t\n{{1}}\n-C\n1\n-W\n10", .kind = .text } };

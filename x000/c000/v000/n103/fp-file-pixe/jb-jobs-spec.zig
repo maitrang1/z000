@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "fp-file-pixe"; pub const hint = " - put :APIKEY (a colon, then the API key) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "pixeldrain.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/user", .say = "up" }, .{ .name = "info", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/api/file/{{1}}/info" }, .{ .name = "down", .meth = .get, .help = "iden out-file", .argn = 2, .urlz = "https://{{c.host}}/api/file/{{1}}", .save = 2 }, .{ .name = "send", .meth = .put, .help = "name in-file", .argn = 2, .urlz = "https://{{c.host}}/api/file/{{1}}", .body = "2", .kind = .file, .pick = "id", .live = true } };

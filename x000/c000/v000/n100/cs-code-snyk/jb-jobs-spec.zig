@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cs-code-snyk"; pub const hint = " - put a Snyk API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.snyk.io" }, .{ "orga", "" }, .{ "vers", "2024-10-15" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "token {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/rest/self?version={{c.vers}}", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/rest/orgs/{{c.orga}}/issues?version={{c.vers}}&limit=20&type=code", .pick = "data[].attributes.title" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/rest/orgs/{{c.orga}}/issues/{{1}}?version={{c.vers}}" } };

@@ -1,0 +1,4 @@
+pub const name = "gc-game-chsh"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "srch", .help = "title", .argc = 1, .verb = "GET", .urlz = "https://www.cheapshark.com/api/1.0/games?title={1}&limit=10" }, .{ .name = "deal", .help = "maxprice", .argc = 1, .verb = "GET", .urlz = "https://www.cheapshark.com/api/1.0/deals?upperPrice={1}&pageSize=10" }, .{ .name = "shop", .help = "", .argc = 0, .verb = "GET", .urlz = "https://www.cheapshark.com/api/1.0/stores" } };

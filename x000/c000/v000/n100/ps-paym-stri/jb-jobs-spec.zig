@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ps-paym-stri"; pub const hint = " - put a secret or restricted key (use test mode first) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.stripe.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/balance", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1/payment_intents?limit=20", .pick = "data[].id" }, .{ .name = "link", .meth = .post, .help = "price-iden", .argn = 1, .urlz = "https://{{c.host}}/v1/payment_links", .body = "line_items[0][price]={{1}}&line_items[0][quantity]=1", .kind = .form, .pick = "url", .live = true } };

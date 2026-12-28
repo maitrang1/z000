@@ -1,0 +1,18 @@
+pub const name = "ww-weat-wbit";
+pub const host = "api.weatherbit.io";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .quer;
+pub const hdnm = "key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/v2.0/current?city={1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v2.0/subscription/usage";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

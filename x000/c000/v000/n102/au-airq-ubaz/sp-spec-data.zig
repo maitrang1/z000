@@ -1,0 +1,18 @@
+pub const name = "au-airq-ubaz";
+pub const host = "luftdaten.umweltbundesamt.de";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .none;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/api/air-data/v4/measures/json?station={1}&date_from={2}&date_to={2}&time_from=1&time_to=24";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/api/air-data/v4/components/json";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "av-apis-verc"; pub const hint = " - put a Vercel access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.vercel.com/v2/user", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://api.vercel.com/v9/projects", .pick = "projects[].name" }, .{ .name = "getz", .meth = .get, .help = "path", .argn = 1, .urlz = "https://{{c.host}}/{{p1}}" }, .{ .name = "emit", .meth = .emit, .help = "path dest", .argn = 2, .urlz = "export const config={matcher:\"{{1}}\"};export default function middleware(){return new Response(null,{headers:{\"x-middleware-rewrite\":\"{{2}}\"}})}\\n" } };

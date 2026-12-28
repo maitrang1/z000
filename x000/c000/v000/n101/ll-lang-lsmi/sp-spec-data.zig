@@ -1,0 +1,17 @@
+pub const name = "ll-lang-lsmi";
+pub const host = "api.smith.langchain.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "x-api-key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/api/v1/sessions?name={1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/api/v1/sessions?limit=1";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

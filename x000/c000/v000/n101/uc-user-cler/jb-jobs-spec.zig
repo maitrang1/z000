@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "uc-user-cler"; pub const hint = " - put a Clerk secret key (sk_...) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.clerk.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/users/count", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1/users?limit=20" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/v1/users/{{1}}" }, .{ .name = "make", .meth = .post, .help = "mail pass", .argn = 2, .urlz = "https://{{c.host}}/v1/users", .body = "{\"email_address\":[\"{{1}}\"],\"password\":\"{{2}}\"}", .kind = .json, .pick = "id", .live = true } };

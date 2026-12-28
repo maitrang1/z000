@@ -1,4 +1,6 @@
-//! ks-slot-jump N: focus the Nth pinned dock app on this screen (again = its next window), or open it here.
+//! ks-slot-jump N: focus the Nth pinned dock app on this screen (again = its next window, or minimize if it has one), or open it here.
+//! ks-slot-jump hide <window-id>: minimize that window (the panel buttons use it).
+//! ks-slot-jump nofocus: stop panel clicks from stealing focus, so dock buttons can minimize.
 //! Order comes from the docklike `pinned=` line, so re-pinning re-maps Alt+N.
 const std = @import("std");
 
@@ -28,6 +30,12 @@ extern fn XSendEvent(d: *Display, w: Window, propagate: c_int, mask: c_long, ev:
 extern fn XSetErrorHandler(handler: *const fn (*Display, *anyopaque) callconv(.c) c_int) ?*anyopaque;
 extern fn XSync(d: *Display, discard: c_int) c_int;
 extern fn XFree(data: *anyopaque) c_int;
+
+const WmHints = extern struct { flags: c_long, input: c_int, initial_state: c_int, icon_pixmap: c_ulong, icon_window: Window, icon_x: c_int, icon_y: c_int, icon_mask: c_ulong, window_group: c_ulong };
+extern fn XGetWMHints(d: *Display, w: Window) ?*WmHints;
+extern fn XSetWMHints(d: *Display, w: Window, hints: *WmHints) c_int;
+extern fn XGetWMProtocols(d: *Display, w: Window, protocols: *?[*]Atom, count: *c_int) c_int;
+extern fn XSetWMProtocols(d: *Display, w: Window, protocols: [*]Atom, count: c_int) c_int;
 
 const File = opaque {};
 extern fn fopen(path: [*:0]const u8, mode: [*:0]const u8) ?*File;
@@ -136,6 +144,17 @@ fn send(d: *Display, w: Window, name: [*:0]const u8, first: c_long) void {
     _ = XSendEvent(d, root, 0, (1 << 19) | (1 << 20), &ev);
 }
 
+/// The only match is focused and visible, so the key hides it.
+fn hides(matches: []const Window, active: Window, hidden: bool) bool {
+    return matches.len == 1 and matches[0] == active and !hidden;
+}
+
+fn isHidden(d: *Display, w: Window) bool {
+    var states: [32]c_ulong = undefined;
+    const target = XInternAtom(d, "_NET_WM_STATE_HIDDEN", 0);
+    return std.mem.indexOfScalar(c_ulong, prop(d, w, "_NET_WM_STATE", &states), target) != null;
+}
+
 fn focus(d: *Display, class: []const u8) bool {
     const root = XDefaultRootWindow(d);
     var all: [512]c_ulong = undefined;
@@ -152,14 +171,73 @@ fn focus(d: *Display, class: []const u8) bool {
     }
     if (n == 0) return false;
     const act = prop(d, root, "_NET_ACTIVE_WINDOW", &one);
-    send(d, matches[pick(matches[0..n], if (act.len > 0) act[0] else 0)], "_NET_ACTIVE_WINDOW", 2);
+    const active = if (act.len > 0) act[0] else 0;
+    if (hides(matches[0..n], active, isHidden(d, active))) {
+        // 3 = IconicState
+        send(d, active, "WM_CHANGE_STATE", 3);
+    } else send(d, matches[pick(matches[0..n], active)], "_NET_ACTIVE_WINDOW", 2);
     return true;
+}
+
+/// The window manager skips windows that take no input; write only on change.
+fn refuseFocus(d: *Display, w: Window) void {
+    if (XGetWMHints(d, w)) |hints| {
+        defer _ = XFree(hints);
+        // 1 = InputHint
+        if (hints.flags & 1 == 0 or hints.input != 0) {
+            hints.flags |= 1;
+            hints.input = 0;
+            _ = XSetWMHints(d, w, hints);
+        }
+    }
+    var list: ?[*]Atom = null;
+    var count: c_int = 0;
+    if (XGetWMProtocols(d, w, &list, &count) == 0) return;
+    const got = list orelse return;
+    defer _ = XFree(got);
+    const all = got[0..@intCast(count)];
+    const n = without(all, XInternAtom(d, "WM_TAKE_FOCUS", 0));
+    if (n != all.len) _ = XSetWMProtocols(d, w, got, @intCast(n));
+}
+
+/// Drop `gone` in place; returns the new length.
+fn without(list: []Atom, gone: Atom) usize {
+    var n: usize = 0;
+    for (list) |a| {
+        if (a == gone) continue;
+        list[n] = a;
+        n += 1;
+    }
+    return n;
+}
+
+fn panelsRefuseFocus(d: *Display) void {
+    var all: [512]c_ulong = undefined;
+    var kind: [8]c_ulong = undefined;
+    const dock = XInternAtom(d, "_NET_WM_WINDOW_TYPE_DOCK", 0);
+    for (prop(d, XDefaultRootWindow(d), "_NET_CLIENT_LIST", &all)) |w| {
+        if (hasClass(d, w, "Xfce4-panel") and std.mem.indexOfScalar(c_ulong, prop(d, w, "_NET_WM_WINDOW_TYPE", &kind), dock) != null) refuseFocus(d, w);
+    }
+}
+
+/// `nofocus` and `hide <window-id>`.
+fn tool(mode: []const u8, id: ?[]const u8) u8 {
+    const w: Window = if (std.mem.eql(u8, mode, "hide")) std.fmt.parseInt(Window, id orelse "", 0) catch return fail("usage: ks-slot-jump hide <window-id>") else 0;
+    const d = XOpenDisplay(null) orelse return fail("no X display");
+    defer _ = XCloseDisplay(d);
+    _ = XSetErrorHandler(ignoreError);
+    // 3 = IconicState
+    if (w != 0) send(d, w, "WM_CHANGE_STATE", 3) else panelsRefuseFocus(d);
+    _ = XSync(d, 0);
+    return 0;
 }
 
 pub fn main(init: std.process.Init.Minimal) u8 {
     var args = init.args.iterate();
     _ = args.skip();
-    const n = std.fmt.parseInt(usize, args.next() orelse "", 10) catch 0;
+    const first = args.next() orelse "";
+    if (std.mem.eql(u8, first, "hide") or std.mem.eql(u8, first, "nofocus")) return tool(first, args.next());
+    const n = std.fmt.parseInt(usize, first, 10) catch 0;
     const home = std.mem.span(getenv("HOME") orelse return 1);
     var path_buf: [1024]u8 = undefined;
     var rc_buf: [8192]u8 = undefined;
@@ -195,7 +273,14 @@ fn fail(msg: [*:0]const u8) u8 {
     return 1;
 }
 
-test "nth, value, command, pick, onScreen" {
+test "nth, value, command, pick, onScreen, hides" {
+    var atoms = [_]Atom{ 1, 2, 3 };
+    try std.testing.expectEqual(@as(usize, 2), without(&atoms, 2));
+    try std.testing.expectEqual(@as(Atom, 3), atoms[1]);
+    try std.testing.expect(hides(&.{5}, 5, false));
+    try std.testing.expect(!hides(&.{5}, 5, true));
+    try std.testing.expect(!hides(&.{5}, 6, false));
+    try std.testing.expect(!hides(&.{ 5, 6 }, 5, false));
     try std.testing.expect(onScreen(&.{2}, &.{2}));
     try std.testing.expect(onScreen(&.{0xFFFFFFFF}, &.{2}));
     try std.testing.expect(!onScreen(&.{1}, &.{2}));

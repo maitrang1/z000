@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "fq-full-qdra"; pub const hint = " - put a Qdrant Cloud database API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "" }, .{ "coll", "docs" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.hosn}}/collections", .say = "up" }, .{ .name = "indx", .meth = .put, .urlz = "https://{{c.hosn}}/collections/{{c.coll}}/index?wait=true", .body = "{\"field_name\":\"text\",\"field_schema\":\"text\"}", .kind = .json, .live = true }, .{ .name = "srch", .meth = .post, .help = "word", .argn = 1, .urlz = "https://{{c.hosn}}/collections/{{c.coll}}/points/scroll", .body = "{\"filter\":{\"must\":[{\"key\":\"text\",\"match\":{\"text\":\"{{1}}\"}}]},\"limit\":10,\"with_payload\":true}", .kind = .json } };

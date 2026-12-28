@@ -1,0 +1,4 @@
+pub const name = "eu-econ-unsd"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "goal", .help = "", .argc = 0, .verb = "GET", .urlz = "https://unstats.un.org/sdgapi/v1/sdg/Goal/List" }, .{ .name = "seri", .help = "series area", .argc = 2, .verb = "GET", .urlz = "https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode={1}&areaCode={2}&pageSize=20" }, .{ .name = "area", .help = "", .argc = 0, .verb = "GET", .urlz = "https://unstats.un.org/sdgapi/v1/sdg/GeoArea/List" } };

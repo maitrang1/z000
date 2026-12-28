@@ -1,0 +1,17 @@
+pub const name = "aa-auto-appw";
+pub const host = "cloud.appwrite.io";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "X-Appwrite-Key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/v1/databases/{1}/collections/{2}/documents";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v1/databases";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{ "X-Appwrite-Project", "{a}" };
+pub const form = false;

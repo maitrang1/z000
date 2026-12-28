@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ug-user-ga4z"; pub const hint = " - put a Google OAuth access token (gcloud auth print-access-token; expires in 1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "analyticsdata.googleapis.com" }, .{ "prop", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1beta/properties/{{c.prop}}/metadata", .say = "up" }, .{ .name = "user", .meth = .post, .help = "days", .argn = 1, .urlz = "https://{{c.host}}/v1beta/properties/{{c.prop}}:runReport", .body = "{\"dateRanges\":[{\"startDate\":\"{{1}}daysAgo\",\"endDate\":\"today\"}],\"dimensions\":[{\"name\":\"date\"}],\"metrics\":[{\"name\":\"activeUsers\"}]}", .kind = .json, .pick = "rows[]" } };

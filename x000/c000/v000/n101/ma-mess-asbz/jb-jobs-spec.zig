@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ma-mess-asbz"; pub const hint = " - put a Service Bus SAS token (SharedAccessSignature with the space written as is) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.hosn}}/$Resources/queues", .say = "up" }, .{ .name = "push", .meth = .post, .help = "queu text", .argn = 2, .urlz = "https://{{c.hosn}}/{{1}}/messages", .body = "{{2}}", .kind = .text, .say = "sent", .live = true }, .{ .name = "pull", .meth = .delete, .help = "queu", .argn = 1, .urlz = "https://{{c.hosn}}/{{1}}/messages/head?timeout=30", .live = true } };

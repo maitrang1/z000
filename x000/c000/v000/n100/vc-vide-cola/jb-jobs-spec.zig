@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "vc-vide-cola"; pub const hint = "";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "make", .meth = .emit, .help = "prompt", .argn = 1, .body = "{\"nbformat\":4,\"nbformat_minor\":5,\"metadata\":{\"accelerator\":\"GPU\"},\"cells\":[{\"cell_type\":\"code\",\"metadata\":{},\"execution_count\":null,\"outputs\":[],\"source\":[\"!pip -q install diffusers accelerate imageio-ffmpeg\"]},{\"cell_type\":\"code\",\"metadata\":{},\"execution_count\":null,\"outputs\":[],\"source\":[\"import torch; from diffusers import DiffusionPipeline; from diffusers.utils import export_to_video\\n\",\"p = DiffusionPipeline.from_pretrained('damo-vilab/text-to-video-ms-1.7b', torch_dtype=torch.float16).to('cuda')\\n\",\"export_to_video(p(\\\"{{1}}\\\").frames[0], 'out.mp4')\"]}]}", .kind = .text } };

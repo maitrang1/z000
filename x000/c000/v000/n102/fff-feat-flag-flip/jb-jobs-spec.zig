@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "fff-feat-flag-flip"; pub const hint = " - put the Flipt API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "nspc", "default" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v1/namespaces", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/v1/namespaces/{{c.nspc}}/flags", .pick = "flags[]" }, .{ .name = "flag", .meth = .post, .help = "name user", .argn = 2, .urlz = "https://{{c.host}}/evaluate/v1/boolean", .body = "{\"namespaceKey\":\"{{c.nspc}}\",\"flagKey\":\"{{1}}\",\"entityId\":\"{{2}}\",\"context\":{}}", .kind = .json, .pick = "enabled" } };

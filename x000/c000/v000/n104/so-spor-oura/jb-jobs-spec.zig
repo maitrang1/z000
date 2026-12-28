@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "so-spor-oura"; pub const hint = " - put an Oura OAuth access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.ouraring.com/v2/usercollection/personal_info", .say = "up" }, .{ .name = "slep", .meth = .get, .help = "from tooo", .argn = 2, .urlz = "https://api.ouraring.com/v2/usercollection/daily_sleep?start_date={{1}}&end_date={{2}}", .pick = "data[]" }, .{ .name = "actv", .meth = .get, .help = "from tooo", .argn = 2, .urlz = "https://api.ouraring.com/v2/usercollection/daily_activity?start_date={{1}}&end_date={{2}}", .pick = "data[]" } };

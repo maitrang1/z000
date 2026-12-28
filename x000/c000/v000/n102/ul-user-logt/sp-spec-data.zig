@@ -1,0 +1,4 @@
+pub const name = "ul-user-logt"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = "https://{v.host}/oidc/token"; pub const tokBody = "grant_type=client_credentials&resource=https%3A%2F%2F{v.host}%2Fapi&scope=all"; pub const tokBasic = true;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Bearer {tokn}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "user", .help = "", .argc = 0, .verb = "GET", .urlz = "https://{v.host}/api/users" }, .{ .name = "apps", .help = "", .argc = 0, .verb = "GET", .urlz = "https://{v.host}/api/applications" }, .{ .name = "logz", .help = "", .argc = 0, .verb = "GET", .urlz = "https://{v.host}/api/logs" } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pb-plat-back"; pub const hint = " - put the Back4app app id and REST key as APPID:KEY in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "parseapi.back4app.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "X-Parse-Application-Id", "{{k1}}" }, .{ "X-Parse-REST-API-Key", "{{k2}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/health", .say = "up" }, .{ .name = "list", .meth = .get, .help = "clas", .argn = 1, .urlz = "https://{{c.host}}/classes/{{1}}?limit=25", .pick = "results[]" }, .{ .name = "call", .meth = .post, .help = "name json", .argn = 2, .urlz = "https://{{c.host}}/functions/{{1}}", .body = "{{j2}}", .kind = .json, .pick = "result", .live = true } };

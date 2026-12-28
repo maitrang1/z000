@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "il-issu-logc"; pub const hint = " - put a LogChimp auth token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "127.0.0.1:8000" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v1/boards", .say = "up" }, .{ .name = "list", .meth = .post, .urlz = "https://{{c.host}}/api/v1/posts/get", .body = "{\"page\":1,\"limit\":20,\"sort\":\"DESC\",\"boardId\":[],\"roadmapId\":\"\"}", .kind = .json, .pick = "posts" }, .{ .name = "make", .meth = .post, .help = "bord titl text", .argn = 3, .urlz = "https://{{c.host}}/api/v1/posts", .body = "{\"boardId\":\"{{1}}\",\"title\":\"{{2}}\",\"contentMarkdown\":\"{{3}}\"}", .kind = .json, .live = true } };

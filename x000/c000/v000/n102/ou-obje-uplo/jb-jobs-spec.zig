@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ou-obje-uplo"; pub const hint = " - put the Uploadcare public and secret keys as PUBLIC:SECRET in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Uploadcare.Simple {{k}}" }, .{ "accept", "application/vnd.uploadcare-v0.7+json" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.uploadcare.com/project/", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://api.uploadcare.com/files/", .pick = "results[]" }, .{ .name = "getz", .meth = .get, .help = "uuid", .argn = 1, .urlz = "https://api.uploadcare.com/files/{{1}}/" }, .{ .name = "send", .meth = .post, .help = "link", .argn = 1, .urlz = "https://upload.uploadcare.com/from_url/", .body = "pub_key={{k1}}&source_url={{1}}&store=1", .kind = .form, .live = true } };

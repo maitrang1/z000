@@ -1,0 +1,17 @@
+pub const name = "ws-webs-sele";
+pub const host = "localhost:4444";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .none;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/wd/hub/session";
+pub const body = "{\"capabilities\":{\"alwaysMatch\":{\"browserName\":\"{1}\"}}}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/status";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

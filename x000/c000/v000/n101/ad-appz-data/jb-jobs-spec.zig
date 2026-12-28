@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ad-appz-data"; pub const hint = " - put \"apikey:appkey\" from Datadog in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.datadoghq.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "dd-api-key", "{{k1}}" }, .{ "dd-application-key", "{{k2}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v1/validate", .say = "up" }, .{ .name = "host", .meth = .get, .urlz = "https://{{c.host}}/api/v1/hosts" }, .{ .name = "push", .meth = .post, .help = "name valu", .argn = 2, .urlz = "https://{{c.host}}/api/v2/series", .body = "{\"series\":[{\"metric\":\"{{1}}\",\"type\":3,\"points\":[{\"timestamp\":{{now}},\"value\":{{j2}}}]}]}", .kind = .json, .say = "sent", .live = true } };

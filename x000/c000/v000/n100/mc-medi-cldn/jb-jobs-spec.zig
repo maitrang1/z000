@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "mc-medi-cldn"; pub const hint = " - put API_KEY:API_SECRET in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.cloudinary.com" }, .{ "clou", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1_1/{{c.clou}}/ping", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1_1/{{c.clou}}/resources/image?max_results=30", .pick = "resources[].secure_url" }, .{ .name = "push", .meth = .post, .help = "image-url", .argn = 1, .urlz = "https://{{c.host}}/v1_1/{{c.clou}}/image/upload", .body = "file={{1}}", .kind = .form, .pick = "secure_url", .live = true } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "dg-data-ghub"; pub const hint = " - put a GitHub token with contents write on the backup repo in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.github.com" }, .{ "repo", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/repos/{{c.repo}}", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/repos/{{c.repo}}/contents" }, .{ .name = "push", .meth = .put, .help = "path file", .argn = 2, .urlz = "https://{{c.host}}/repos/{{c.repo}}/contents/{{p1}}", .body = "{\"message\":\"backup {{1}}\",\"content\":\"{{b2}}\"}", .kind = .json, .pick = "commit.sha", .live = true } };

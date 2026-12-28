@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "aa-appz-azmo"; pub const hint = " - put an Entra access token for Log Analytics in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.loganalytics.azure.com" }, .{ "wksp", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/v1/workspaces/{{c.wksp}}/query", .body = "{\"query\":\"print 1\"}", .kind = .json, .say = "up" }, .{ .name = "quer", .meth = .post, .help = "kql", .argn = 1, .urlz = "https://{{c.host}}/v1/workspaces/{{c.wksp}}/query", .body = "{\"query\":\"{{1}}\",\"timespan\":\"P1D\"}", .kind = .json, .pick = "tables[].rows[]" } };

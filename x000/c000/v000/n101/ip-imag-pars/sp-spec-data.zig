@@ -1,0 +1,17 @@
+pub const name = "ip-imag-pars";
+pub const host = "api.parseur.com";
+pub const modl = "";
+pub const usag = "";
+pub const need: usize = 0;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .pref;
+pub const hdnm = "";
+pub const pref = "Token ";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/parser/{a}/document_set";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/parser";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

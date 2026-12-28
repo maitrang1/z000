@@ -1,0 +1,17 @@
+pub const name = "gc-govt-cong";
+pub const host = "api.congress.gov";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "X-Api-Key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/v3/bill/{1}?format=json&limit=10";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v3/bill?limit=1&format=json";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

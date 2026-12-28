@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ss-spor-stat"; pub const hint = " - this app needs no key";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json", .say = "up" }, .{ .name = "comp", .meth = .get, .urlz = "https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json" }, .{ .name = "matc", .meth = .get, .help = "comp seas", .argn = 2, .urlz = "https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/{{1}}/{{2}}.json" }, .{ .name = "evnt", .meth = .get, .help = "matc out.", .argn = 2, .urlz = "https://raw.githubusercontent.com/statsbomb/open-data/master/data/events/{{1}}.json", .save = 2 } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "td-trns-deut"; pub const hint = " - put the DB API client id and key as ID:KEY in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "DB-Client-Id", "{{k1}}" }, .{ "DB-Api-Key", "{{k2}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://apis.deutschebahn.com/db-api-marketplace/apis/timetables/v1/station/BLS", .say = "up" }, .{ .name = "find", .meth = .get, .help = "name", .argn = 1, .urlz = "https://apis.deutschebahn.com/db-api-marketplace/apis/timetables/v1/station/{{1}}" }, .{ .name = "plan", .meth = .get, .help = "evan date hour", .argn = 3, .urlz = "https://apis.deutschebahn.com/db-api-marketplace/apis/timetables/v1/plan/{{1}}/{{2}}/{{3}}" } };

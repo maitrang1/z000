@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sg-stat-gcsz"; pub const hint = " - put a Google OAuth access token (gcloud auth print-access-token) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "storage.googleapis.com" }, .{ "buck", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/storage/v1/b/{{c.buck}}", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/storage/v1/b/{{c.buck}}/o" }, .{ .name = "push", .meth = .post, .help = "name file", .argn = 2, .urlz = "https://{{c.host}}/upload/storage/v1/b/{{c.buck}}/o?uploadType=media&name={{1}}", .body = "2", .kind = .file, .live = true } };

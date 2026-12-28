@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "iy-issu-yout"; pub const hint = " - put a YouTrack permanent token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "accept", "application/json" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/users/me?fields=login", .pick = "login" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/issues?fields=idReadable,summary&$top=50" }, .{ .name = "make", .meth = .post, .help = "proj text", .argn = 2, .urlz = "https://{{c.host}}/api/issues?fields=idReadable", .body = "{\"project\":{\"id\":\"{{1}}\"},\"summary\":\"{{2}}\"}", .kind = .json, .pick = "idReadable", .live = true } };

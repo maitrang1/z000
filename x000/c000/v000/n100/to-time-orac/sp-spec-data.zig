@@ -1,0 +1,4 @@
+pub const name = "to-time-orac"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "list", .help = "", .argc = 0, .exec = &.{ "oci", "monitoring", "metric", "list", "--compartment-id", "{v.comp}" } }, .{ .name = "quer", .help = "namespace mql", .argc = 2, .exec = &.{ "oci", "monitoring", "metric-data", "summarize-metrics-data", "--compartment-id", "{v.comp}", "--namespace", "{1}", "--query-text", "{2}" } } };

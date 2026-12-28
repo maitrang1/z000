@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "dm-docs-mint"; pub const hint = " - put a Mintlify admin API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.mintlify.com" }, .{ "proj", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/project/update-status/{{c.proj}}", .say = "up" }, .{ .name = "make", .meth = .post, .urlz = "https://{{c.host}}/v1/project/update/{{c.proj}}", .body = "{}", .kind = .json, .pick = "statusId", .live = true }, .{ .name = "getz", .meth = .get, .help = "status-id", .argn = 1, .urlz = "https://{{c.host}}/v1/project/update-status/{{1}}" } };

@@ -1,0 +1,4 @@
+pub const name = "qq-qrco-qcht"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "qrco", .help = "text", .argc = 1, .verb = "GET", .urlz = "https://quickchart.io/qr?text={1}&size=300" }, .{ .name = "barc", .help = "type text", .argc = 2, .verb = "GET", .urlz = "https://quickchart.io/barcode?type={1}&text={2}" }, .{ .name = "char", .help = "chart-json", .argc = 1, .verb = "GET", .urlz = "https://quickchart.io/chart?c={1}" } };

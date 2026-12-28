@@ -1,0 +1,18 @@
+pub const name = "dg-disa-gnet";
+pub const host = "api.geonet.org.nz";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .none;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/quake?MMI={1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/quake?MMI=4";
+pub const stbo = "";
+pub const accp = "application/vnd.geo+json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

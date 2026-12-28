@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "dg-data-gadr"; pub const hint = " - put a Google Maps Platform API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "addressvalidation.googleapis.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-goog-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/v1:validateAddress", .body = "{\"address\":{\"addressLines\":[\"1600 Amphitheatre Pkwy, Mountain View, CA\"]}}", .kind = .json, .say = "up" }, .{ .name = "veri", .meth = .post, .help = "region address", .argn = 2, .urlz = "https://{{c.host}}/v1:validateAddress", .body = "{\"address\":{\"regionCode\":\"{{1}}\",\"addressLines\":[\"{{2}}\"]}}", .kind = .json, .pick = "result.verdict" } };

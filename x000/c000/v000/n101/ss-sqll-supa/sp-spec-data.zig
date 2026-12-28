@@ -1,0 +1,17 @@
+pub const name = "ss-sqll-supa";
+pub const host = "{a}.supabase.co";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "apikey";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/rest/v1/{1}?select=*&limit=50";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/rest/v1/";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

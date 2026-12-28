@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ca-cron-awsz"; pub const hint = " - put the AWS keys as ACCESSKEYID:SECRET in the secret dir file ke-keys.txt"; pub const sign = @import("sv-sign-vfor.zig");
+pub const conf = [_][2][]const u8{ .{ "regn", "us-east-1" }, .{ "svcz", "scheduler" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://scheduler.{{c.regn}}.amazonaws.com/schedule-groups", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://scheduler.{{c.regn}}.amazonaws.com/schedules" }, .{ .name = "getz", .meth = .get, .help = "name", .argn = 1, .urlz = "https://scheduler.{{c.regn}}.amazonaws.com/schedules/{{1}}" }, .{ .name = "make", .meth = .post, .help = "name json", .argn = 2, .urlz = "https://scheduler.{{c.regn}}.amazonaws.com/schedules/{{1}}", .body = "{{j2}}", .kind = .json, .live = true } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "lf-lowc-frap"; pub const hint = " - put apikey:apisecret of a Frappe user in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "127.0.0.1:8000" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "token {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/method/frappe.auth.get_logged_user", .say = "up" }, .{ .name = "list", .meth = .get, .help = "doctype", .argn = 1, .urlz = "https://{{c.host}}/api/resource/{{1}}", .pick = "data[].name" }, .{ .name = "getz", .meth = .get, .help = "doctype name", .argn = 2, .urlz = "https://{{c.host}}/api/resource/{{1}}/{{2}}", .pick = "data" }, .{ .name = "make", .meth = .post, .help = "doctype json", .argn = 2, .urlz = "https://{{c.host}}/api/resource/{{1}}", .body = "{{j2}}", .kind = .json, .live = true } };

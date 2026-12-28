@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cd-chat-disc"; pub const hint = " - put the Discord bot token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bot {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://discord.com/api/v10/users/@me", .pick = "username" }, .{ .name = "list", .meth = .get, .help = "chan", .argn = 1, .urlz = "https://discord.com/api/v10/channels/{{1}}/messages?limit=20", .pick = "[].content" }, .{ .name = "send", .meth = .post, .help = "chan text", .argn = 2, .urlz = "https://discord.com/api/v10/channels/{{1}}/messages", .body = "{\"content\":\"{{2}}\"}", .kind = .json, .pick = "id", .live = true } };

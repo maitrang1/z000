@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "lg-logs-graf"; pub const hint = " - put \"userid:token\" for Grafana Cloud Loki in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "hosn", "logs-prod-006.grafana.net" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.hosn}}/loki/api/v1/labels", .say = "up" }, .{ .name = "push", .meth = .post, .help = "appz text", .argn = 2, .urlz = "https://{{c.hosn}}/loki/api/v1/push", .body = "{\"streams\":[{\"stream\":{\"app\":\"{{1}}\"},\"values\":[[\"{{now}}000000000\",\"{{2}}\"]]}]}", .kind = .json, .say = "sent", .live = true }, .{ .name = "srch", .meth = .get, .help = "quer", .argn = 1, .urlz = "https://{{c.hosn}}/loki/api/v1/query_range?limit=50&query={{1}}" } };

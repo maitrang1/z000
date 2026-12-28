@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "vg-virt-goog"; pub const hint = " - put a Google OAuth access token (gcloud auth print-access-token; 1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://cloudshell.googleapis.com/v1/users/me/environments/default", .say = "up" }, .{ .name = "getz", .meth = .get, .urlz = "https://cloudshell.googleapis.com/v1/users/me/environments/default" }, .{ .name = "boot", .meth = .post, .urlz = "https://cloudshell.googleapis.com/v1/users/me/environments/default:start", .body = "{}", .kind = .json, .say = "starting", .live = true } };

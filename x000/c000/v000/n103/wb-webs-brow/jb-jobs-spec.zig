@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "wb-webs-brow"; pub const hint = " - put a Browserless API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "chrome.browserless.io" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/pressure?token={{k}}", .say = "up" }, .{ .name = "read", .meth = .post, .help = "site", .argn = 1, .urlz = "https://{{c.host}}/content?token={{k}}", .body = "{\"url\":\"{{1}}\"}", .kind = .json, .live = true }, .{ .name = "shot", .meth = .post, .help = "site out-png", .argn = 2, .urlz = "https://{{c.host}}/screenshot?token={{k}}", .body = "{\"url\":\"{{1}}\"}", .kind = .json, .save = 2, .live = true } };

@@ -1,0 +1,18 @@
+pub const name = "fz-file-zamz";
+pub const host = "sandbox.zamzar.com";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .basc;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/v1/jobs";
+pub const body = "source_file={U}&target_format={2}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v1/account";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = true;

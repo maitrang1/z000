@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "co-cert-orig"; pub const hint = " - put a Cloudflare API token with SSL edit in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "zone", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.cloudflare.com/client/v4/user/tokens/verify", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://api.cloudflare.com/client/v4/certificates?zone_id={{c.zone}}" }, .{ .name = "make", .meth = .post, .help = "host path", .argn = 2, .urlz = "https://api.cloudflare.com/client/v4/certificates", .body = "{\"hostnames\":[\"{{1}}\"],\"request_type\":\"origin-rsa\",\"requested_validity\":365,\"csr\":\"{{t2}}\"}", .kind = .json, .pick = "result.certificate", .live = true } };

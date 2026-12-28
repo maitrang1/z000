@@ -1,0 +1,17 @@
+pub const name = "tv-text-verc";
+pub const host = "ai-gateway.vercel.sh";
+pub const modl = "cohere/rerank-v3.5";
+pub const usag = " ARG1 ARG2 ARG3";
+pub const need: usize = 3;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .bear;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/v1/rerank";
+pub const body = "{\"model\":\"{m}\",\"query\":\"{1}\",\"documents\":[\"{2}\",\"{3}\"]}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v1/models";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

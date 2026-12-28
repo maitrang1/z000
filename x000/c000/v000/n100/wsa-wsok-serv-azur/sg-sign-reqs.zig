@@ -1,0 +1,6 @@
+const std = @import("std"); const fillz = @import("tp-temp-fill.zig");
+fn b64z(aren: std.mem.Allocator, data: []const u8) ![]const u8 { const enco = std.base64.standard.Encoder; const outp = try aren.alloc(u8, enco.calcSize(data.len)); return enco.encode(outp, data); }
+fn macz(keyv: []const u8, data: []const u8) [32]u8 { var outp: [32]u8 = undefined; std.crypto.auth.hmac.sha2.HmacSha256.create(&outp, data, keyv); return outp; }
+fn nowz(ctxz: fillz.Ctxz) u64 { return @intCast(std.Io.Timestamp.now(ctxz.iozz, .real).toSeconds()); }
+fn urlb(aren: std.mem.Allocator, data: []const u8) ![]const u8 { const enco = std.base64.url_safe_no_pad.Encoder; const outp = try aren.alloc(u8, enco.calcSize(data.len)); return enco.encode(outp, data); }
+pub fn apply(ctxz: fillz.Ctxz, verb: std.http.Method, urlz: []const u8, heds: *std.ArrayList(std.http.Header), body: []const u8) !void { _ = verb; _ = body; const aren = ctxz.aren; const head = try urlb(aren, "{\"alg\":\"HS256\",\"typ\":\"JWT\"}"); const clam = try urlb(aren, try std.fmt.allocPrint(aren, "{{\"aud\":\"{s}\",\"exp\":{d}}}", .{ urlz, nowz(ctxz) + 600 })); const tosn = try std.fmt.allocPrint(aren, "{s}.{s}", .{ head, clam }); const sigz = macz(ctxz.keys[0], tosn); try heds.append(aren, .{ .name = "authorization", .value = try std.fmt.allocPrint(aren, "Bearer {s}.{s}", .{ tosn, try urlb(aren, &sigz) }) }); }

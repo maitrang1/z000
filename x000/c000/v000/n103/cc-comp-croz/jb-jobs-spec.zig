@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cc-comp-croz"; pub const hint = "";
+pub const conf = [_][2][]const u8{ .{ "host", "opendata.cro.ie" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/3/action/package_list", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/3/action/package_list", .pick = "result[]" }, .{ .name = "info", .meth = .get, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/api/3/action/package_show?id={{1}}", .pick = "result" }, .{ .name = "find", .meth = .get, .help = "resource text", .argn = 2, .urlz = "https://{{c.host}}/api/3/action/datastore_search?resource_id={{1}}&q={{2}}&limit=10", .pick = "result.records" } };

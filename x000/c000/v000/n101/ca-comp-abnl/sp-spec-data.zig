@@ -1,0 +1,17 @@
+pub const name = "ca-comp-abnl";
+pub const host = "abr.business.gov.au";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .quer;
+pub const hdnm = "guid";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/json/AbnDetails.aspx?abn={1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/json/AbnDetails.aspx?abn=51824753556";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

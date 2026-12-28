@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "gf-grap-falk"; pub const hint = " - put the FalkorDB password in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "port", "6379" }, .{ "user", "default" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .exec, .body = "redis-cli\n-h\n{{c.host}}\n-p\n{{c.port}}\n--user\n{{c.user}}\nPING", .kind = .text }, .{ .name = "list", .meth = .exec, .body = "redis-cli\n-h\n{{c.host}}\n-p\n{{c.port}}\n--user\n{{c.user}}\nGRAPH.LIST", .kind = .text }, .{ .name = "runz", .meth = .exec, .help = "name quer", .argn = 2, .body = "redis-cli\n-h\n{{c.host}}\n-p\n{{c.port}}\n--user\n{{c.user}}\nGRAPH.QUERY\n{{1}}\n{{2}}", .kind = .text, .live = true } };

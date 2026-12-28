@@ -1,0 +1,17 @@
+pub const name = "gs-grap-star";
+pub const host = "{a}";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .basc;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/{1}/query?query={2}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/admin/alive";
+pub const stbo = "";
+pub const accp = "application/sparql-results+json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

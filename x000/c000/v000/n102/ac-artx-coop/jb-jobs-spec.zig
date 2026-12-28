@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ac-artx-coop"; pub const hint = " - put the Cooper Hewitt access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.collection.cooperhewitt.org/rest/?method=api.spec.methods&access_token={{k}}", .say = "up" }, .{ .name = "find", .meth = .get, .help = "word", .argn = 1, .urlz = "https://api.collection.cooperhewitt.org/rest/?method=cooperhewitt.search.objects&access_token={{k}}&query={{1}}" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://api.collection.cooperhewitt.org/rest/?method=cooperhewitt.objects.getInfo&access_token={{k}}&object_id={{1}}" } };

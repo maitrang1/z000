@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "gs-govt-sing"; pub const hint = "";
+pub const conf = [_][2][]const u8{ .{ "host", "api-production.data.gov.sg" }, .{ "hosd", "data.gov.sg" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v2/public/api/collections?page=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v2/public/api/datasets?page=1", .pick = "data.datasets[].name" }, .{ .name = "info", .meth = .get, .help = "dataset", .argn = 1, .urlz = "https://{{c.host}}/v2/public/api/datasets/{{1}}/metadata", .pick = "data" }, .{ .name = "rows", .meth = .get, .help = "dataset", .argn = 1, .urlz = "https://{{c.hosd}}/api/action/datastore_search?resource_id={{1}}&limit=10", .pick = "result.records" } };

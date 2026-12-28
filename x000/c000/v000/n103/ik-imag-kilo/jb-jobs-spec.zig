@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ik-imag-kilo"; pub const hint = " - put a Kilo API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.kilo.ai" }, .{ "modl", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/gateway/models", .say = "up" }, .{ .name = "view", .meth = .post, .help = "image-url prompt", .argn = 2, .urlz = "https://{{c.host}}/api/gateway/chat/completions", .body = "{\"model\":\"{{c.modl}}\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"{{2}}\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"{{1}}\"}}]}]}", .kind = .json, .pick = "choices[].message.content" } };

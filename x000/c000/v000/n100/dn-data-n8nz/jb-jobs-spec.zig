@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "dn-data-n8nz"; pub const hint = " - put an n8n API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "127.0.0.1:5678" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-n8n-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v1/executions?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/v1/executions?limit=20", .pick = "data[].id" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/api/v1/executions/{{1}}" }, .{ .name = "sync", .meth = .post, .help = "hook-path", .argn = 1, .urlz = "https://{{c.host}}/webhook/{{p1}}", .body = "{}", .kind = .json, .live = true } };

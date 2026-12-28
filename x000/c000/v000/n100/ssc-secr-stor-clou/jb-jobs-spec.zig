@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ssc-secr-stor-clou"; pub const hint = " - put a Cloudflare API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "acct", "" }, .{ "stor", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.cloudflare.com/client/v4/user/tokens/verify", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://api.cloudflare.com/client/v4/accounts/{{c.acct}}/secrets_store/stores/{{c.stor}}/secrets", .pick = "result[].name" }, .{ .name = "make", .meth = .post, .help = "name path", .argn = 2, .urlz = "https://api.cloudflare.com/client/v4/accounts/{{c.acct}}/secrets_store/stores/{{c.stor}}/secrets", .body = "[{\"name\":\"{{1}}\",\"value\":\"{{t2}}\",\"scopes\":[\"workers\"]}]", .kind = .json, .say = "made", .live = true } };

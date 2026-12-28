@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "od-open-dtcm"; pub const hint = " - put a Data Commons key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.datacommons.org" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v2/node?nodes=country%2FVNM&property=-%3Ename", .say = "up" }, .{ .name = "name", .meth = .get, .help = "dcid", .argn = 1, .urlz = "https://{{c.host}}/v2/node?nodes={{1}}&property=-%3Ename" }, .{ .name = "obsv", .meth = .get, .help = "variable-id place-id", .argn = 2, .urlz = "https://{{c.host}}/v2/observation?date=LATEST&variable.dcids={{1}}&entity.dcids={{2}}&select=variable&select=entity&select=date&select=value" } };

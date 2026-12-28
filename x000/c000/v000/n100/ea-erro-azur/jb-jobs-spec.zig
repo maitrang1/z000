@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ea-erro-azur"; pub const hint = " - put an Application Insights API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.applicationinsights.io" }, .{ "appz", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/apps/{{c.appz}}/metadata", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1/apps/{{c.appz}}/events/exceptions?$top=20" }, .{ .name = "find", .meth = .post, .help = "kql", .argn = 1, .urlz = "https://{{c.host}}/v1/apps/{{c.appz}}/query", .body = "{\"query\":\"{{1}}\"}", .kind = .json, .pick = "tables" } };

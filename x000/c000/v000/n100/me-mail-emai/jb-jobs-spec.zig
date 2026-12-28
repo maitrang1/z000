@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "me-mail-emai"; pub const hint = " - put the EmailOctopus API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.emailoctopus.com/lists", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://api.emailoctopus.com/lists" }, .{ .name = "camp", .meth = .get, .urlz = "https://api.emailoctopus.com/campaigns" }, .{ .name = "make", .meth = .post, .help = "list mail", .argn = 2, .urlz = "https://api.emailoctopus.com/lists/{{1}}/contacts", .body = "{\"email_address\":\"{{2}}\"}", .kind = .json, .pick = "id", .live = true } };

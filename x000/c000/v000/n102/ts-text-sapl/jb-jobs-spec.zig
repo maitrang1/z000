@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ts-text-sapl"; pub const hint = " - put the Sapling API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://api.sapling.ai/api/v1/edits", .body = "{\"key\":\"{{k}}\",\"text\":\"ok\",\"session_id\":\"stat\"}", .kind = .json, .say = "up" }, .{ .name = "chek", .meth = .post, .help = "text", .argn = 1, .urlz = "https://api.sapling.ai/api/v1/edits", .body = "{\"key\":\"{{k}}\",\"text\":\"{{1}}\",\"session_id\":\"cli\"}", .kind = .json, .pick = "edits[]" }, .{ .name = "sent", .meth = .post, .help = "text", .argn = 1, .urlz = "https://api.sapling.ai/api/v1/sentiment", .body = "{\"key\":\"{{k}}\",\"text\":\"{{1}}\"}", .kind = .json } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sm-scie-matp"; pub const hint = " - put a Materials Project API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.materialsproject.org" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/heartbeat", .say = "up" }, .{ .name = "find", .meth = .get, .help = "formula", .argn = 1, .urlz = "https://{{c.host}}/materials/summary/?formula={{1}}&_fields=material_id&_limit=10", .pick = "data[].material_id" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/materials/summary/?material_ids={{1}}", .pick = "data" } };

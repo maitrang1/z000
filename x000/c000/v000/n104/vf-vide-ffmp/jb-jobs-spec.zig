@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "vf-vide-ffmp"; pub const hint = "";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "info", .meth = .emit, .help = "srcz", .argn = 1, .body = "ffprobe -v error -show_format -show_streams -of json \"{{1}}\"\n", .kind = .text }, .{ .name = "conv", .meth = .emit, .help = "srcz dest", .argn = 2, .body = "ffmpeg -n -i \"{{1}}\" -c:v libx264 -c:a aac \"{{2}}\"\n", .kind = .text }, .{ .name = "cutz", .meth = .emit, .help = "srcz from secs dest", .argn = 4, .body = "ffmpeg -n -ss {{2}} -i \"{{1}}\" -t {{3}} -c copy \"{{4}}\"\n", .kind = .text }, .{ .name = "thum", .meth = .emit, .help = "srcz from dest", .argn = 3, .body = "ffmpeg -n -ss {{2}} -i \"{{1}}\" -frames:v 1 \"{{3}}\"\n", .kind = .text } };

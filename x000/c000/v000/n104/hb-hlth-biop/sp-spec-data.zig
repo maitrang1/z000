@@ -1,0 +1,18 @@
+pub const name = "hb-hlth-biop";
+pub const host = "data.bioontology.org";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .pref;
+pub const hdnm = "";
+pub const pref = "apikey token=";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/search?q={1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/ontologies/SNOMEDCT";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

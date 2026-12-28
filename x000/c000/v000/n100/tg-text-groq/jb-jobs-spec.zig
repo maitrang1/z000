@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "tg-text-groq"; pub const hint = " - put a Groq API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.groq.com" }, .{ "modl", "llama-3.3-70b-versatile" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/openai/v1/models", .say = "up" }, .{ .name = "tran", .meth = .post, .help = "lang text", .argn = 2, .urlz = "https://{{c.host}}/openai/v1/chat/completions", .body = "{\"model\":\"{{c.modl}}\",\"messages\":[{\"role\":\"system\",\"content\":\"Translate the user text into {{1}}. Reply with the translation only.\"},{\"role\":\"user\",\"content\":\"{{2}}\"}]}", .kind = .json, .pick = "choices[].message.content", .live = true } };

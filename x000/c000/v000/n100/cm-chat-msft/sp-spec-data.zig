@@ -1,0 +1,4 @@
+pub const name = "cm-chat-msft"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = "https://login.microsoftonline.com/{v.tenn}/oauth2/v2.0/token"; pub const tokBody = "grant_type=client_credentials&client_id={k1}&client_secret={k2}&scope=https%3A%2F%2Fapi.botframework.com%2F.default"; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Bearer {tokn}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "send", .help = "conversation text", .argc = 2, .verb = "POST", .urlz = "{v.svcu}/v3/conversations/{1}/activities", .ctyp = "application/json", .body = "{\"type\":\"message\",\"text\":\"{2}\"}" } };

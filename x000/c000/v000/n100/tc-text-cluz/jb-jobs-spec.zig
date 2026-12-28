@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "tc-text-cluz"; pub const hint = " - put the Azure Language resource key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "proj", "" }, .{ "depl", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "Ocp-Apim-Subscription-Key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/language/authoring/analyze-conversations/projects?api-version=2023-04-01", .say = "up" }, .{ .name = "find", .meth = .post, .help = "text", .argn = 1, .urlz = "https://{{c.host}}/language/:analyze-conversations?api-version=2023-04-01", .body = "{\"kind\":\"Conversation\",\"analysisInput\":{\"conversationItem\":{\"id\":\"1\",\"participantId\":\"1\",\"text\":\"{{1}}\"}},\"parameters\":{\"projectName\":\"{{c.proj}}\",\"deploymentName\":\"{{c.depl}}\"}}", .kind = .json, .pick = "result.prediction" } };

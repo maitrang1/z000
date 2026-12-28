@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ic-issu-cann"; pub const hint = " - put the Canny secret API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "canny.io" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/api/v1/boards/list", .body = "apiKey={{k}}", .kind = .form, .say = "up" }, .{ .name = "post", .meth = .post, .urlz = "https://{{c.host}}/api/v1/posts/list", .body = "apiKey={{k}}&limit=20", .kind = .form }, .{ .name = "make", .meth = .post, .help = "author board title text", .argn = 4, .urlz = "https://{{c.host}}/api/v1/posts/create", .body = "apiKey={{k}}&authorID={{1}}&boardID={{2}}&title={{3}}&details={{4}}", .kind = .form, .live = true } };

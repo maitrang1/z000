@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "as-agen-supe"; pub const hint = " - put the Supermemory API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://api.supermemory.ai/v3/documents/list", .body = "{\"limit\":1}", .kind = .json, .say = "up" }, .{ .name = "find", .meth = .post, .help = "quer", .argn = 1, .urlz = "https://api.supermemory.ai/v3/search", .body = "{\"q\":\"{{1}}\"}", .kind = .json, .pick = "results[]" }, .{ .name = "make", .meth = .post, .help = "text", .argn = 1, .urlz = "https://api.supermemory.ai/v3/documents", .body = "{\"content\":\"{{1}}\"}", .kind = .json, .pick = "id", .live = true } };

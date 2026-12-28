@@ -1,0 +1,17 @@
+pub const name = "th-text-hugg";
+pub const host = "{a}.hf.space";
+pub const modl = "predict";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .bear;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/gradio_api/call/{m}";
+pub const body = "{\"data\":[\"{1}\"]}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/gradio_api/info";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

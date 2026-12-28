@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "mj-maps-jawg"; pub const hint = " - put a Jawg access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "tile.jawg.io" }, .{ "hosn", "api.jawg.io" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/jawg-streets/0/0/0.png?access-token={{k}}", .say = "up" }, .{ .name = "tile", .meth = .get, .help = "z x y out-file", .argn = 4, .urlz = "https://{{c.host}}/jawg-streets/{{1}}/{{2}}/{{3}}.png?access-token={{k}}", .save = 4 }, .{ .name = "find", .meth = .get, .help = "text", .argn = 1, .urlz = "https://{{c.hosn}}/places/v1/search?text={{1}}&access-token={{k}}", .pick = "features[].properties.label" } };

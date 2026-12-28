@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "gn-gate-nimz"; pub const hint = " - put an nvapi key from build.nvidia.com in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "integrate.api.nvidia.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/models", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1/models", .pick = "data[].id" }, .{ .name = "askz", .meth = .post, .help = "model prompt", .argn = 2, .urlz = "https://{{c.host}}/v1/chat/completions", .body = "{\"model\":\"{{1}}\",\"messages\":[{\"role\":\"user\",\"content\":\"{{2}}\"}]}", .kind = .json, .pick = "choices[].message.content" } };

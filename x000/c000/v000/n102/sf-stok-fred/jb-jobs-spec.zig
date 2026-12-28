@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sf-stok-fred"; pub const hint = " - put the FRED API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.stlouisfed.org/fred/series?series_id=SP500&file_type=json&api_key={{k}}", .say = "up" }, .{ .name = "getz", .meth = .get, .help = "seri", .argn = 1, .urlz = "https://api.stlouisfed.org/fred/series/observations?series_id={{1}}&file_type=json&sort_order=desc&limit=30&api_key={{k}}", .pick = "observations[]" }, .{ .name = "find", .meth = .get, .help = "word", .argn = 1, .urlz = "https://api.stlouisfed.org/fred/series/search?search_text={{1}}&file_type=json&limit=20&api_key={{k}}", .pick = "seriess[]" } };

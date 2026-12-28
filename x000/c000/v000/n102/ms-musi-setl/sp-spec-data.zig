@@ -1,0 +1,18 @@
+pub const name = "ms-musi-setl";
+pub const host = "api.setlist.fm";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "x-api-key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/rest/1.0/search/setlists?artistName={1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/rest/1.0/search/artists?artistName=abba";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

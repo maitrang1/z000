@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sn-sqll-neon"; pub const hint = " - put a Neon API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "console.neon.tech" }, .{ "hosq", "" }, .{ "conn", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v2/users/me", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/v2/projects", .pick = "projects[].name" }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/api/v2/projects/{{1}}" }, .{ .name = "make", .meth = .post, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/api/v2/projects", .body = "{\"project\":{\"name\":\"{{1}}\"}}", .kind = .json, .pick = "project.id", .live = true } };

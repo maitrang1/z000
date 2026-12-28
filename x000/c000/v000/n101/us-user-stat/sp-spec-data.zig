@@ -1,0 +1,17 @@
+pub const name = "us-user-stat";
+pub const host = "events.statsigapi.net";
+pub const modl = "";
+pub const usag = " ARG1 ARG2";
+pub const need: usize = 2;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "statsig-api-key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/v1/log_event";
+pub const body = "{\"events\":[{\"eventName\":\"{1}\",\"user\":{\"userID\":\"{2}\"}}]}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "-";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

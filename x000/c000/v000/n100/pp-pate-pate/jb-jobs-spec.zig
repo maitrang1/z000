@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pp-pate-pate"; pub const hint = " - put the PatentsView API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "X-Api-Key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://search.patentsview.org/api/v1/patent/?q=%7B%22patent_id%22%3A%2210000000%22%7D", .say = "up" }, .{ .name = "getz", .meth = .get, .help = "numb", .argn = 1, .urlz = "https://search.patentsview.org/api/v1/patent/{{1}}/" }, .{ .name = "find", .meth = .post, .help = "word", .argn = 1, .urlz = "https://search.patentsview.org/api/v1/patent/", .body = "{\"q\":{\"_text_any\":{\"patent_title\":\"{{1}}\"}},\"f\":[\"patent_id\",\"patent_title\"]}", .kind = .json } };

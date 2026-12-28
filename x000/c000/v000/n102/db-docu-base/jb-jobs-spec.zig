@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "db-docu-base"; pub const hint = " - put email:apikey of Base64.ai in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "base64.ai" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "ApiKey {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/auth/user", .say = "up" }, .{ .name = "scan", .meth = .post, .help = "link", .argn = 1, .urlz = "https://{{c.host}}/api/scan", .body = "{\"url\":\"{{1}}\"}", .kind = .json, .live = true }, .{ .name = "send", .meth = .post, .help = "file", .argn = 1, .urlz = "https://{{c.host}}/api/scan", .body = "{\"image\":\"data:application/pdf;base64,{{b1}}\"}", .kind = .json, .live = true } };

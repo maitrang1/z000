@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pr-paym-razo"; pub const hint = " - put \"key_id:key_secret\" (test mode) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.razorpay.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1/payments?count=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v1/payments?count=20" }, .{ .name = "link", .meth = .post, .help = "cent curr desc", .argn = 3, .urlz = "https://{{c.host}}/v1/payment_links", .body = "{\"amount\":{{j1}},\"currency\":\"{{2}}\",\"description\":\"{{3}}\"}", .kind = .json, .pick = "short_url", .live = true } };

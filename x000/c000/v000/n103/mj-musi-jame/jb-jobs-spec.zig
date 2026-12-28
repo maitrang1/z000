@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "mj-musi-jame"; pub const hint = " - put a Jamendo client id in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.jamendo.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v3.0/tracks/?client_id={{k}}&format=json&limit=1", .say = "up" }, .{ .name = "find", .meth = .get, .help = "text", .argn = 1, .urlz = "https://{{c.host}}/v3.0/tracks/?client_id={{k}}&format=json&search={{1}}&limit=10", .pick = "results[].name" }, .{ .name = "arts", .meth = .get, .help = "name", .argn = 1, .urlz = "https://{{c.host}}/v3.0/artists/?client_id={{k}}&format=json&namesearch={{1}}", .pick = "results[].name" } };

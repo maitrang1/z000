@@ -1,0 +1,4 @@
+pub const name = "vv-virt-vrsb"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "newz", .help = "", .argc = 0, .exec = &.{ "sandbox", "create" } }, .{ .name = "list", .help = "", .argc = 0, .exec = &.{ "sandbox", "list" } }, .{ .name = "exec", .help = "sandboxid command", .argc = 2, .exec = &.{ "sandbox", "exec", "{1}", "{2}" } }, .{ .name = "stop", .help = "sandboxid", .argc = 1, .exec = &.{ "sandbox", "stop", "{1}" } } };

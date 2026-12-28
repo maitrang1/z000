@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "lh-lang-hord"; pub const hint = " - put an AI Horde API key (0000000000 works anonymously) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "aihorde.net" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "apikey", "{{k}}" }, .{ "client-agent", "z000:1:none" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v2/status/heartbeat", .say = "up" }, .{ .name = "send", .meth = .post, .help = "prmt", .argn = 1, .urlz = "https://{{c.host}}/api/v2/generate/text/async", .body = "{\"prompt\":\"{{1}}\",\"params\":{\"max_length\":200}}", .kind = .json, .pick = "id", .live = true }, .{ .name = "getz", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://{{c.host}}/api/v2/generate/text/status/{{1}}" } };

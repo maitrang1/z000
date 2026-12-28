@@ -1,0 +1,18 @@
+pub const name = "wc-webs-comc";
+pub const host = "index.commoncrawl.org";
+pub const modl = "CC-MAIN-2025-05";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .none;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/{m}-index?url={1}&output=json&limit=10";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/collinfo.json";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

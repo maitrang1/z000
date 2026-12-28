@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "sa-ship-aham"; pub const hint = " - put an AhaMove access token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "partner-apistg.ahamove.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v3/accounts", .say = "up" }, .{ .name = "getz", .meth = .get, .help = "id", .argn = 1, .urlz = "https://{{c.host}}/v3/orders/{{1}}" }, .{ .name = "make", .meth = .post, .help = "json", .argn = 1, .urlz = "https://{{c.host}}/v3/orders", .body = "{{j1}}", .kind = .json, .live = true }, .{ .name = "kill", .meth = .delete, .help = "id", .argn = 1, .urlz = "https://{{c.host}}/v3/orders/{{1}}", .live = true } };

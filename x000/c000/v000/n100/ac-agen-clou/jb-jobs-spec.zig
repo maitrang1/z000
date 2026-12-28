@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ac-agen-clou"; pub const hint = " - put a Cloudflare API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.cloudflare.com" }, .{ "acct", "" }, .{ "modl", "@cf/meta/llama-3.3-70b-instruct-fp8-fast" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/ai/models/search?per_page=1", .say = "up" }, .{ .name = "askz", .meth = .post, .help = "prompt tools-json", .argn = 2, .urlz = "https://{{c.host}}/client/v4/accounts/{{c.acct}}/ai/run/{{c.modl}}", .body = "{\"messages\":[{\"role\":\"user\",\"content\":\"{{1}}\"}],\"tools\":{{j2}}}", .kind = .json, .pick = "result" } };

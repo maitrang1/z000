@@ -1,0 +1,18 @@
+pub const name = "co-comp-osan";
+pub const host = "api.opensanctions.org";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .pref;
+pub const hdnm = "";
+pub const pref = "ApiKey ";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/search/default?q={1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/search/default?q=test&limit=1";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

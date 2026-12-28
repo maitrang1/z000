@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pp-proj-paym"; pub const hint = " - put \"apikey:x\" (your Paymo API key, then :x) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "app.paymoapp.com" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" }, .{ "accept", "application/json" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/me", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/projects" }, .{ .name = "task", .meth = .get, .urlz = "https://{{c.host}}/api/tasks" }, .{ .name = "make", .meth = .post, .help = "tlst name", .argn = 2, .urlz = "https://{{c.host}}/api/tasks", .body = "{\"tasklist_id\":{{j1}},\"name\":\"{{2}}\"}", .kind = .json, .live = true } };

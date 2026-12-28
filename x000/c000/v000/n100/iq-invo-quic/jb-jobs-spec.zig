@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "iq-invo-quic"; pub const hint = " - put a QuickBooks OAuth access token (1h) in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "sandbox-quickbooks.api.intuit.com" }, .{ "comp", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" }, .{ "accept", "application/json" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v3/company/{{c.comp}}/companyinfo/{{c.comp}}", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/v3/company/{{c.comp}}/query?query=select%20*%20from%20Invoice%20maxresults%2025" }, .{ .name = "make", .meth = .post, .help = "json", .argn = 1, .urlz = "https://{{c.host}}/v3/company/{{c.comp}}/invoice", .body = "{{j1}}", .kind = .json, .pick = "Invoice.Id", .live = true } };

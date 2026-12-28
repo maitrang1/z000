@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ai-apis-ibmz"; pub const hint = " - put the API Connect client secret in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "base", "" }, .{ "clie", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-ibm-client-id", "{{c.clie}}" }, .{ "x-ibm-client-secret", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/{{c.base}}", .say = "up" }, .{ .name = "getz", .meth = .get, .help = "path", .argn = 1, .urlz = "https://{{c.host}}/{{c.base}}/{{p1}}" }, .{ .name = "send", .meth = .post, .help = "path json", .argn = 2, .urlz = "https://{{c.host}}/{{c.base}}/{{p1}}", .body = "{{j2}}", .kind = .json, .live = true } };

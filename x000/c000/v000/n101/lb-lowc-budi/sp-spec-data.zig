@@ -1,0 +1,17 @@
+pub const name = "lb-lowc-budi";
+pub const host = "{a}";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "x-budibase-api-key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/api/public/v1/tables/{1}/rows/search";
+pub const body = "{\"query\":{}}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/api/public/v1/metrics";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{ "x-budibase-app-id", "{m}" };
+pub const form = false;

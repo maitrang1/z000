@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "io-imag-orsh"; pub const hint = " - put the Orshot API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.orshot.com/v1/studio/templates/all", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://api.orshot.com/v1/studio/templates/all" }, .{ .name = "make", .meth = .post, .help = "tmid json", .argn = 2, .urlz = "https://api.orshot.com/v1/studio/render", .body = "{\"templateId\":{{j1}},\"modifications\":{{j2}},\"response\":{\"type\":\"url\",\"format\":\"png\"}}", .kind = .json, .live = true } };

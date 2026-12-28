@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "tl-text-loka"; pub const hint = " - put a Lokalise API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.lokalise.com" }, .{ "proj", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-api-token", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api2/projects?limit=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api2/projects/{{c.proj}}/keys?include_translations=1&limit=50" }, .{ .name = "push", .meth = .post, .help = "name text", .argn = 2, .urlz = "https://{{c.host}}/api2/projects/{{c.proj}}/keys", .body = "{\"keys\":[{\"key_name\":\"{{1}}\",\"platforms\":[\"web\"],\"translations\":[{\"language_iso\":\"en\",\"translation\":\"{{2}}\"}]}]}", .kind = .json, .say = "added", .live = true } };

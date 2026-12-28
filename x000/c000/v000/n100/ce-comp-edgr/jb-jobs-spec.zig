@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ce-comp-edgr"; pub const hint = "";
+pub const conf = [_][2][]const u8{ .{ "host", "data.sec.gov" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/submissions/CIK0000320193.json", .say = "up" }, .{ .name = "comp", .meth = .get, .help = "cik-10-digits", .argn = 1, .urlz = "https://{{c.host}}/submissions/CIK{{1}}.json", .pick = "name" }, .{ .name = "list", .meth = .get, .help = "cik-10-digits", .argn = 1, .urlz = "https://{{c.host}}/submissions/CIK{{1}}.json", .pick = "filings.recent.form[]" }, .{ .name = "fact", .meth = .get, .help = "cik-10-digits concept", .argn = 2, .urlz = "https://{{c.host}}/api/xbrl/companyconcept/CIK{{1}}/us-gaap/{{2}}.json", .pick = "units" } };

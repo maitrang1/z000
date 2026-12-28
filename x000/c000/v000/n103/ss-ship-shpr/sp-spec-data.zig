@@ -1,0 +1,4 @@
+pub const name = "ss-ship-shpr"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = "https://apiv2.shiprocket.in/v1/external/auth/login"; pub const tokBody = "email={k1}&password={k2}"; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Bearer {tokn}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "ordr", .help = "", .argc = 0, .verb = "GET", .urlz = "https://apiv2.shiprocket.in/v1/external/orders" }, .{ .name = "trac", .help = "awb", .argc = 1, .verb = "GET", .urlz = "https://apiv2.shiprocket.in/v1/external/courier/track/awb/{1}" } };

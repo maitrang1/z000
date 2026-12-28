@@ -1,0 +1,4 @@
+pub const name = "qn-qrco-nayu"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "make", .help = "text", .argc = 1, .exec = &.{ "python3", "-I", "-c", "import qrcodegen as g,sys;q=g.QrCode.encode_text(sys.argv[1],g.QrCode.Ecc.MEDIUM);n=q.get_size();print('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 %d %d\"><path d=\"%s\"/></svg>'%(n+8,n+8,''.join('M%d,%dh1v1h-1z'%(x,y) for y in range(n) for x in range(n) if q.get_module(x,y))))", "{1}" } } };

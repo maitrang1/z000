@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ta-text-azur"; pub const hint = " - put the Azure Translator key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "api.cognitive.microsofttranslator.com" }, .{ "regn", "global" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "Ocp-Apim-Subscription-Key", "{{k}}" }, .{ "Ocp-Apim-Subscription-Region", "{{c.regn}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/translate?api-version=3.0&to=vi", .body = "[{\"Text\":\"ok\"}]", .kind = .json, .say = "up" }, .{ .name = "tran", .meth = .post, .help = "lang text", .argn = 2, .urlz = "https://{{c.host}}/translate?api-version=3.0&to={{1}}", .body = "[{\"Text\":\"{{2}}\"}]", .kind = .json, .pick = "[].translations[].text" } };

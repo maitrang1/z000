@@ -1,0 +1,4 @@
+pub const name = "sf-spor-ff1z"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "schd", .help = "year", .argc = 1, .exec = &.{ "python3", "-I", "-c", "import fastf1,sys;print(fastf1.get_event_schedule(int(sys.argv[1])).to_csv())", "{1}" } }, .{ .name = "resu", .help = "year round", .argc = 2, .exec = &.{ "python3", "-I", "-c", "import fastf1,sys;s=fastf1.get_session(int(sys.argv[1]),int(sys.argv[2]),'R');s.load(laps=False,telemetry=False,weather=False,messages=False);print(s.results.to_csv())", "{1}", "{2}" } } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cd-cors-deno"; pub const hint = " - this app needs no key";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/", .say = "up" }, .{ .name = "getz", .meth = .get, .help = "link", .argn = 1, .urlz = "https://{{c.host}}/?url={{1}}" }, .{ .name = "emit", .meth = .emit, .help = "orig", .argn = 1, .urlz = "Deno.serve(async(r)=>{const u=new URL(r.url).searchParams.get(\"url\");if(!u)return new Response(\"ok\");if(!u.startsWith(\"{{1}}\"))return new Response(\"blocked\",{status:403});const x=await fetch(u);const h=new Headers(x.headers);h.set(\"access-control-allow-origin\",\"*\");return new Response(x.body,{status:x.status,headers:h})})\\n" } };

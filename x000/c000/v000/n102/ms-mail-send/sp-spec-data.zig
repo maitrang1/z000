@@ -1,0 +1,18 @@
+pub const name = "ms-mail-send";
+pub const host = "api.sender.net";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .bear;
+pub const hdnm = "";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/v2/subscribers";
+pub const body = "{\"email\":\"{1}\"}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/v2/subscribers?limit=1";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const mult = "";
+pub const form = false;

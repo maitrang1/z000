@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "pg-pack-gitl"; pub const hint = " - put a GitLab token with api or read_registry scope in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "gitlab.com" }, .{ "proj", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "private-token", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/api/v4/projects/{{c.proj}}", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/api/v4/projects/{{c.proj}}/packages", .pick = "[].name" }, .{ .name = "imag", .meth = .get, .urlz = "https://{{c.host}}/api/v4/projects/{{c.proj}}/registry/repositories", .pick = "[].location" }, .{ .name = "tags", .meth = .get, .help = "repo-id", .argn = 1, .urlz = "https://{{c.host}}/api/v4/projects/{{c.proj}}/registry/repositories/{{1}}/tags", .pick = "[].name" } };

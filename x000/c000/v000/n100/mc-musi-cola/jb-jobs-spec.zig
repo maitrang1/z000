@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "mc-musi-cola"; pub const hint = "";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{  };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "make", .meth = .emit, .help = "prompt", .argn = 1, .body = "{\"nbformat\":4,\"nbformat_minor\":5,\"metadata\":{\"accelerator\":\"GPU\"},\"cells\":[{\"cell_type\":\"code\",\"metadata\":{},\"execution_count\":null,\"outputs\":[],\"source\":[\"!pip -q install transformers scipy\"]},{\"cell_type\":\"code\",\"metadata\":{},\"execution_count\":null,\"outputs\":[],\"source\":[\"from transformers import pipeline; import scipy\\n\",\"g = pipeline('text-to-audio', 'facebook/musicgen-small')\\n\",\"o = g(\\\"{{1}}\\\")\\n\",\"scipy.io.wavfile.write('out.wav', o['sampling_rate'], o['audio'])\"]}]}", .kind = .text } };

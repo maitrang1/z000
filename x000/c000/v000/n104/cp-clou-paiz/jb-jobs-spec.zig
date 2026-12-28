@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cp-clou-paiz"; pub const hint = " - this app needs no key";
+pub const conf = [_][2][]const u8{ .{ "tokn", "guest" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.paiza.io/runners/get_status?id=0&api_key={{c.tokn}}", .say = "up" }, .{ .name = "runz", .meth = .post, .help = "lang code", .argn = 2, .urlz = "https://api.paiza.io/runners/create", .body = "{\"source_code\":\"{{2}}\",\"language\":\"{{1}}\",\"api_key\":\"{{c.tokn}}\"}", .kind = .json, .pick = "id", .live = true }, .{ .name = "resu", .meth = .get, .help = "idnt", .argn = 1, .urlz = "https://api.paiza.io/runners/get_details?id={{1}}&api_key={{c.tokn}}" } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cc-cust-clic"; pub const hint = " - put the ClickUp personal API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://api.clickup.com/api/v2/user", .say = "up" }, .{ .name = "team", .meth = .get, .urlz = "https://api.clickup.com/api/v2/team", .pick = "teams[]" }, .{ .name = "list", .meth = .get, .help = "list", .argn = 1, .urlz = "https://api.clickup.com/api/v2/list/{{1}}/task", .pick = "tasks[]" }, .{ .name = "make", .meth = .post, .help = "list name", .argn = 2, .urlz = "https://api.clickup.com/api/v2/list/{{1}}/task", .body = "{\"name\":\"{{2}}\"}", .kind = .json, .pick = "id", .live = true } };

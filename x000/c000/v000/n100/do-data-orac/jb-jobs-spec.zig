@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "do-data-orac"; pub const hint = " - put the Oracle customer secret key as ACCESS:SECRET in the secret dir file ke-keys.txt"; pub const sign = @import("sv-sign-vfor.zig");
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "buck", "" }, .{ "regn", "" }, .{ "svcz", "s3" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/{{c.buck}}?max-keys=1", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/{{c.buck}}?list-type=2" }, .{ .name = "send", .meth = .put, .help = "name path", .argn = 2, .urlz = "https://{{c.host}}/{{c.buck}}/{{p1}}", .body = "2", .kind = .file, .say = "stored", .live = true }, .{ .name = "getz", .meth = .get, .help = "name out.", .argn = 2, .urlz = "https://{{c.host}}/{{c.buck}}/{{p1}}", .save = 2 } };

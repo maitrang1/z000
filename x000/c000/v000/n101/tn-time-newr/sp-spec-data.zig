@@ -1,0 +1,17 @@
+pub const name = "tn-time-newr";
+pub const host = "api.newrelic.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "API-Key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/graphql";
+pub const body = "{\"query\":\"{actor{account(id:{a}){nrql(query:\\\"{1}\\\"){results}}}}\"}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/graphql";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

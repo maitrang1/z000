@@ -1,0 +1,4 @@
+pub const name = "wn-weat-noma"; pub const keyn: usize = 0; pub const svcz = ""; pub const tokUrl = ""; pub const tokBody = ""; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{  };
+pub const cmds = [_]Cmdz{ .{ .name = "list", .help = "", .argc = 0, .verb = "GET", .urlz = "https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/" }, .{ .name = "temp", .help = "yyyymmdd hh lat lon", .argc = 4, .verb = "GET", .urlz = "https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25.pl?dir=%2Fgfs.{1}%2F{2}%2Fatmos&file=gfs.t{2}z.pgrb2.0p25.f000&var_TMP=on&lev_2_m_above_ground=on&subregion=&toplat={3}&bottomlat={3}&leftlon={4}&rightlon={4}" } };

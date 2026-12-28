@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "me-maps-esri"; pub const hint = " - put the ArcGIS API key in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2/styles/self?token={{k}}", .say = "up" }, .{ .name = "styl", .meth = .get, .help = "name out.", .argn = 2, .urlz = "https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2/styles/arcgis/{{1}}?token={{k}}", .save = 2 }, .{ .name = "tile", .meth = .get, .help = "zoom rowz colm out.", .argn = 4, .urlz = "https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{{1}}/{{2}}/{{3}}?token={{k}}", .save = 4 } };

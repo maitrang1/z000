@@ -1,0 +1,4 @@
+pub const name = "imi-invo-make-invs"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = "{v.base}/api/v1/auth/login"; pub const tokBody = "username={k1}&password={k2}&device_name=cli"; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Bearer {tokn}" }, .{ "accept", "application/json" } };
+pub const cmds = [_]Cmdz{ .{ .name = "list", .help = "", .argc = 0, .verb = "GET", .urlz = "{v.base}/api/v1/invoices" }, .{ .name = "cust", .help = "", .argc = 0, .verb = "GET", .urlz = "{v.base}/api/v1/customers" } };

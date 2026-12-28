@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cg-code-gemi"; pub const hint = " - put a Gemini API key from aistudio.google.com in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "generativelanguage.googleapis.com" }, .{ "modl", "gemini-3.5-flash-lite" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "x-goog-api-key", "{{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/v1beta/models?pageSize=1", .say = "up" }, .{ .name = "make", .meth = .post, .help = "spec", .argn = 1, .urlz = "https://{{c.host}}/v1beta/models/{{c.modl}}:generateContent", .body = "{\"systemInstruction\":{\"parts\":[{\"text\":\"Reply with code only.\"}]},\"contents\":[{\"parts\":[{\"text\":\"{{1}}\"}]}]}", .kind = .json, .pick = "candidates[].content.parts[].text" } };

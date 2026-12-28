@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "cb-cale-book"; pub const hint = " - put a Microsoft Graph access token (1h) with Bookings.Read.All in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Bearer {{k}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://graph.microsoft.com/v1.0/solutions/bookingBusinesses", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://graph.microsoft.com/v1.0/solutions/bookingBusinesses", .pick = "value[]" }, .{ .name = "appt", .meth = .get, .help = "iden", .argn = 1, .urlz = "https://graph.microsoft.com/v1.0/solutions/bookingBusinesses/{{1}}/appointments", .pick = "value[]" } };

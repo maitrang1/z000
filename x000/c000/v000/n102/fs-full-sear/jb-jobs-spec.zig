@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "fs-full-sear"; pub const hint = " - put the Searchly login as user:apikey in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "authorization", "Basic {{kb}}" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/_cluster/health", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/_cat/indices?format=json" }, .{ .name = "find", .meth = .get, .help = "indx word", .argn = 2, .urlz = "https://{{c.host}}/{{1}}/_search?q={{2}}", .pick = "hits.hits[]" }, .{ .name = "putz", .meth = .put, .help = "indx iden json", .argn = 3, .urlz = "https://{{c.host}}/{{1}}/_doc/{{2}}", .body = "{{j3}}", .kind = .json, .live = true } };

@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "el-educ-leet"; pub const hint = " - this app needs no key";
+pub const conf = [_][2][]const u8{ .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://leetcode.com/graphql", .body = "{\"query\":\"{__typename}\"}", .kind = .json, .say = "up" }, .{ .name = "prob", .meth = .post, .help = "slug", .argn = 1, .urlz = "https://leetcode.com/graphql", .body = "{\"query\":\"query($s:String!){question(titleSlug:$s){title difficulty content}}\",\"variables\":{\"s\":\"{{1}}\"}}", .kind = .json, .pick = "data.question" }, .{ .name = "dayz", .meth = .post, .urlz = "https://leetcode.com/graphql", .body = "{\"query\":\"{activeDailyCodingChallengeQuestion{link question{title difficulty}}}\"}", .kind = .json, .pick = "data.activeDailyCodingChallengeQuestion" } };

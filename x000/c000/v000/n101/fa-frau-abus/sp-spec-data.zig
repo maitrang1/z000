@@ -1,0 +1,17 @@
+pub const name = "fa-frau-abus";
+pub const host = "api.abuseipdb.com";
+pub const modl = "";
+pub const usag = " ARG1";
+pub const need: usize = 1;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "Key";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .GET;
+pub const path = "/api/v2/check?ipAddress={1}";
+pub const body = "";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/api/v2/check?ipAddress=1.1.1.1";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

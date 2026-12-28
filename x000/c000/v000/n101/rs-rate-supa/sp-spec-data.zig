@@ -1,0 +1,17 @@
+pub const name = "rs-rate-supa";
+pub const host = "{a}.supabase.co";
+pub const modl = "rate_hitz";
+pub const usag = " ARG1 ARG2 ARG3";
+pub const need: usize = 3;
+pub const auth: enum { none, bear, head, pref, basc, quer, sasz, rawz, pair, path } = .head;
+pub const hdnm = "apikey";
+pub const pref = "";
+pub const meth: @import("std").http.Method = .POST;
+pub const path = "/rest/v1/rpc/{m}";
+pub const body = "{\"keyz\":\"{1}\",\"maxz\":{2},\"secs\":{3}}";
+pub const stme: @import("std").http.Method = .GET;
+pub const stpa = "/rest/v1/";
+pub const stbo = "";
+pub const accp = "application/json";
+pub const xtra: []const []const u8 = &.{};
+pub const form = false;

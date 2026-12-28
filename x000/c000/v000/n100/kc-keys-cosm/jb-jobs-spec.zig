@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "kc-keys-cosm"; pub const hint = " - put the Cosmos DB account primary key in the secret dir file ke-keys.txt"; pub const sign = @import("sg-sign-make.zig");
+pub const conf = [_][2][]const u8{ .{ "host", "" }, .{ "dbsz", "main" }, .{ "coll", "kvzz" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{};
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .get, .urlz = "https://{{c.host}}/dbs/{{c.dbsz}}/colls/{{c.coll}}", .say = "up" }, .{ .name = "list", .meth = .get, .urlz = "https://{{c.host}}/dbs/{{c.dbsz}}/colls/{{c.coll}}/docs", .pick = "Documents[].id" }, .{ .name = "make", .meth = .post, .help = "iden value iden-again", .argn = 3, .urlz = "https://{{c.host}}/dbs/{{c.dbsz}}/colls/{{c.coll}}/docs", .body = "{\"id\":\"{{1}}\",\"value\":\"{{2}}\"}", .kind = .json, .pick = "id", .live = true } };

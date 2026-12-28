@@ -1,0 +1,4 @@
+pub const name = "su-ship-usps"; pub const keyn: usize = 2; pub const svcz = ""; pub const tokUrl = "https://apis.usps.com/oauth2/v3/token"; pub const tokBody = "grant_type=client_credentials&client_id={k1}&client_secret={k2}"; pub const tokBasic = false;
+pub const Cmdz = struct { name: []const u8, help: []const u8 = "", argc: usize = 0, verb: []const u8 = "GET", urlz: []const u8 = "", ctyp: []const u8 = "application/json", body: []const u8 = "", pick: []const u8 = "", heds: []const [2][]const u8 = &.{}, exec: []const []const u8 = &.{} };
+pub const heds = [_][2][]const u8{ .{ "authorization", "Bearer {tokn}" } };
+pub const cmds = [_]Cmdz{ .{ .name = "trac", .help = "number", .argc = 1, .verb = "GET", .urlz = "https://apis.usps.com/tracking/v3/tracking/{1}" }, .{ .name = "city", .help = "zip", .argc = 1, .verb = "GET", .urlz = "https://apis.usps.com/addresses/v3/city-state?ZIPCode={1}" } };

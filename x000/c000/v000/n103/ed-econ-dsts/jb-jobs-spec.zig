@@ -1,0 +1,4 @@
+const reqs = @import("rq-reqs-make.zig"); pub const name = "ed-econ-dsts"; pub const hint = " - put a GENESIS API token in the secret dir file ke-keys.txt";
+pub const conf = [_][2][]const u8{ .{ "host", "www-genesis.destatis.de" }, .{ "keys", "ke-keys.txt" }, .{ "maxi", "8" } };
+pub const heads = [_][2][]const u8{ .{ "username", "{{k}}" }, .{ "password", "" } };
+pub const jobs = [_]reqs.Jobz{ .{ .name = "stat", .meth = .post, .urlz = "https://{{c.host}}/genesisWS/rest/2020/helloworld/logincheck", .body = "language=en", .kind = .form, .say = "up" }, .{ .name = "find", .meth = .post, .help = "term", .argn = 1, .urlz = "https://{{c.host}}/genesisWS/rest/2020/find/find", .body = "term={{1}}&category=tables&language=en", .kind = .form, .pick = "Tables[].Content" }, .{ .name = "tabl", .meth = .post, .help = "table-code", .argn = 1, .urlz = "https://{{c.host}}/genesisWS/rest/2020/data/table", .body = "name={{1}}&language=en", .kind = .form, .pick = "Object.Content" } };
