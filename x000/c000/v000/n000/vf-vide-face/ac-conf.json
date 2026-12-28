@@ -4,7 +4,7 @@
 "grap_base_urlz": "https://graph.facebook.com",
 "uplo_base_urlz": "https://rupload.facebook.com",
 "grap_vers_text": "v27.0",
-"dayz_maxz_nums": 3,
+"dayz_maxz_nums": 8,
 "gapz_mini_secs": 7200,
 "reel_maxz_secs": 90,
 "fail_maxz_nums": 3,
@@ -12,5 +12,6 @@
 "capt_maxz_nums": 2000,
 "aizz_line_text": "Video được tạo bởi AI",
 "poll_gapz_secs": 5,
-"poll_maxz_secs": 600
+"poll_maxz_secs": 600,
+"auto_publ_onon": true
 }
