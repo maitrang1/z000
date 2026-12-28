@@ -4,7 +4,7 @@
 "modl_list": ["gemini-3.8-flash-tts","gemini-3.8-flash-lite-tts"],
 "keys_file_path": "",
 "voic_list": ["Achernar","Aoede","Autonoe","Callirrhoe","Despina","Erinome","Gacrux","Kore","Laomedeia","Leda","Pulcherrima","Sulafat","Vindemiatrix","Zephyr"],
-"styl_text": "cheerful, friendly young Vietnamese saleswoman, natural lively pace, clear one second pause between paragraphs",
+"styl_text": "cheerful, friendly young Vietnamese saleswoman, natural lively pace, clear one second pause between paragraphs, keep exactly the same voice, tone, energy, loudness and speed from the first word to the last",
 "trys_maxz_nums": 6,
 "wait_secs_nums": 35,
 "keep_days_nums": 7

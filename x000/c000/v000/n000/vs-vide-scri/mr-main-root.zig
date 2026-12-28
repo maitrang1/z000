@@ -1,5 +1,5 @@
 const std = @import("std"); const logz = @import("ll-logz-line.zig"); const cfgz = @import("cl-conf-load.zig"); const read = @import("cr-cars-read.zig"); const prom = @import("pb-prom-buil.zig"); const repl = @import("rc-repl-chek.zig"); const save = @import("sw-scri-writ.zig");
-const HELP = "vs-vide-scri: one car = on-screen lines per photo, description and tags.\n  make --iden ID --phot PATH (3-12 times) [--live]   dry-run shows the prompt; --live asks the AI and prints JSON\nflags: --conf <file>";
+const HELP = "vs-vide-scri: one car = on-screen lines per photo, title, description and tags.\n  make --iden ID --phot PATH (3-12 times) [--live]   dry-run shows the prompt; --live asks the AI and prints JSON\nflags: --conf <file>";
 const CONS = .{ .outz = 1 << 20, .maxz = 12, .phon = "pn-phon-numb.txt" };
 const Argz = struct { cmdz: []const u8 = "", conf: []const u8 = "", iden: []const u8 = "", live: bool = false, phot: std.ArrayList([]const u8) = .empty };
 fn askz(ctxz: cfgz.Ctxz, word: []const u8) ![]const u8 { if (ctxz.conf.text_only_name.len == 0) return call(ctxz, word, ""); return call(ctxz, word, ctxz.conf.text_only_name) catch call(ctxz, word, ""); }
