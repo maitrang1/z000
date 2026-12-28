@@ -1,0 +1,8 @@
+.{
+.name = .cr_cars_rank,
+.version = "0.1.0",
+.fingerprint = 0x56d882aa4288ef41,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

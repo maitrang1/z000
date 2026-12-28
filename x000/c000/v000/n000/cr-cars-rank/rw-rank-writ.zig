@@ -1,0 +1,6 @@
+const std = @import("std"); const cfgz = @import("cl-conf-load.zig"); const sqli = @import("sw-sqli-wrap.zig");
+pub const Rank = struct { iden: []const u8, scor: i64, whyz: []const u8, indx: usize };
+const SCHM = [_][:0]const u8{"CREATE TABLE rank(iden TEXT PRIMARY KEY, rank INTEGER NOT NULL, scor INTEGER NOT NULL, whyz TEXT NOT NULL);"};
+const SQLW = "INSERT INTO rank(iden,rank,scor,whyz) VALUES(?1,?2,?3,?4) ON CONFLICT(iden) DO UPDATE SET rank=?2,scor=?3,whyz=?4;";
+pub fn open(ctxz: cfgz.Ctxz) !sqli.Dbzz { try std.Io.Dir.cwd().createDirPath(ctxz.iozz, ctxz.data); var dbzz = try sqli.Dbzz.open(try std.fmt.allocPrintSentinel(ctxz.allo, "{s}/data.db", .{ctxz.data}, 0)); errdefer dbzz.clos(); try dbzz.migr(ctxz.allo, &SCHM); return dbzz; }
+pub fn save(dbzz: *sqli.Dbzz, list: []const Rank) !void { try dbzz.exec("BEGIN IMMEDIATE;"); errdefer dbzz.exec("ROLLBACK;") catch {}; try dbzz.exec("UPDATE rank SET rank=0,scor=0,whyz='';"); var stmz = try dbzz.prep(SQLW); defer stmz.fini(); for (list, 1..) |item, rank| { stmz.rese(); try stmz.bindText(1, item.iden); try stmz.bindIntz(2, @intCast(rank)); try stmz.bindIntz(3, item.scor); try stmz.bindText(4, item.whyz); _ = try stmz.step(); } try dbzz.exec("COMMIT;"); }

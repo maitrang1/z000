@@ -1,0 +1,10 @@
+{
+"data_root_path": "",
+"pric_maxz": 35, "pric_band": 15, "undr_cutz": 40, "peer_minz": 3,
+"kmet_maxz": 20, "kmet_year": 15000,
+"equp_maxz": 15, "equp_each": 3,
+"fres_maxz": 15, "fres_days": 30,
+"phot_maxz": 8, "year_maxz": 7,
+"full_list": "full option|full opt|bản full",
+"equp_list": ["cửa sổ trời|cửa nóc|panorama", "cam 360|camera 360|cam360|360 độ", "cốp điện", "ghế điện", "làm mát ghế|ghế mát|sưởi ghế", "android|carplay|màn hình", "adas|cruise|sensing", "ghế da", "bose|jbl|harman", "smartkey|start stop|đề nổ"]
+}
