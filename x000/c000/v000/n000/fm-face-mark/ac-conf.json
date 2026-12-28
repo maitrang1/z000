@@ -10,6 +10,7 @@
 "fuel_dflt_text": "Gasoline",
 "cond_dflt_text": "Good",
 "skip_rest_hour": 6,
+"keep_days_nums": 90,
 "prof_dirz_path": "../uf-user-face/prof",
 "wind_size_nums": [400, 1200],
 "zoom_perc_nums": 80,

@@ -1,4 +1,5 @@
 {
+"halt_dirz_list": [".", "../fb-frie-addz", "../fb-grou-join", "../fb-prof-post", "../fb-grou-post", "../fca-face-cmts-anew", "../uf-user-face", "../fm-face-mark"],
 "phon_numz": "0834-017-147",
 "post_hour_list": [3, 4, 5],
 "acct_gapz_mins": [8, 16],
