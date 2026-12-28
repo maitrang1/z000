@@ -10,5 +10,7 @@
 "desc_maxz_nums": 400,
 "trys_maxz_nums": 6,
 "keep_days_nums": 7,
-"tmot_secs_nums": 120
+"tmot_secs_nums": 120,
+"totl_secs_nums": 600,
+"word_list": ["Prelium=Premium", "PLUS=Plus"]
 }
