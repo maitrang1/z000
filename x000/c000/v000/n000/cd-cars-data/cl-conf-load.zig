@@ -1,6 +1,6 @@
 const std = @import("std"); const mdlz = @import("md-mode-list.zig");
 const CONS = .{ .maxz = 65536, .base = "x000/c000/v000/n000/", .unxr = ".z000-data", .file = "ac-conf.json" };
-pub const Conf = struct { keep_days_nums: u32 = 90, pric_mark_perc: u32 = 2, data_root_path: []const u8 = "", grou_file_path: []const u8 = "../za-zalo-grou/ag-grou.json", mode_list: []const mdlz.Mode = &mdlz.LIST };
+pub const Conf = struct { keep_days_nums: u32 = 90, pric_mark_perc: u32 = 2, phot_safe_only: bool = false, data_root_path: []const u8 = "", grou_file_path: []const u8 = "../za-zalo-grou/ag-grou.json", mode_list: []const mdlz.Mode = &mdlz.LIST };
 pub const Ctxz = struct { iozz: std.Io, allo: std.mem.Allocator, conf: Conf, data: []const u8, zalo: []const u8, bund: []const u8, scan: []const u8, grou: []const u8, rank: []const u8 };
 fn confPath(init: std.process.Init, allo: std.mem.Allocator) []const u8 { const dirp = std.process.executableDirPathAlloc(init.io, allo) catch return CONS.file; for ([_][]const u8{ ".", "..", "../.." }) |upzz| { const path = std.fs.path.join(allo, &.{ dirp, upzz, CONS.file }) catch continue; if (std.Io.Dir.cwd().statFile(init.io, path, .{})) |_| return path else |_| {} } return CONS.file; }
 pub fn baseSeek(start: []const u8) ?[]const u8 { var curz = start; while (std.fs.path.dirname(curz)) |upzz| { if (std.mem.eql(u8, std.fs.path.basename(curz), "z000")) return upzz; curz = upzz; } return null; }

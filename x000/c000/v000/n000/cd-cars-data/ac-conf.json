@@ -1,6 +1,7 @@
 {
 "keep_days_nums": 90,
 "pric_mark_perc": 2,
+"phot_safe_only": false,
 "data_root_path": "",
 "grou_file_path": "../za-zalo-grou/ag-grou.json"
 }
