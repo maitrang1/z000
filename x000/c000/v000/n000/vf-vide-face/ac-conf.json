@@ -4,7 +4,7 @@
 "grap_base_urlz": "https://graph.facebook.com",
 "uplo_base_urlz": "https://rupload.facebook.com",
 "grap_vers_text": "v27.0",
-"dayz_maxz_nums": 8,
+"dayz_maxz_nums": 30,
 "gapz_mini_secs": 480,
 "reel_maxz_secs": 90,
 "fail_maxz_nums": 3,
