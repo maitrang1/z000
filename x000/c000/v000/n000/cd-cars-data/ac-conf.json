@@ -1,5 +1,5 @@
 {
-"keep_days_nums": 90,
+"keep_days_nums": 30,
 "pric_mark_perc": 2,
 "phot_safe_only": false,
 "data_root_path": "",
