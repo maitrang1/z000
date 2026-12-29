@@ -39,9 +39,13 @@ return JSON.stringify({okay:true,rowz})}
 if(mode==='scrl'){
 const zone=grid();
 if(!zone)return '';
-for(let node=zone;node;node=node.parentElement)if(node.scrollHeight>node.clientHeight+40&&/auto|scroll/.test(getComputedStyle(node).overflowY)){const befo=node.scrollTop;node.scrollTop+=node.clientHeight*0.8;return node.scrollTop>befo?'yes':'end'}
-for(const node of zone.querySelectorAll('div'))if(node.scrollHeight>node.clientHeight+40&&/auto|scroll/.test(getComputedStyle(node).overflowY)){const befo=node.scrollTop;node.scrollTop+=node.clientHeight*0.8;return node.scrollTop>befo?'yes':'end'}
-return 'end'}
+const roll=part=>part.scrollHeight>part.clientHeight+40&&/auto|scroll/.test(getComputedStyle(part).overflowY);
+let node=zone;
+while(node&&!roll(node))node=node.parentElement;
+if(!node)node=[...zone.querySelectorAll('div')].find(roll);
+if(!node)return 'end';
+node.scrollTop=node.scrollHeight;
+return 'yes'}
 if(mode==='open'){
 const zone=grid();
 if(!zone)return '';
