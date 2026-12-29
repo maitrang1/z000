@@ -1,4 +1,4 @@
 const std = @import("std"); const gate = @import("pg-publ-gate.zig"); const tstz = std.testing;
 test "mail" { try tstz.expect(gate.mailHave("write to someone@mail.co.uk now")); try tstz.expect(!gate.mailHave("12+x@users.noreply.github.com")); try tstz.expect(!gate.mailHave("a@example.com")); try tstz.expect(!gate.mailHave("@import(\"std\") pkg@1.2.3 git@host")); }
 test "surl" { try tstz.expect(!gate.mailHave("\"git@github.com:a/b.git\", git@gitlab.com:c/d.git")); try tstz.expect(gate.mailHave("legit@mail.com: hi")); try tstz.expect(gate.mailHave("git@mail.com now")); }
-test "phon" { try tstz.expect(gate.phonHave("call 0912345678.")); try tstz.expect(gate.phonHave("+84912345678")); try tstz.expect(!gate.phonHave("id 10912345678 v0912345678 0x0912345678 0.0912345678")); try tstz.expect(!gate.phonHave("0123456789")); }
+test "phon" { try tstz.expect(gate.phonHave("call 0903172846.")); try tstz.expect(gate.phonHave("+84903172846")); try tstz.expect(!gate.phonHave("0912345678 0987654321 0900000000")); try tstz.expect(!gate.phonHave("id 10903172846 v0903172846 0x0903172846 0.0903172846")); try tstz.expect(!gate.phonHave("0123456789")); }
