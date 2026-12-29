@@ -16,7 +16,7 @@
 "push_time_secs": 900,
 "scan_nums_maxz": 200000,
 "time_zone_hour": 7,
-"brid_nums_maxz": 16,
+"brid_nums_maxz": 32,
 "gate_caps_nums": 800,
 "gate_days_msgs": 5,
 "gate_imgs_kbyt": 20,
