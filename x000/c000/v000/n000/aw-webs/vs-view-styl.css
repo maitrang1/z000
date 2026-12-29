@@ -8,7 +8,6 @@
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(220px,calc((100% - 3 * var(--gapz-main)) / 4)),1fr));gap:var(--gapz-main)}
 .stat-item{display:flex;align-items:center;gap:var(--gapz-main);min-width:0;padding:var(--gapz-mini) var(--gapz-main);border:1px solid var(--line-main);border-radius:var(--radi-main);background:var(--back-card)}
 .stat-item:hover{border-color:var(--tone-main)}
-.stat-numb{font-size:18px}
 .card-text{display:flex;flex-direction:column;flex:1;min-width:0}
 .card-text>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mute-text svg.lucide{width:11px;height:11px;vertical-align:-1px}

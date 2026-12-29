@@ -34,7 +34,8 @@ svg.lucide{width:15px;height:15px;flex:none}
 .foot-barz{display:flex;align-items:center;gap:var(--gapz-main);flex:none;height:20px;padding:0 var(--gapz-main);overflow:hidden;white-space:nowrap;border-top:1px solid var(--line-main);background:var(--back-card);font:var(--font-mini) monospace;color:var(--text-mute)}
 .foot-barz span{display:inline-flex;align-items:center;gap:3px}
 .foot-barz svg.lucide{width:11px;height:11px}
-.foot-last{margin-left:auto;color:var(--tone-warn)}
+.foot-last{margin-left:auto}
+.foot-barz span+span:not(.foot-last)::before{content:"·";margin-right:var(--gapz-mini)}
 .toas-note{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:var(--gapz-main) 12px;border-radius:var(--radi-main);background:var(--text-main);color:var(--back-card);white-space:nowrap;z-index:9}
 @media(max-width:900px){
 .side-pane,.side-shut .side-pane{display:block;position:absolute;inset:0 auto 0 var(--rail-wide);z-index:3;width:200px;visibility:hidden}
