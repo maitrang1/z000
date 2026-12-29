@@ -9,7 +9,7 @@ for (var n = 0; n < 200 && Date.now() < till; n++) {
 var r = await Promise.race([R.H.msgs.getLastMessageFrom(conv, mid, dt, 50, false), new Promise(function(res) { setTimeout(function() { res(null); }, 10000); })]);
 if (r === null) return n ? JSON.stringify({ okay: true, cutz: true, list: out }) : '{"okay":false}';
 var a = Array.isArray(r) ? r : ((r && r.messages) || []); var old = null; var fresh = 0;
-for (var i = 0; i < a.length; i++) { var x = a[i]; if (!x || x.msgId === undefined || seen[x.msgId]) continue; seen[x.msgId] = 1; fresh++; var ts = Number(x.sendDttm) || 0; if (ts && (!old || ts < old.ts)) old = { ts: ts, id: String(x.msgId) }; var f = String(x.fromUid); if (f === '0' || (ts && ts < since)) continue; out.push({ iden: String(x.msgId), usid: f, name: sz(x.dName) || nm(f), text: textOf(x), tsms: ts }); }
+for (var i = 0; i < a.length; i++) { var x = a[i]; if (!x || x.msgId === undefined || seen[x.msgId]) continue; seen[x.msgId] = 1; fresh++; var ts = Number(x.sendDttm) || 0; if (ts && (!old || ts < old.ts)) old = { ts: ts, id: String(x.msgId) }; var f = String(x.fromUid); if (ts && ts < since) continue; var me = f === '0'; out.push({ iden: String(x.msgId), usid: me ? '' : f, name: me ? '' : sz(x.dName) || nm(f), text: textOf(x), tsms: ts, dire: me ? 'mami_resp' : 'them_resp' }); }
 if (!fresh || !old || old.ts < since) { cutz = false; break; }
 if (out.length >= maxz) break;
 mid = old.id; dt = String(old.ts);

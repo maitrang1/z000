@@ -1,6 +1,6 @@
 const std = @import("std"); const cfgz = @import("cl-conf-load.zig");
 const CONS = .{ .outz = 32 << 20, .errz = 1 << 20, .xtra = 180 };
-pub const Evnt = struct { iden: []const u8, kind: []const u8, chid: []const u8 = "", chat: []const u8 = "", grou: bool = false, usid: []const u8 = "", name: []const u8 = "", text: []const u8 = "", tsms: i64 = 0, urlz: []const u8 = "" };
+pub const Evnt = struct { iden: []const u8, kind: []const u8, chid: []const u8 = "", chat: []const u8 = "", grou: bool = false, usid: []const u8 = "", name: []const u8 = "", text: []const u8 = "", tsms: i64 = 0, urlz: []const u8 = "", dire: []const u8 = "" };
 pub const Outp = struct { okay: bool, plat: []const u8 = "", acct: []const u8 = "main", warn: []const u8 = "", evnt: []const Evnt = &.{} };
 pub const Repl = struct { code: u8, warn: []const u8 = "", outp: ?Outp = null };
 fn last(text: []const u8) []const u8 { const trim = std.mem.trim(u8, text, " \r\n"); const cutz = if (std.mem.findScalarLast(u8, trim, '\n')) |posz| posz + 1 else 0; return trim[cutz..]; }
