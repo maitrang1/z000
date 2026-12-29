@@ -17,7 +17,7 @@ if (mode == .dryz) { cfgz.sayz(ctxz, "\n{s}\n\ndry-run: nothing posted (--fill f
 if (mode == .live) try lagz(ctxz);
 var sesz = try Sess.open(ctxz); defer sesz.shut(); try sesz.goto(sesm.CONS.base); if ((try sesz.user()).len == 0) { cfgz.sayz(ctxz, "not logged in: run logi --live", .{}); return 4; }
 var bad = try form.fill(&sesz, car, text); var spot: []const u8 = ""; if (bad.len == 0) { spot = try step(&sesz); if (spot.len == 0) bad = "no Publish button"; }
-if (bad.len > 0) { cfgz.sayz(ctxz, "{s}\nfailed: {s}\n{s}", .{ try sesz.evalz(form.DUMP), bad, try sesz.evalz(form.VALS) }); shot(&sesz, "shot-fail.png"); if (mode == .live) try hist.mark(ctxz, &dbzz, car.iden, car.keyz, "skip", ""); return 1; }
+if (bad.len > 0) { cfgz.sayz(ctxz, "{s}\nfailed: {s}\n{s}", .{ try sesz.evalz(form.DUMP), bad, try sesz.evalz(form.VALS) }); shot(&sesz, "shot-fail.png"); cfgz.sayz(ctxz, "failed: {s} | invalid: {s}", .{ bad, try sesz.evalz(form.BADZ) }); if (mode == .live) try hist.mark(ctxz, &dbzz, car.iden, car.keyz, "skip", ""); return 1; }
 var grou: []const []const u8 = &.{}; if (sesz.ctxz.conf.tick_maxz_nums > 0) { grou = try tickz.runz(&sesz, &dbzz, car); spot = try form.spot(&sesz, "butt", sesz.ctxz.conf.publ_list); if (spot.len == 0) { cfgz.sayz(ctxz, "failed: Publish button gone after ticks", .{}); shot(&sesz, "shot-fail.png"); return 1; } }
 if (mode == .fill) { shot(&sesz, "shot-fill.png"); cfgz.sayz(ctxz, "filled up to Publish; nothing published", .{}); return 0; }
 huma.think(&sesz); spot = try form.spot(&sesz, "butt", sesz.ctxz.conf.publ_list); if (spot.len == 0) { cfgz.sayz(ctxz, "failed: Publish button gone", .{}); shot(&sesz, "shot-fail.png"); return 1; } return send(&sesz, &dbzz, car, spot, grou); }
