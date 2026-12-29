@@ -19,14 +19,14 @@
 "wind_size_nums": [400, 1200],
 "zoom_perc_nums": 80,
 "labl_list": {
-"odoz": ["Odo", "Số km", "Đã đi", "Lăn bánh", "Chạy được", "Odo thực"],
-"colr": ["Màu", "Màu xe", "Màu sơn", "Ngoại thất"],
-"gear": ["Số", "Hộp số"],
-"fuel": ["Nhiên liệu", "Động cơ", "Loại máy", "Chạy"],
-"seat": ["Số chỗ"],
-"ownr": ["Số chủ", "Đời chủ", "Qua", "Chủ sử dụng"],
-"pric": ["Giá", "Giá bán", "Giá chào", "Chỉ", "Giá xe", "Giá chỉ", "Giá chào bán", "Giá bán xe", "Giá đẹp", "Giá tốt", "Giá yêu thương", "Giá hợp lý", "Giá mềm", "Giá ra đi", "Giá bán nhanh", "Giá xe bán", "Mức giá", "Giá tiền", "Chào bán", "Chào giá", "Price"],
-"view": ["Xem xe", "Xem xe tại", "Xem xe ở", "Xem trực tiếp tại", "Xem thực tế tại", "Xem & lái thử tại", "Lái thử tại", "Test xe tại", "Test drive tại", "Check xe tại", "Check var tại", "Xe đang ở", "Xe hiện ở", "Xe đậu tại", "Xe nằm ở", "Xe có sẵn tại", "Sẵn xe tại", "Qua xem tại", "Mời qua xem tại", "Ghé xem tại", "Hẹn xem tại", "Địa chỉ xem xe", "Địa điểm xem xe", "Khu vực xem xe", "Khu vực", "Vị trí", "Location", "Địa chỉ", "View xe tại", "Xe ở"],
-"call": ["Liên hệ", "Liên hệ ngay", "Liên hệ em", "Gọi ngay", "Gọi em", "Alo em", "Alo ngay", "Call em", "Call/Zalo", "Gọi/Zalo", "Alo/Zalo", "LH/Zalo", "Zalo em", "Nhắn Zalo", "Add Zalo", "Kết bạn Zalo", "Chat Zalo", "Hotline", "Hotline/Zalo", "Phone/Zalo", "SĐT/Zalo", "Số SĐT", "Contact", "Contact/Zalo"]
+"odoz": ["Odo", "ODO", "Odo thực", "Odo hiện tại", "Số km", "Km đã đi", "Đã đi", "Đi được", "Đã chạy", "Chạy được", "Lăn bánh", "Đã lăn bánh", "Công tơ mét", "Đồng hồ", "Mileage"],
+"colr": ["Màu", "Màu xe", "Màu sơn", "Màu ngoài", "Ngoại thất", "Sơn", "Em màu", "Xe màu", "Color", "Màu ngoại thất"],
+"gear": ["Số", "Hộp số", "Loại số", "Kiểu số"],
+"fuel": ["Nhiên liệu", "Động cơ", "Máy", "Loại máy", "Chạy", "Xe chạy", "Bản máy", "Dùng"],
+"seat": ["Số chỗ", "Số ghế", "Chỗ ngồi", "Ghế ngồi"],
+"ownr": ["Số chủ", "Đời chủ", "Số đời chủ", "Chủ sử dụng", "Số chủ đã đi"],
+"pric": ["Giá", "Giá bán", "Giá xe", "Giá chào", "Giá chỉ", "Chỉ", "Chỉ với", "Giá ra đi", "Giá đi nhanh", "Giá nhanh gọn", "Giá mềm", "Giá tốt", "Giá đẹp", "Giá xinh", "Giá êm", "Giá dễ chịu", "Giá hợp lý", "Giá yêu thương", "Giá mời", "Giá em để", "Em để giá", "Em bán", "Em chào", "Em xin", "Bán giá", "Mức giá", "Tầm giá", "Giá fix nhẹ", "Giá có thương lượng", "Price", "Giá sale"],
+"view": ["Xem xe", "Xem xe tại", "Xem xe ở", "Xe tại", "Xe ở", "Xe đang ở", "Xe đang đỗ ở", "Sẵn xe tại", "Có xe tại", "Qua xem tại", "Qua xem xe ở", "Mời qua xem tại", "Ghé xem tại", "Bác qua xem ở", "Anh chị qua xem tại", "Xem trực tiếp tại", "Xem thực tế tại", "Lái thử tại", "Test xe tại", "Check xe tại", "Check var tại", "View xe tại", "Khu vực", "Địa chỉ xem xe", "Location"],
+"call": ["Liên hệ", "Liên hệ em", "LH", "LH em", "Gọi em", "Gọi em nhé", "Alo em", "Alo em nhé", "Alo em ngay", "A lô em", "Ới em", "Nhắn em", "Ib hoặc gọi", "Cần thì gọi", "Ưng thì alo", "Kết nối em", "Phone em", "Call em", "Call/Zalo", "Zalo em", "Zalo", "Alo/Zalo", "Gọi/Zalo", "LH/Zalo", "Hotline", "SĐT em", "Số em", "Contact"]
 }
 }

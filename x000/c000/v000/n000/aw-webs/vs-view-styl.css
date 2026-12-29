@@ -29,7 +29,8 @@
 .grou-list{display:flex;gap:var(--gapz-mini);margin-bottom:var(--gapz-main);overflow-x:auto;scrollbar-width:none}
 .card-phot svg.lucide{width:24px;height:24px}
 .tabl-wrap table{width:100%;border-collapse:collapse;background:var(--back-card)}
-.tabl-wrap th,.tabl-wrap td{height:var(--rowz-size);padding:0 var(--gapz-main);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border-bottom:1px solid var(--line-main)}
+.tabl-wrap th,.tabl-wrap td{width:1%;height:var(--rowz-size);padding:0 var(--gapz-main);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border-bottom:1px solid var(--line-main)}
+.tabl-wrap th:last-child,.tabl-wrap td:last-child{width:100%;max-width:0}
 .tabl-wrap th{position:sticky;top:calc(var(--gapz-main) * -1);background:var(--back-hove);font-size:var(--font-mini);text-transform:uppercase;color:var(--text-mute)}
 .tabl-wrap tbody tr{cursor:pointer}
 .tabl-wrap tbody tr:hover,.tabl-wrap .pick-item{background:var(--tone-soft)}
@@ -73,3 +74,15 @@
 .side-none{padding:2px var(--gapz-main)}
 .link-item{color:var(--tone-main);text-decoration:underline}
 .link-list{display:flex;flex-wrap:wrap;gap:var(--gapz-main);min-width:0}
+.step-func{display:flex;gap:var(--gapz-mini)}
+.step-butt{height:calc(var(--rowz-size) - 4px);min-width:calc(var(--rowz-size) - 4px)}
+.step-butt[data-acts="runz"]{min-width:calc((var(--rowz-size) - 4px) * 1.5)}
+.step-butt[data-acts="runz"]:hover:not(:disabled){color:var(--tone-main);border-color:var(--tone-main);background:var(--tone-soft)}
+.step-butt[data-acts="runz"]:active:not(:disabled){transform:scale(.97)}
+.step-menu{position:fixed;right:auto;max-height:90vh}
+.step-menu .butt-soft{justify-content:flex-start;flex:none}
+.step-acts{display:flex;flex-wrap:wrap;gap:var(--gapz-mini)}
+.step-dial{width:min(720px,94vw);max-height:85vh;margin:auto;padding:var(--gapz-main);background:var(--back-card);color:var(--text-main);border:1px solid var(--line-main);border-radius:var(--radi-main)}
+.step-dial[open]{display:flex;flex-direction:column;gap:var(--gapz-main)}
+.dial-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gapz-main)}
+.dial-text{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--font-mini)}

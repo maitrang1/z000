@@ -1,4 +1,5 @@
 {"kids_list":[
 {"name":"yout","exec_path":"../vy-vide-yout/zig-out/bin/vy-vide-yout","onon":true,"tmot_secs_nums":1200},
-{"name":"face","exec_path":"../vf-vide-face/zig-out/bin/vf-vide-face","onon":true,"tmot_secs_nums":1800}
+{"name":"face","exec_path":"../vf-vide-face/zig-out/bin/vf-vide-face","onon":true,"tmot_secs_nums":1800},
+{"name":"inst","exec_path":"../vi-vide-inst/zig-out/bin/vi-vide-inst","onon":false,"tmot_secs_nums":900}
 ]}
