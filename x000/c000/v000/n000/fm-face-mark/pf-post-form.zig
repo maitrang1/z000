@@ -26,7 +26,7 @@ fn one(sesz: *Sess, redy: pick.Redy, text: []const u8, item: Part) ![]const u8 {
 .cond => if (!try pick1(sesz, conf.cond_list, conf.cond_dflt_text)) return "no condition",
 .fuel => if (!try pick1(sesz, conf.fuel_list, bodz.fuel(cars.fuel, cars.mode, conf.fuel_dflt_text))) return "no fuel type",
 .gear => { const gear = bodz.gear(cars.gear); const done = try pick1(sesz, conf.gear_list, gear); if (!done and std.mem.startsWith(u8, gear, "Manual")) return "no transmission"; },
-.desc => { const desc = try spot(sesz, "text", conf.desc_list); if (desc.len == 0) return "no description"; try sesz.tapz(desc); sesz.napz(700); try insr(sesz, text); think(sesz); if (std.mem.find(u8, try sesz.evalz(VALU), conf.phon_numz) == null) return "description not typed"; },
+.desc => { const desc = try spot(sesz, "text", conf.desc_list); if (desc.len == 0) return "no description"; try sesz.tapz(desc); sesz.napz(700); try insr(sesz, text); think(sesz); if (std.mem.find(u8, try sesz.evalz(VALU), text[if (std.mem.findScalarLast(u8, text, ' ')) |indx| indx + 1 else 0..]) == null) return "description not typed"; },
 } return ""; }
 pub fn fill(sesz: *Sess, redy: pick.Redy, text: []const u8) ![]const u8 { const conf = sesz.ctxz.conf; const allo = sesz.ctxz.allo; const cars = redy.cars; const rand = sesz.prng.random(); const year = try std.fmt.allocPrint(allo, "{d}", .{cars.year}); const mode = if (cars.vari.len > 0) try std.fmt.allocPrint(allo, "{s} {s}", .{ cars.mode, cars.vari }) else cars.mode;
 try huma.look(sesz); try sesz.goto(URLZ); think(sesz); if (!try choz(sesz, conf.type_list, conf.cart_list)) return "no vehicle type";
