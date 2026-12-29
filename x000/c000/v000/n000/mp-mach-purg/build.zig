@@ -1,0 +1,2 @@
+const std = @import("std");
+pub fn build(bzzz: *std.Build) void { const modz = bzzz.createModule(.{ .root_source_file = bzzz.path("mr-main-root.zig"), .target = bzzz.standardTargetOptions(.{}), .optimize = bzzz.standardOptimizeOption(.{}) }); bzzz.installArtifact(bzzz.addExecutable(.{ .name = "mp-mach-purg", .root_module = modz })); const test_step = bzzz.step("test", "run tests"); test_step.dependOn(&bzzz.addRunArtifact(bzzz.addTest(.{ .root_module = modz })).step); }

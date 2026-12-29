@@ -1,0 +1,8 @@
+.{
+.name = .mp_mach_purg,
+.version = "0.1.0",
+.fingerprint = 0xd9188494d94c9386,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
