@@ -54,12 +54,19 @@ return item?spot(item):''}
 if(mode==='peek'){
 const outz=['path '+location.pathname.replace(/\d{5,}/g,'N'),'main '+!!main];
 for(const item of document.querySelectorAll('a[href]')){if(!seen(item))continue;const urlz=new URL(item.href,location.href);if(urlz.pathname.startsWith('/messages'))continue;const rect=item.getBoundingClientRect();outz.push('link '+urlz.pathname+' ?'+[...urlz.searchParams.keys()].join(',')+' | at '+Math.round(rect.left)+','+Math.round(rect.top)+' | '+(item.getAttribute('aria-label')||lins(item).join(' / ')).slice(0,60))}
-for(const item of document.querySelectorAll('[role="button"],button')){if(!seen(item))continue;const rect=item.getBoundingClientRect();if(rect.left<innerWidth*0.3&&rect.top>120)continue;const name=(item.getAttribute('aria-label')||lins(item).join(' / ')).slice(0,60);if(name)outz.push('bttn '+name+' | at '+Math.round(rect.left)+','+Math.round(rect.top))}
-outz.push('view '+innerWidth+'x'+innerHeight);
+for(const item of document.querySelectorAll('[role="button"],button')){if(!seen(item))continue;const rect=item.getBoundingClientRect();const name=(item.getAttribute('aria-label')||lins(item).join(' / ')).slice(0,60);if(name)outz.push('bttn '+name+' | at '+Math.round(rect.left)+','+Math.round(rect.top))}
+outz.push('view '+innerWidth+'x'+innerHeight+' page '+document.documentElement.scrollWidth+'x'+document.documentElement.scrollHeight+' at '+scrollX+','+scrollY);
+for(const item of document.querySelectorAll('a[href*="/marketplace/"]'))outz.unshift('any '+item.getAttribute('href').split('?')[0]+' '+Math.round(item.getBoundingClientRect().left)+','+Math.round(item.getBoundingClientRect().top)+' size '+Math.round(item.getBoundingClientRect().width));
+for(const node of document.querySelectorAll('div'))if(node.scrollHeight>node.clientHeight+80&&node.clientHeight>60&&/auto|scroll/.test(getComputedStyle(node).overflowY)){const rect=node.getBoundingClientRect();outz.unshift('roll '+Math.round(rect.left)+','+Math.round(rect.top)+' '+Math.round(rect.width)+'x'+node.clientHeight+' high '+node.scrollHeight+' top '+Math.round(node.scrollTop)+' rows '+node.querySelectorAll('[role="row"]').length)}
 return outz.slice(0,150).join('\n')}
 if(mode==='uidz'){
-for(const item of document.querySelectorAll('a[href*="/marketplace/profile/"]')){const hits=item.getAttribute('href').match(/\/marketplace\/profile\/(\d+)/);if(hits&&seen(item))return hits[1]}
+for(const [pick,patt] of [['a[href*="/marketplace/profile/"]',/\/marketplace\/profile\/(\d+)/],['a[href*="/marketplace/you/rate/"]',/\/marketplace\/you\/rate\/\d+\/(\d+)/]])for(const item of document.querySelectorAll(pick)){const hits=item.getAttribute('href').match(patt);if(hits&&seen(item))return hits[1]}
 return ''}
+if(mode==='rise'){
+const node=[...document.querySelectorAll('div')].find(part=>part.scrollHeight>part.clientHeight+80&&part.clientHeight>200&&part.getBoundingClientRect().left>200&&/auto|scroll/.test(getComputedStyle(part).overflowY));
+if(!node)return '';
+node.scrollTop=0;
+return 'yes'}
 if(mode==='face'){
 if(!main)return JSON.stringify({stat:'lost',spot:''});
 const cutz=argz.indexOf('|'),adds=argz.slice(0,cutz),sent=argz.slice(cutz+1);
