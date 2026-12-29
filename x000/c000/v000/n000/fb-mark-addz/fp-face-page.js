@@ -34,7 +34,7 @@ if(!hits||done.has(hits[1])||!line.length||wait(item.closest('[role="row"]')||it
 done.add(hits[1]);
 const bold=[...item.querySelectorAll('span[dir="auto"]')].some(part=>part.innerText.trim()&&+getComputedStyle(part).fontWeight>=600&&lowz(part.innerText)!==lowz(line[0]));
 const abbr=item.querySelector('abbr');
-rowz.push({thrd:hits[1],link:item.getAttribute('href'),head:line[0],when:abbr?lowz(abbr.getAttribute('aria-label')||abbr.innerText):'',bold})}
+rowz.push({thrd:hits[1],head:line[0],when:abbr?lowz(abbr.getAttribute('aria-label')||abbr.innerText):'',bold})}
 return JSON.stringify({okay:true,rowz})}
 if(mode==='scrl'){
 const zone=grid();
@@ -46,18 +46,11 @@ if(!node)node=[...zone.querySelectorAll('div')].find(roll);
 if(!node)return 'end';
 node.scrollTop=node.scrollHeight;
 return 'yes'}
-if(mode==='open'){
-const zone=grid();
-if(!zone)return '';
-const item=[...zone.querySelectorAll(link)].find(part=>part.getAttribute('href')===argz[argz.length-1]);
-return item?spot(item):''}
 if(mode==='peek'){
 const outz=['path '+location.pathname.replace(/\d{5,}/g,'N'),'main '+!!main];
 for(const item of document.querySelectorAll('a[href]')){if(!seen(item))continue;const urlz=new URL(item.href,location.href);if(urlz.pathname.startsWith('/messages'))continue;const rect=item.getBoundingClientRect();outz.push('link '+urlz.pathname+' ?'+[...urlz.searchParams.keys()].join(',')+' | at '+Math.round(rect.left)+','+Math.round(rect.top)+' | '+(item.getAttribute('aria-label')||lins(item).join(' / ')).slice(0,60))}
 for(const item of document.querySelectorAll('[role="button"],button')){if(!seen(item))continue;const rect=item.getBoundingClientRect();const name=(item.getAttribute('aria-label')||lins(item).join(' / ')).slice(0,60);if(name)outz.push('bttn '+name+' | at '+Math.round(rect.left)+','+Math.round(rect.top))}
-outz.push('view '+innerWidth+'x'+innerHeight+' page '+document.documentElement.scrollWidth+'x'+document.documentElement.scrollHeight+' at '+scrollX+','+scrollY);
-for(const item of document.querySelectorAll('a[href*="/marketplace/"]'))outz.unshift('any '+item.getAttribute('href').split('?')[0]+' '+Math.round(item.getBoundingClientRect().left)+','+Math.round(item.getBoundingClientRect().top)+' size '+Math.round(item.getBoundingClientRect().width));
-for(const node of document.querySelectorAll('div'))if(node.scrollHeight>node.clientHeight+80&&node.clientHeight>60&&/auto|scroll/.test(getComputedStyle(node).overflowY)){const rect=node.getBoundingClientRect();outz.unshift('roll '+Math.round(rect.left)+','+Math.round(rect.top)+' '+Math.round(rect.width)+'x'+node.clientHeight+' high '+node.scrollHeight+' top '+Math.round(node.scrollTop)+' rows '+node.querySelectorAll('[role="row"]').length)}
+outz.push('view '+innerWidth+'x'+innerHeight);
 return outz.slice(0,150).join('\n')}
 if(mode==='uidz'){
 for(const [pick,patt] of [['a[href*="/marketplace/profile/"]',/\/marketplace\/profile\/(\d+)/],['a[href*="/marketplace/you/rate/"]',/\/marketplace\/you\/rate\/\d+\/(\d+)/]])for(const item of document.querySelectorAll(pick)){const hits=item.getAttribute('href').match(patt);if(hits&&seen(item))return hits[1]}
@@ -70,7 +63,9 @@ return 'yes'}
 if(mode==='face'){
 if(!main)return JSON.stringify({stat:'lost',spot:''});
 const cutz=argz.indexOf('|'),adds=argz.slice(0,cutz),sent=argz.slice(cutz+1);
-const list=[...main.querySelectorAll('[role="button"],a[role="link"],button')].filter(elem=>seen(elem)&&elem.getBoundingClientRect().top+window.scrollY<900&&elem.getAttribute('aria-disabled')!=='true');
+const tabs=main.querySelector('[role="tablist"]');
+const edge=tabs?tabs.getBoundingClientRect().top+scrollY:700;
+const list=[...main.querySelectorAll('[role="button"],a[role="link"],button')].filter(elem=>seen(elem)&&elem.getBoundingClientRect().top+scrollY<edge&&elem.getAttribute('aria-disabled')!=='true');
 const name=elem=>lowz(elem.getAttribute('aria-label')||elem.innerText);
 const hits=words=>list.find(elem=>words.some(word=>name(elem)===word||name(elem).startsWith(word+' ')));
 if(hits(sent))return JSON.stringify({stat:'sent',spot:''});
