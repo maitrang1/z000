@@ -1,1 +1,1 @@
-{"host":"api.speechify.ai","modl":"simba-3.5","lang":"vi-VN","form":"wav_24000","keys":"ke-keys.txt","voic":["thanh-diep","an-nhien"],"paus":"1s","maxc":1900,"trys":3,"wait":5,"totl":550}
+{"host":"api.speechify.ai","modl":"simba-3.5","lang":"vi-VN","form":"wav_24000","keys":"ke-keys.txt","voic":["thanh-diep","an-nhien","thoa"],"paus":"1s","maxc":1900,"trys":3,"wait":5,"totl":550}
