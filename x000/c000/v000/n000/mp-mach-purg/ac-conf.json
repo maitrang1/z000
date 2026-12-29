@@ -1,7 +1,7 @@
 {"targ_list":[
 {"name":"brow-metr","pace":"day","lock":"{pare}/SingletonLock","path":["^/.z000-data/**/BrowserMetrics","~/.config/google-chrome/BrowserMetrics","~/.config/chrome-launchers/*/BrowserMetrics","~/00_modules/**/BrowserMetrics"]},
 {"name":"temp-clau","pace":"day","kind":"aged","days":2,"path":["/tmp/claude-*"]},
-{"name":"zigz-cach","pace":"week","idle":60,"proc":["zig"],"path":["^/z000/**/.zig-cache","~/00_modules/**/.zig-cache","~/zz-base-home/**/.zig-cache"]},
+{"name":"zigz-cach","pace":"week","idle":10080,"proc":["zig"],"path":["^/z000/**/.zig-cache","~/00_modules/**/.zig-cache","~/zz-base-home/**/.zig-cache"]},
 {"name":"chro-cach","pace":"week","lock":"~/.config/chrome-launchers/{name}/SingletonLock","path":["~/.cache/chrome-launchers/launcher-*"]},
 {"name":"tras-bins","pace":"week","kind":"aged","days":7,"path":["^/.zz-dele-auto","^/z000/zz-dele-auto","/home/.zz-dele-auto","~/zz-base-home/zz-dele-auto"]},
 {"name":"zalo-back","pace":"week","keep":3,"path":["~/00_modules/08-pner-fold/*/36-customer-support/zalo-app/data/backup/manage-2*.db"]},
