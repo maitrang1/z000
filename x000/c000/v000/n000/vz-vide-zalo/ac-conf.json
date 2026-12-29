@@ -4,8 +4,8 @@
 "post_gaps_mins": [60, 100],
 "post_hour_nums": [7, 22],
 "time_zone_hour": 7,
-"wind_size_nums": [400, 1200],
-"zoom_perc_nums": 80,
+"wind_size_nums": [800, 1900],
+"zoom_perc_nums": 50,
 "logi_wait_secs": 300,
 "page_wait_secs": 60,
 "upld_wait_secs": 600
