@@ -1,0 +1,8 @@
+.{
+.name = .fb_mark_addz,
+.version = "0.1.0",
+.fingerprint = 0x93f298f79c4f32a8,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

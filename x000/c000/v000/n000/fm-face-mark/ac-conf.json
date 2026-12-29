@@ -1,4 +1,5 @@
 {
+"halt_dirz_list": [".", "../fb-frie-addz", "../fb-grou-join", "../fm-face-mark", "../fb-prof-post", "../fb-grou-post", "../fca-face-cmts-anew", "../uf-user-face", "../fb-mark-addz"],
 "dflt_loca": "Hà Nội",
 "wind_hour_nums": 24,
 "phot_maxz_nums": 20,
