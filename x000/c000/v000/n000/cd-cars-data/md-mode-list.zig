@@ -124,4 +124,5 @@ pub const LIST = [_]Mode{
 .{ .word = "bmw x7", .bran = "BMW", .mode = "X7" },
 .{ .word = "audi q5", .bran = "Audi", .mode = "Q5" },
 .{ .word = "audi q7", .bran = "Audi", .mode = "Q7" },
+.{ .word = "sa", .bran = "VinFast", .mode = "Lux SA2.0" },
 };
