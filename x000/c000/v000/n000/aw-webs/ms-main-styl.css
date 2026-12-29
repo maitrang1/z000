@@ -52,7 +52,7 @@ svg.lucide{width:15px;height:15px;flex:none}
 .main-pane{min-height:0}
 .deta-pane{max-height:100%;top:0;border-top:0}
 .logo-mark,.foot-barz{display:none}
-.find-wrap input,.find-item input,.find-item select,.form-rows input,.form-rows textarea,.form-rows select{font-size:16px}
+.find-wrap input,.find-item input,.find-item select,.form-rows input,.form-rows textarea,.form-rows select,.grow-wrap::after{font-size:16px}
 }
 .grip-barz{flex:none;width:5px;margin:0 -2px;z-index:4;cursor:col-resize;touch-action:none}
 .grip-barz:hover,.grip-barz:active{background:var(--tone-main)}

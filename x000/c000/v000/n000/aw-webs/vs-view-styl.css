@@ -51,8 +51,13 @@
 .pinz-butt{color:var(--text-mute)}
 .pinz-butt.pinz-onon{color:var(--tone-main)}
 .pinz-onon svg{fill:currentColor}
-.form-rows{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:var(--gapz-main);margin-bottom:var(--gapz-mini)}
+.form-rows{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:start;gap:var(--gapz-main);margin-bottom:var(--gapz-mini)}
 .form-rows input,.form-rows textarea,.form-rows select{width:100%;min-width:0;min-height:var(--butt-size);padding:2px var(--gapz-main);border:1px solid var(--line-main);border-radius:var(--radi-main);background:var(--back-main);resize:vertical}
+.form-rows>span{padding-top:3px;overflow-wrap:anywhere}
+.grow-wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+.grow-wrap::after{content:attr(data-text) " ";visibility:hidden;min-height:var(--butt-size);padding:2px var(--gapz-main);border:1px solid;white-space:pre-wrap;overflow-wrap:anywhere}
+.grow-wrap textarea,.grow-wrap::after{grid-area:1/1}
+.form-rows .grow-wrap textarea{align-self:stretch;height:100%;overflow:hidden;resize:none;overflow-wrap:anywhere}
 .form-rows input[readonly],.form-rows textarea[readonly]{border-color:transparent;background:none;color:var(--text-mute)}
 .diff-box{margin:var(--gapz-main) 0;padding:var(--gapz-main);border:1px dashed var(--tone-warn);border-radius:var(--radi-main);overflow-wrap:anywhere}
 .butt-rows{position:sticky;bottom:0;display:flex;gap:var(--gapz-mini);padding:var(--gapz-mini) 0;background:var(--back-card)}

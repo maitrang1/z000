@@ -2,9 +2,10 @@
 "data_root_path": "",
 "site_base_urlz": "https://www.instagram.com",
 "user_name_text": "dinhthimaitrang1",
-"wind_size_nums": [1100, 900],
+"wind_size_nums": [400, 1200],
+"zoom_perc_nums": 80,
 "head_onon": false,
-"dayz_maxz_nums": 30,
+"dayz_maxz_nums": 5,
 "gapz_mini_secs": 480,
 "reel_maxz_secs": 90,
 "fail_maxz_nums": 3,
@@ -13,7 +14,7 @@
 "tags_maxz_nums": 30,
 "aizz_line_text": "Video được tạo bởi AI",
 "load_maxz_secs": 90,
-"shar_maxz_secs": 420,
+"shar_maxz_secs": 300,
 "jitt_maxz_secs": 120,
 "auto_publ_onon": true
 }
