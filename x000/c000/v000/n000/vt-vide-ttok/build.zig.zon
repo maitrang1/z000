@@ -1,0 +1,8 @@
+.{
+.name = .vt_vide_ttok,
+.version = "0.1.0",
+.fingerprint = 0xe87889fab748f1f1,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
