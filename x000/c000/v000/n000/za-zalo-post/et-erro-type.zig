@@ -10,7 +10,7 @@ error.ImgsFail => .{ .what = "bad image", .whyz = "missing, not a full path, wro
 error.NeedLive => .{ .what = "needs --live", .whyz = "this command opens Zalo", .fixz = "add --live" },
 error.NeedLogi => .{ .what = "login needed", .whyz = "Zalo Web shows the QR page", .fixz = "run: za-zalo-post logi --live" },
 error.Halt => .{ .what = "halted", .whyz = "lock, captcha or login-elsewhere seen", .fixz = "open Zalo by hand, clear it, retry" },
-error.ProfBusy => .{ .what = "profile busy", .whyz = "another browser uses the Zalo profile", .fixz = "wait for za-zalo-grou to finish or close that window" },
+error.ProfBusy => .{ .what = "profile busy", .whyz = "another browser uses the Zalo profile", .fixz = "still busy after 4 min; close that window, the next run retries" },
 error.ChatNone => .{ .what = "chat not found", .whyz = "no chat name contains this", .fixz = "check the name in Zalo" },
 error.ListNone => .{ .what = "chat list empty", .whyz = "no chat names saved", .fixz = "run: za-zalo-post chat add \"name\"" },
 error.UserNone => .{ .what = "user not found", .whyz = "au-user has no live user with that code", .fixz = "check: au-user list" },
