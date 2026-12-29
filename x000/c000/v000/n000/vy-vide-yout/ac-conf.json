@@ -1,4 +1,5 @@
 {
+"data_exec_path": "../cd-cars-data/zig-out/bin/cd-cars-data",
 "post_view_mode": "public",
 "post_auto_okay": true,
 "post_caps_dayz": 30,

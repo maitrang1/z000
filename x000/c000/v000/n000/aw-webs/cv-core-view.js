@@ -11,7 +11,8 @@ const findElem=iden=>document.getElementById(iden);
 function makeElem(tagz,attr,...kids){const elem=document.createElement(tagz);for(const [keyz,valu] of Object.entries(attr||{})){if(keyz.startsWith('on'))elem.addEventListener(keyz.slice(2),valu);else if(valu!==false&&valu!=null)elem.setAttribute(keyz,valu===true?'':valu);}elem.append(...kids.flat().filter(kidz=>kidz!=null&&kidz!==false));return elem;}
 const tablKeyz=()=>viewStat.apps.name+'/'+viewStat.tabl.name;
 function sortRows(list,tabl){const [colz,dirz]=userConf.sort[tablKeyz()]||[];if(!tabl.cols.includes(colz))return list;const sign=dirz==='down'?-1:1;return [...list].sort((left,rite)=>sign*String(left[colz]).localeCompare(String(rite[colz]),'en',{numeric:true}));}
-function findRows(tabl){const need=viewStat.find.toLowerCase();return sortRows(tabl.rows.filter(rowz=>(viewStat.hide||!rowz.hide)&&(!need||tabl.cols.some(colz=>String(rowz[colz]).toLowerCase().includes(need)))),tabl);}
+const pickSubs=tabl=>tabl.subs&&(tabl.subs.find(item=>item.iden===userConf.subz[tablKeyz()])||tabl.subs[0]);
+function findRows(tabl){const need=viewStat.find.toLowerCase(),test=pickSubs(tabl)?.test;return sortRows(tabl.rows.filter(rowz=>(viewStat.hide||!rowz.hide)&&(!test||test(rowz))&&(!need||tabl.cols.some(colz=>String(rowz[colz]).toLowerCase().includes(need)))),tabl);}
 const hidcList=tabl=>userConf.hidc[tablKeyz()]??tabl.hidc??[];
 const showCols=tabl=>tabl.cols.filter((colz,inde)=>!inde||!hidcList(tabl).includes(colz));
 function setzSort(colz,dirz){setzConf({sort:{...userConf.sort,[tablKeyz()]:colz?[colz,dirz]:[]}});viewStat.page=0;drawMain();}
@@ -20,7 +21,7 @@ function headCell(colz){const [from,dirz]=userConf.sort[tablKeyz()]||[];return m
 function cutzPage(list,size){const last=Math.max(0,Math.ceil(list.length/size)-1);viewStat.page=Math.min(viewStat.page,last);return{part:list.slice(viewStat.page*size,(viewStat.page+1)*size),last};}
 function makeFoot(list,last){const turn=step=>()=>{viewStat.page+=step;drawMain();};return makeElem('div',{class:'page-foot'},makeElem('span',{class:'mute-text'},list.length+' items · page '+(viewStat.page+1)+' of '+(last+1)),makeElem('button',{class:'butt-icon','aria-label':'Back',disabled:!viewStat.page,onclick:turn(-1)},makeIcon('chevron-left')),makeElem('button',{class:'butt-icon','aria-label':'Next',disabled:viewStat.page>=last,onclick:turn(1)},makeIcon('chevron-right')));}
 const pickClas=(base,rowz)=>base+(viewStat.pick===rowz?' pick-item':'')+(rowz.hide?' hide-item':'');
-const openRows=rowz=>()=>{const keep=viewStat.pick===rowz?readDraf():{};viewStat.pick=rowz;viewStat.pinz=true;drawMain();drawDeta(keep);};
+const openRows=rowz=>()=>{if(viewStat.pinz&&viewStat.pick===rowz)return slimView()?shutDeta():pinzRows();const keep=viewStat.pick===rowz?readDraf():{};viewStat.pick=rowz;viewStat.pinz=true;drawMain();drawDeta(keep);};
 function hoveRows(evnt,rowz){const elem=evnt.currentTarget;clearTimeout(hoveTime);if(evnt.pointerType!=='mouse'||slimView()||heldRows())return;hoveTime=setTimeout(()=>{if(!elem.isConnected||heldRows())return;viewStat.pick=rowz;viewStat.hove=true;showRows();},HOVE_WAIT);}
 function rowzElem(tagz,base,rowz,attr,...kids){const elem=makeElem(tagz,{...attr,class:pickClas(base,rowz),'data-rowz':true,onclick:openRows(rowz),onpointerenter:evnt=>hoveRows(evnt,rowz),onpointerleave:()=>clearTimeout(hoveTime)},...kids);elem.rowz=rowz;return elem;}
 const pickCols=()=>userConf.colz[tablKeyz()]||0;

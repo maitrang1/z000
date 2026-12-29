@@ -1,4 +1,5 @@
 {
+"data_exec_path": "../cd-cars-data/zig-out/bin/cd-cars-data",
 "data_root_path": "",
 "secr_root_path": "",
 "grap_base_urlz": "https://graph.facebook.com",
