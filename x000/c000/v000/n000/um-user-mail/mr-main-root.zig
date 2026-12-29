@@ -1,7 +1,7 @@
 const std = @import("std"); const imap = @import("is-imap-sess.zig");
 const Allo = std.mem.Allocator; const Tlsc = std.crypto.tls.Client;
 const CONS = .{ .host = "imap.gmail.com", .port = 993, .maxz = 65536, .repo = "x000/c000/v000/n000/um-user-mail", .conf = "ac-conf.json", .halt = "halt.txt" };
-const HELP = "um-user-mail: report new mail in your Gmail INBOX (read only).\n  logi  check the app password\n  prob  check the server still matches (no message text)\n  runz  print new mail as one JSON object\n  help\nflags: --live (without it: dry run) · --hour N · --maxz N · --secs N · --conf file";
+const HELP = "um-user-mail: report new mail in your Gmail INBOX and your own Sent mail (read only).\n  logi  check the app password\n  prob  check the server still matches (no message text)\n  runz  print new mail as one JSON object\n  help\nflags: --live (without it: dry run) · --hour N · --maxz N · --secs N · --conf file";
 const Conf = struct { acct_name: []const u8 = "main", secr_file: []const u8 = "ap-appz-pass.txt", hour_numb: u32 = 48, maxz_numb: u32 = 500, secs_numb: u32 = 300, text_maxz: u32 = 500, peek_byte: u32 = 65536, skip_addr_list: []const []const u8 = &.{ "noreply", "no-reply", "donotreply", "do-not-reply", "mailer-daemon", "notification" } };
 const Args = struct { cmdz: []const u8 = "help", live: bool = false, hour: ?u32 = null, maxz: ?u32 = null, secs: ?u32 = null, conf: []const u8 = "" };
 const Outp = struct { okay: bool = true, plat: []const u8 = "mail", acct: []const u8 = "main", warn: []const u8 = "", evnt: []const imap.Evnt = &.{} };
