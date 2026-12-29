@@ -7,8 +7,8 @@
 "phon_numz": "0834-017-147",
 "dflt_loca": "Hà Nội",
 "labl_list": {
-"odoz": ["Odo", "ODO", "Odo thực", "Odo hiện tại", "Số km", "Km đã đi", "Đã đi", "Đi được", "Đã chạy", "Chạy được", "Lăn bánh", "Đã lăn bánh", "Công tơ mét", "Đồng hồ", "Mileage"],
-"colr": ["Màu", "Màu xe", "Màu sơn", "Màu ngoài", "Ngoại thất", "Sơn", "Em màu", "Xe màu", "Color", "Màu ngoại thất"],
+"odoz": ["Odo", "ODO", "Odo thực", "Odo hiện tại", "Số Km", "Km đã đi", "Đã đi", "Đi được", "Đã chạy", "Chạy được", "Lăn bánh", "Đã lăn bánh", "Công tơ mét", "Đồng hồ", "Mileage"],
+"colr": ["Màu xe", "Màu sơn", "Màu ngoài", "Ngoại thất", "Xe màu", "Color", "Màu ngoại thất", "Ngoại thất màu"],
 "gear": ["Số", "Hộp số", "Loại số", "Kiểu số"],
 "fuel": ["Nhiên liệu", "Động cơ", "Máy", "Loại máy", "Chạy", "Xe chạy", "Bản máy", "Dùng"],
 "seat": ["Số chỗ", "Số ghế", "Chỗ ngồi", "Ghế ngồi"],
