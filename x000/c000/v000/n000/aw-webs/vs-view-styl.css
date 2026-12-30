@@ -91,10 +91,16 @@
 .step-butt[data-live] svg{color:var(--tone-main);animation:runz-puls 1.6s ease-in-out infinite}
 @keyframes runz-puls{50%{color:color-mix(in srgb,var(--tone-main) 20%,var(--back-card))}}
 @media(prefers-reduced-motion:reduce){.step-butt[data-live] svg{animation:none}}
-.step-menu{position:fixed;right:auto;max-height:90vh}
+.step-menu{position:fixed;right:auto;max-height:90vh;display:grid;grid-template-columns:repeat(4,auto)}
 .step-menu .butt-soft{justify-content:flex-start;flex:none}
 .step-acts{display:flex;flex-wrap:wrap;gap:var(--gapz-mini)}
 .step-dial{width:min(720px,94vw);max-height:85vh;margin:auto;padding:var(--gapz-main);background:var(--back-card);color:var(--text-main);border:1px solid var(--line-main);border-radius:var(--radi-main)}
 .step-dial[open]{display:flex;flex-direction:column;gap:var(--gapz-main)}
 .dial-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gapz-main)}
 .dial-text{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--font-mini)}
+.medi-cell{display:inline-flex;align-items:center;gap:var(--gapz-mini);text-decoration:underline;cursor:pointer}
+.medi-view,.medi-item{display:flex;flex-direction:column;gap:var(--gapz-mini);min-width:0}
+.medi-view{flex:none;margin-top:var(--gapz-main)}
+.medi-item img,.medi-item video{max-width:100%;height:auto;align-self:flex-start}
+.medi-item audio{width:100%}
+.medi-cell svg{width:1em;height:1em;flex:none}
