@@ -1,7 +1,8 @@
 {
 "find_link": "https://carpla.vn/mua-xe/{b}/{m}",
+"feed_link": "https://carpla.vn/mua-xe",
 "page_nums": 1,
-"load_mill": 4000,
+"load_mill": 7000,
 "step_mill": 2500,
 "logi_secs": 600,
 "wind_hide": false,

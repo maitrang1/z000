@@ -1,7 +1,7 @@
 const std = @import("std"); const cfgz = @import("cl-conf-load.zig"); const stor = @import("es-evnt-stor.zig"); const kids = @import("kr-kids-runz.zig"); const sqli = @import("sw-sqli-wrap.zig");
 const WAIT = "SELECT numb,iden,plat,acct,kind,chid,name,chat,text,tsms FROM talk WHERE dire='them_resp' AND (kind='cmnt' OR grou=0) ORDER BY tsms,numb";
 const THRD = "SELECT dire,name,text,tsms,usid FROM evnt WHERE plat=?1 AND acct=?2 AND (CASE WHEN ?3='cmnt' THEN iden=?4 ELSE chid=?4 END) AND text<>'' ORDER BY tsms DESC,numb DESC LIMIT 20";
-const MINE = "SELECT plat,text FROM evnt WHERE dire='mami_resp' AND length(text)>10 ORDER BY tsms DESC,numb DESC LIMIT 40";
+const MINE = "SELECT plat,text FROM evnt WHERE dire='mami_resp' AND grou=0 AND kind IN ('mess','mail') AND length(text) BETWEEN 11 AND 300 ORDER BY tsms DESC,numb DESC LIMIT 40";
 pub const Line = struct { dire: []const u8, name: []const u8, text: []const u8, tsms: i64 };
 pub const Item = struct { iden: i64, last: []const u8, plat: []const u8, acct: []const u8, kind: []const u8, name: []const u8, chat: []const u8, text: []const u8, tsms: i64, usid: []const u8, thrd: []const Line };
 pub const Mine = struct { plat: []const u8, text: []const u8 };

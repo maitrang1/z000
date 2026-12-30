@@ -1,5 +1,6 @@
 {
 "find_link": "https://vucar.vn/mua-ban/o-to-cu/{b}-{m}?page={p}",
+"feed_link": "https://vucar.vn/mua-ban/o-to-cu?page={p}",
 "page_nums": 8,
 "load_mill": 4000,
 "step_mill": 2500,

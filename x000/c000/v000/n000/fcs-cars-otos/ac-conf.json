@@ -1,5 +1,6 @@
 {
 "find_link": "https://www.otosaigon.com/xe-cu/page-{p}",
+"feed_link": "https://www.otosaigon.com/xe-cu/page-{p}?order=post_date&direction=desc",
 "page_nums": 8,
 "load_mill": 4000,
 "step_mill": 2500,

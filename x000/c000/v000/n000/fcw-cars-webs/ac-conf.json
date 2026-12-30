@@ -1,6 +1,9 @@
 {
 "keep_days": 8,
 "best_nums": 64,
+"feed_days": 1,
+"feed_nums": 100,
+"feed_secs": 1920,
 "kids": [
 { "name": "fcc-cars-ctxe", "onon": true, "maxz": 64, "secs": 1920 },
 { "name": "fcb-cars-bonb", "onon": true, "maxz": 64, "secs": 1920 },

@@ -1,5 +1,6 @@
 {
 "find_link": "https://muaban.net/o-to/ban-o-to-{b}-{m}?page={p}",
+"feed_link": "https://muaban.net/o-to?page={p}",
 "page_nums": 8,
 "load_mill": 4000,
 "step_mill": 2500,
