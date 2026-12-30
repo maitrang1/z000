@@ -2,8 +2,8 @@
 const data=()=>{const numv=document.getElementById('__NEXT_DATA__');return numv?JSON.parse(numv.textContent):null};
 const find=(objz,outz)=>{if(objz&&typeof objz==='object'){if(objz.list_id&&'price' in objz)outz.push(objz);for(const valv of Object.values(objz))find(valv,outz)}return outz};
 const parz=(ancr,iden)=>{const part=(ancr.params||ancr.parameters||[]).find(valx=>valx.id===iden);return part?String(part.value):''};
-const gear=strz=>/bán tự/i.test(strz)?'semi-automatic':/tự động/i.test(strz)?'automatic':/sàn/i.test(strz)?'manual':'';
-const fuel=strz=>/hybrid/i.test(strz)?'hybrid':/điện/i.test(strz)?'electric':/xăng/i.test(strz)?'gasoline':/dầu/i.test(strz)?'diesel':'';
+const gear=strz=>/bán tự/i.test(strz)?'semi-automatic':/tự động|\bAT\b|CVT|DCT|AMT/i.test(strz)?'automatic':/số tay|sàn|\bMT\b/i.test(strz)?'manual':'';
+const fuel=strz=>/hybrid|\b[PM]?HEV\b/i.test(strz)?'hybrid':/(thuần|xe|động cơ|máy|chạy) điện|(^|\n)\s*điện\s*($|\n)|\bB?EV\b/i.test(strz)?'electric':/xăng/i.test(strz)?'gasoline':/dầu/i.test(strz)?'diesel':'';
 const base=ancr=>({site_iden:String(ancr.list_id),site_link:'https://xe.chotot.com/'+ancr.list_id+'.htm',titl:ancr.subject||'',bran:ancr.carbrand_name||'',mode:ancr.carmodel_name||'',year:Number(ancr.mfdate)||0,kilo:Number(ancr.mileage_v2)||0,pric:Math.round((Number(ancr.price)||0)/1e6),gear:gear(parz(ancr,'gearbox')),fuel:fuel(parz(ancr,'fuel')),loca:[ancr.ward_name,ancr.area_name,ancr.region_name].filter(Boolean).join(', '),post_tsms:Number(ancr.orig_list_time)||0});
 const tels=strz=>((strz||'').match(/(?:\+84|\b0)(?:[ .\-]?\d){9}(?!\d)/g)||[]).map(valx=>valx.replace(/[ .\-]/g,''));
 const main=()=>[...document.querySelectorAll('a,button,span,div')].filter(elem=>!elem.closest('footer,header,nav'));

@@ -5,9 +5,12 @@ const text=(slct,root)=>{const elem=getz(slct,root);return elem?elem.textContent
 const norm=strz=>(strz||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const escz=strz=>strz.toLowerCase().split(/[\s\-_]+/).filter(Boolean).map(wrdz=>wrdz.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[\\s\\-]?');
 const word=(strz,part)=>new RegExp('(^|[^a-z0-9])'+part+'($|[^a-z0-9])','i').test(strz||'');
-const hits=strz=>norm(argz.mode).length<3?norm(strz).includes(norm(argz.bran+argz.mode)):word(strz,escz(argz.mode)+'(?:\\s?\\d\\.\\d)?');
-const gear=strz=>/bán tự|hỗn hợp/i.test(strz)?'semi-automatic':/tự động|\bAT\b|CVT/i.test(strz)?'automatic':/số tay|số sàn|\bMT\b/i.test(strz)?'manual':'';
-const fuel=strz=>/hybrid/i.test(strz)?'hybrid':/điện/i.test(strz)?'electric':/xăng/i.test(strz)?'gasoline':/dầu|diesel/i.test(strz)?'diesel':'';
+const fold=strz=>(strz||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+const holz=(strz,part)=>{const runs=fold(part).match(/[a-z]+|\d+/g);if(!runs)return false;const lead=/^\d/.test(runs[0])?'\\d':'[a-z]',tail=/\d$/.test(runs[runs.length-1])?'\\d':'[a-z]';return new RegExp('(?<!'+lead+')'+runs.join('[^a-z0-9]*')+'(?!'+tail+')').test(fold(strz))};
+const mods=()=>[argz.mode,...(argz.mods||[])].filter(Boolean),brns=()=>[argz.bran,...(argz.brns||[])].filter(Boolean);
+const hits=strz=>mods().some(modz=>fold(modz).replace(/[^a-z0-9]/g,'').length<3?brns().some(bran=>holz(strz,bran+' '+modz)):holz(strz,modz));
+const gear=strz=>/bán tự|hỗn hợp/i.test(strz)?'semi-automatic':/tự động|\bAT\b|CVT|DCT|AMT|\bIVT\b/i.test(strz)?'automatic':/số tay|số sàn|\bMT\b/i.test(strz)?'manual':'';
+const fuel=strz=>/hybrid|\b[PM]?HEV\b/i.test(strz)?'hybrid':/(thuần|xe|động cơ|máy|chạy) điện|(^|\n)\s*điện\s*($|\n)|\bB?EV\b/i.test(strz)?'electric':/xăng/i.test(strz)?'gasoline':/dầu|diesel/i.test(strz)?'diesel':'';
 const tels=strz=>((strz||'').match(/(?:\+84|\b0)(?:[ .\-]?\d){9}(?!\d)/g)||[]).map(valx=>valx.replace(/[ .\-]/g,''));
 const mail=strz=>((strz||'').match(/[\w.+-]+@[\w-]+\.[\w.]{2,}/)||[''])[0];
 const cash=strz=>{strz=strz||'';const dobj=strz.replace(/\D/g,'');if(dobj.length>=8&&/^[\d.,\s]+(đ|vnđ|vnd)?$/i.test(strz.trim()))return Math.round(Number(dobj)/1e6);const bill=strz.match(/(\d+(?:[.,]\d+)?)\s*tỷ(?:\s*(\d{1,3})(?!\d)(\s*(?:triệu|tr(?![\p{L}])))?)?/iu),mtch=strz.match(/(\d{2,4})\s*(?:triệu|tr(?![\p{L}]))/iu);if(bill){const valv=Number(bill[1].replace(',','.'))*1000;return Math.round(valv+(bill[2]?Number(bill[3]?bill[2]:bill[2].padEnd(3,'0')):0))}return mtch?Number(mtch[1]):0};
