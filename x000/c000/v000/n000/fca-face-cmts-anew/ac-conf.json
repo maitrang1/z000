@@ -9,7 +9,7 @@
 "zone_mins_nums": 420,
 "sour_days_nums": 7,
 "scan_wait_mins": 60,
-"scan_grou_nums": 3,
+"scan_grou_nums": 8,
 "keep_days_nums": 30,
 "wind_size_nums": [400, 1200],
 "zoom_perc_nums": 80,
