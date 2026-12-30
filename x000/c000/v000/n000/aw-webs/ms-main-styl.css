@@ -14,7 +14,7 @@ svg.lucide{width:15px;height:15px;flex:none}
 .find-wrap input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--text-main)}
 .butt-icon,.butt-soft,.butt-main{display:inline-flex;align-items:center;justify-content:center;gap:var(--gapz-mini);height:var(--butt-size);min-width:var(--butt-size);border:1px solid var(--line-main);border-radius:var(--radi-main)}
 .butt-soft,.butt-main{padding:0 var(--gapz-main)}
-.butt-main{border-color:var(--tone-main);background:var(--tone-soft);color:var(--tone-main);font-weight:600}
+.butt-main{border-color:var(--tone-main);color:var(--tone-main);font-weight:600}
 .butt-icon:hover,.butt-soft:hover{background:var(--back-hove)}
 .page-body{flex:1;display:flex;min-height:0;position:relative}
 .rail-pane{display:flex;flex-direction:column;width:var(--rail-wide);flex:none;overflow:auto;scrollbar-width:none;background:var(--back-card);border-right:1px solid var(--line-main)}
@@ -26,7 +26,7 @@ svg.lucide{width:15px;height:15px;flex:none}
 .side-pane{width:var(--side-wide);flex:none;overflow:auto;padding:var(--gapz-mini);background:var(--back-card);border-right:1px solid var(--line-main)}
 .side-item{display:flex;align-items:center;gap:var(--gapz-main);min-height:var(--rowz-size);padding:0 var(--gapz-main);border-radius:var(--radi-main)}
 .side-item:hover{background:var(--back-hove)}
-.side-item[aria-current]{background:var(--tone-soft);color:var(--tone-main)}
+.side-item[aria-current]{background:var(--back-hove);color:var(--tone-main)}
 .side-head{padding:var(--gapz-main) var(--gapz-main) var(--gapz-mini);font-size:var(--font-mini);font-weight:700;text-transform:uppercase;color:var(--text-mute)}
 .side-shut .side-pane{display:none}
 .main-pane{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -55,6 +55,6 @@ svg.lucide{width:15px;height:15px;flex:none}
 .find-wrap input,.find-item input,.find-item select,.form-rows input,.form-rows textarea,.form-rows select,.grow-wrap::after{font-size:16px}
 }
 .grip-barz{flex:none;width:5px;margin:0 -2px;z-index:4;cursor:col-resize;touch-action:none}
-.grip-barz:hover,.grip-barz:active{background:var(--tone-main)}
+.grip-barz:hover,.grip-barz:active{background:var(--line-main)}
 .side-shut #side-grip,#deta-grip:has(+[hidden]){display:none}
 @media(max-width:900px){.grip-barz{display:none}}
