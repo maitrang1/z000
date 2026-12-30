@@ -82,13 +82,14 @@
 .link-rows .butt-icon{flex:none}
 .link-rows .link-item{min-width:0;padding-top:3px;overflow-wrap:anywhere;word-break:break-all}
 .step-func{display:flex;gap:var(--gapz-mini)}
-.step-butt{height:calc(var(--rowz-size) - 4px);min-width:calc(var(--rowz-size) - 4px);color:var(--text-mute)}
-.step-butt[data-acts="runz"]{min-width:calc((var(--rowz-size) - 4px) * 1.5)}
+.step-butt{height:calc(var(--rowz-size) - 8px);min-width:calc(var(--rowz-size) - 8px);color:var(--text-mute)}
+.step-butt[data-acts="runz"]{min-width:calc((var(--rowz-size) - 8px) * 1.5)}
 .step-butt[data-acts="runz"]:hover:not(:disabled){color:var(--tone-main);border-color:var(--tone-main);background:var(--tone-soft)}
 .step-butt[data-acts="runz"]:active:not(:disabled){transform:scale(.97)}
+.butt-icon svg.lucide,.butt-soft svg.lucide,.butt-main svg.lucide{width:13px;height:13px}
 .step-butt[data-live]{opacity:1;border-color:var(--tone-main)}
-.step-butt[data-live] svg{color:var(--tone-main);animation:runz-puls 2.4s ease-in-out infinite}
-@keyframes runz-puls{50%{transform:scale(1.25)}}
+.step-butt[data-live] svg{color:var(--tone-main);animation:runz-puls 1.6s ease-in-out infinite}
+@keyframes runz-puls{50%{color:color-mix(in srgb,var(--tone-main) 20%,var(--back-card))}}
 @media(prefers-reduced-motion:reduce){.step-butt[data-live] svg{animation:none}}
 .step-menu{position:fixed;right:auto;max-height:90vh}
 .step-menu .butt-soft{justify-content:flex-start;flex:none}
