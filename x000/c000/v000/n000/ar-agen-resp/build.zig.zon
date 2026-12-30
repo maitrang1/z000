@@ -1,0 +1,8 @@
+.{
+.name = .ar_agen_resp,
+.version = "0.1.0",
+.fingerprint = 0x3d4b831d1ec52c4e,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
