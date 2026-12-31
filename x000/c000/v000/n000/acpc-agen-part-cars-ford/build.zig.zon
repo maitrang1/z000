@@ -1,0 +1,8 @@
+.{
+.name = .acpc_agen_part_cars_ford,
+.version = "0.1.0",
+.fingerprint = 0xe7a4e01482481e6c,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

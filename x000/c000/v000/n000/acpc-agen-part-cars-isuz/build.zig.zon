@@ -1,0 +1,8 @@
+.{
+.name = .acpc_agen_part_cars_isuz,
+.version = "0.1.0",
+.fingerprint = 0x1fb501f2fcd30b86,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

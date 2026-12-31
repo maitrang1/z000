@@ -1,0 +1,8 @@
+.{
+.name = .accc_agen_cust_cars_lexu,
+.version = "0.1.0",
+.fingerprint = 0x7096334b9f9d5cbb,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

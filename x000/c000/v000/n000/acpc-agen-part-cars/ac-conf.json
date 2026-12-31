@@ -9,5 +9,7 @@
 "need_owne": false,
 "data_root_path": "",
 "docs_root_path": "",
-"apps_root_path": ""
+"apps_root_path": "",
+"subz_list": ["vinf", "toyo", "hyun", "mits", "ford", "kiaz", "mazd", "hond", "isuz", "suzu", "bydz", "mgzz", "geel", "lexu", "omod", "jaec"],
+"subz_conf_dirz": ""
 }
