@@ -19,7 +19,7 @@
 "mean_time_secs": 150,
 "mean_maxz_nums": 5,
 "chck_wait_mins": 30,
-"repl_exec_path": "../cmr-cars-mess-repl/zig-out/bin/cmr-cars-mess-repl",
+"repl_exec_path": "",
 "repl_time_secs": 180,
 "cars_dirz_path": "../cd-cars-data",
 "tmpl_list": [
