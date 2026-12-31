@@ -1,0 +1,8 @@
+{
+"gaps_hour": 24,
+"late_days": 7,
+"keep_days": 30,
+"data_root_path": "",
+"docs_root_path": "",
+"apps_root_path": ""
+}

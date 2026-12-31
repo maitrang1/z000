@@ -1,0 +1,8 @@
+.{
+.name = .acm_agen_mine,
+.version = "0.1.0",
+.fingerprint = 0xd86b98e3ef182821,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

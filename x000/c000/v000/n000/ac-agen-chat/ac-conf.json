@@ -1,0 +1,16 @@
+{
+"maxz": 3,
+"foll_maxz": 2,
+"secs": 320,
+"keep_days": 30,
+"time_zone_hour": 7,
+"prof_onon": true,
+"lead_onon": true,
+"appt_onon": true,
+"lear_onon": true,
+"spam_list": ["otp", "mã xác thực", "ma xac thuc", "verification code", "vay nhanh", "trúng thưởng"],
+"kids_conf_dirz": "",
+"data_root_path": "",
+"docs_root_path": "",
+"apps_root_path": ""
+}

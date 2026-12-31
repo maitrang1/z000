@@ -1,0 +1,13 @@
+{
+"shop_onon": true,
+"cars_onon": true,
+"prof_onon": true,
+"book_onon": true,
+"lead_onon": true,
+"lear_onon": true,
+"send_onon": true,
+"need_owne": false,
+"data_root_path": "",
+"docs_root_path": "",
+"apps_root_path": ""
+}

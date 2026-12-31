@@ -1,0 +1,8 @@
+.{
+.name = .accc_agen_cust_cars,
+.version = "0.1.0",
+.fingerprint = 0xdb7f203548af838a,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

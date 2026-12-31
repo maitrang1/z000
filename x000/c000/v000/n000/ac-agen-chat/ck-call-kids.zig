@@ -1,0 +1,6 @@
+const std = @import("std"); const core = @import("cb-core-base.zig"); const logz = @import("ll-logz-line.zig");
+pub const Kidz = struct { ctxz: core.Ctxz, secs: u32, dirz: []const u8 };
+pub fn argv(allo: std.mem.Allocator, kidz: Kidz, name: []const u8, rest: []const []const u8) ![]const []const u8 { var outp: std.ArrayList([]const u8) = .empty; try outp.append(allo, try core.exez(kidz.ctxz, name)); try outp.appendSlice(allo, rest); if (kidz.dirz.len > 0) try outp.appendSlice(allo, &.{ "--conf", try std.fmt.allocPrint(allo, "{s}/{s}.json", .{ kidz.dirz, name }) }); return outp.items; }
+pub fn askz(comptime T: type, kidz: Kidz, name: []const u8, rest: []const []const u8) !T { const ctxz = kidz.ctxz; const outc = try core.call(ctxz, try argv(ctxz.allo, kidz, name, rest), kidz.secs); if (outc.code == 4) return error.AiaiDown; if (outc.code != 0) { logz.logz("kids", .warn, "kid app failed", name, std.mem.trim(u8, core.cutz(outc.fail, 160), " \r\n")); return error.KidzFail; } return core.jsnp(T, ctxz.allo, outc.text); }
+pub fn json(kidz: Kidz, valu: anytype) ![]const u8 { return std.json.Stringify.valueAlloc(kidz.ctxz.allo, valu, .{}); }
+pub fn soft(comptime T: type, kidz: Kidz, name: []const u8, rest: []const []const u8, none: T) T { return askz(T, kidz, name, rest) catch |errz| { logz.logz("kids", .warn, "skipped", name, @errorName(errz)); return none; }; }

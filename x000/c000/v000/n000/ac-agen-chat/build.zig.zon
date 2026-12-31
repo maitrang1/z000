@@ -1,0 +1,8 @@
+.{
+.name = .ac_agen_chat,
+.version = "0.1.0",
+.fingerprint = 0xcdd78f75770aa82a,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

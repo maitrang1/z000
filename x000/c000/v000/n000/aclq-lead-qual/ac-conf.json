@@ -1,0 +1,8 @@
+{
+"hotz_scor": 60,
+"warm_scor": 30,
+"word_list": ["cọc", "chốt", "xem xe", "lái thử", "qua xem", "địa chỉ", "deposit", "test drive", "see the car"],
+"data_root_path": "",
+"docs_root_path": "",
+"apps_root_path": ""
+}

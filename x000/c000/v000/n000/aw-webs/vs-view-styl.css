@@ -122,5 +122,6 @@
 .chat-edit{width:100%;field-sizing:content;padding:var(--gapz-mini);font:inherit;color:inherit;background:var(--back-main);border:1px solid var(--line-main);border-radius:var(--radi-main);resize:vertical}
 .butt-soft:not(.chat-tagz),.butt-main{text-transform:lowercase}
 .chat-file .butt-soft{text-transform:none}
+.chat-acts .chat-tagz{margin-right:auto}
 .chat-file{display:flex;flex-wrap:wrap;gap:var(--gapz-mini);margin-top:4px;white-space:normal}
 .chat-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--gapz-main);margin-top:4px}
