@@ -4,7 +4,7 @@
 "hour_numb": 48,
 "maxz_numb": 500,
 "secs_numb": 300,
-"text_maxz": 500,
+"text_maxz": 8000,
 "peek_byte": 65536,
 "skip_addr_list": ["noreply", "no-reply", "donotreply", "do-not-reply", "mailer-daemon", "notification"]
 }
