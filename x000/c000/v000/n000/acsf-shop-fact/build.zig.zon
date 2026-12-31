@@ -1,0 +1,8 @@
+.{
+.name = .acsf_shop_fact,
+.version = "0.1.0",
+.fingerprint = 0x98a5daf28a6a0ea4,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

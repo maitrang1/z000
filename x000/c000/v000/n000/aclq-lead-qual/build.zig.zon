@@ -1,0 +1,8 @@
+.{
+.name = .aclq_lead_qual,
+.version = "0.1.0",
+.fingerprint = 0xb65b44c8e2873fcd,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

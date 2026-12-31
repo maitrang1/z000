@@ -1,0 +1,8 @@
+.{
+.name = .accl_chat_lear,
+.version = "0.1.0",
+.fingerprint = 0xa29d9bbf89a235bb,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

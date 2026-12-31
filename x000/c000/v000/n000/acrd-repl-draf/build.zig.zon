@@ -1,0 +1,8 @@
+.{
+.name = .acrd_repl_draf,
+.version = "0.1.0",
+.fingerprint = 0x4776c661b521de06,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

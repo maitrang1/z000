@@ -1,0 +1,8 @@
+.{
+.name = .accp_cust_prof,
+.version = "0.1.0",
+.fingerprint = 0x9671c08faaa384fe,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
