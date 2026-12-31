@@ -1,0 +1,8 @@
+.{
+.name = .acccj_agen_cust_cars_jaec,
+.version = "0.1.0",
+.fingerprint = 0xded9da659d102501,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

@@ -1,8 +1,0 @@
-.{
-.name = .acpc_agen_part_cars_mits,
-.version = "0.1.0",
-.fingerprint = 0xe1a139e61787b3bc,
-.minimum_zig_version = "0.17.0",
-.dependencies = .{},
-.paths = .{""},
-}

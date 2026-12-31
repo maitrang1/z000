@@ -1,8 +1,0 @@
-.{
-.name = .acpc_agen_part_cars_toyo,
-.version = "0.1.0",
-.fingerprint = 0x69927f43a00aaf34,
-.minimum_zig_version = "0.17.0",
-.dependencies = .{},
-.paths = .{""},
-}

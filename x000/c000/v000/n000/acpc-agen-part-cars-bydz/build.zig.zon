@@ -1,8 +1,0 @@
-.{
-.name = .acpc_agen_part_cars_bydz,
-.version = "0.1.0",
-.fingerprint = 0x96fa20353cd6dde9,
-.minimum_zig_version = "0.17.0",
-.dependencies = .{},
-.paths = .{""},
-}

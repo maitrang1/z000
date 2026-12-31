@@ -1,0 +1,8 @@
+.{
+.name = .acpcl_agen_part_cars_lexu,
+.version = "0.1.0",
+.fingerprint = 0x8361d70b55bf3ff9,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

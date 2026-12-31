@@ -1,0 +1,8 @@
+.{
+.name = .acpcb_agen_part_cars_bydz,
+.version = "0.1.0",
+.fingerprint = 0xd385b650e90d3fc0,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

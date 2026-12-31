@@ -1,0 +1,8 @@
+.{
+.name = .acpcm_agen_part_cars_mazd,
+.version = "0.1.0",
+.fingerprint = 0xfb88d95c4b7e941b,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

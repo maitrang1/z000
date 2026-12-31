@@ -1,8 +1,0 @@
-.{
-.name = .acpc_agen_part_cars_hond,
-.version = "0.1.0",
-.fingerprint = 0xe10cca7a009394c8,
-.minimum_zig_version = "0.17.0",
-.dependencies = .{},
-.paths = .{""},
-}

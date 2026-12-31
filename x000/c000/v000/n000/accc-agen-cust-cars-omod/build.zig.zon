@@ -1,8 +1,0 @@
-.{
-.name = .accc_agen_cust_cars_omod,
-.version = "0.1.0",
-.fingerprint = 0x3036979eb7f75af,
-.minimum_zig_version = "0.17.0",
-.dependencies = .{},
-.paths = .{""},
-}

@@ -1,0 +1,8 @@
+.{
+.name = .acpcv_agen_part_cars_vinf,
+.version = "0.1.0",
+.fingerprint = 0xa72b777ae8551d2b,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

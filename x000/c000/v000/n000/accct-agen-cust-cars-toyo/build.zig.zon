@@ -1,7 +1,7 @@
 .{
-.name = .accc_agen_cust_cars_toyo,
+.name = .accct_agen_cust_cars_toyo,
 .version = "0.1.0",
-.fingerprint = 0xcd501d61cff7ad3,
+.fingerprint = 0x136bd8e93e440fec,
 .minimum_zig_version = "0.17.0",
 .dependencies = .{},
 .paths = .{""},

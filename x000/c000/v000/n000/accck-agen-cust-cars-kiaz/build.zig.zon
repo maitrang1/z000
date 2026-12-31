@@ -1,0 +1,8 @@
+.{
+.name = .accck_agen_cust_cars_kiaz,
+.version = "0.1.0",
+.fingerprint = 0xf7ab02e231ac896a,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

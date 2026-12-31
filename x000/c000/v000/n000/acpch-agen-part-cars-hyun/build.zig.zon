@@ -1,0 +1,8 @@
+.{
+.name = .acpch_agen_part_cars_hyun,
+.version = "0.1.0",
+.fingerprint = 0x340da952715dda65,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

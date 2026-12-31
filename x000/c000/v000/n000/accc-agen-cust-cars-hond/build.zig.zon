@@ -1,8 +1,0 @@
-.{
-.name = .accc_agen_cust_cars_hond,
-.version = "0.1.0",
-.fingerprint = 0x844bb4ef072a6858,
-.minimum_zig_version = "0.17.0",
-.dependencies = .{},
-.paths = .{""},
-}

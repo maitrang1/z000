@@ -1,8 +1,0 @@
-.{
-.name = .accc_agen_cust_cars_mazd,
-.version = "0.1.0",
-.fingerprint = 0x97a5be828ae16c57,
-.minimum_zig_version = "0.17.0",
-.dependencies = .{},
-.paths = .{""},
-}
