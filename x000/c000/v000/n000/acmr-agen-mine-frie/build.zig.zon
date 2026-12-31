@@ -1,0 +1,8 @@
+.{
+.name = .acmr_agen_mine_frie,
+.version = "0.1.0",
+.fingerprint = 0x8b1d37ba7eb536a3,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

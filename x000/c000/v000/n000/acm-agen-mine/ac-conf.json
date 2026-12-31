@@ -9,5 +9,7 @@
 "need_owne": true,
 "data_root_path": "",
 "docs_root_path": "",
-"apps_root_path": ""
+"apps_root_path": "",
+"subz_list": ["acma-agen-mine-fami", "acmr-agen-mine-frie", "acms-agen-mine-stra"],
+"subz_conf_dirz": ""
 }

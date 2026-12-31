@@ -1,0 +1,8 @@
+.{
+.name = .acc_agen_cust,
+.version = "0.1.0",
+.fingerprint = 0xea22d22c80af42ab,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
