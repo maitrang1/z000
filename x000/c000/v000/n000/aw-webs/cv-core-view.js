@@ -13,7 +13,7 @@ function sortRows(list,tabl){if(tabl.view==='chat')return list;const [colz,dirz]
 const pickSubs=tabl=>tabl.subs&&(tabl.subs.find(item=>item.iden===userConf.subz[tablKeyz()])||tabl.subs[0]);
 function findRows(tabl){const need=viewStat.find.toLowerCase(),test=pickSubs(tabl)?.test;return sortRows(tabl.rows.filter(rowz=>(viewStat.hide||!rowz.hide)&&(!test||test(rowz))&&(!need||tabl.cols.some(colz=>String(rowz[colz]).toLowerCase().includes(need)))),tabl);}
 const hidcList=tabl=>userConf.hidc[tablKeyz()]??tabl.hidc??[];
-const showCols=tabl=>tabl.cols.filter((colz,inde)=>!inde||!hidcList(tabl).includes(colz));
+const showCols=tabl=>tabl.cols.filter((colz,inde)=>!inde||!(hidcList(tabl).includes(colz)||tabl.deta?.includes(colz)));
 function setzSort(colz,dirz){setzConf({sort:{...userConf.sort,[tablKeyz()]:colz?[colz,dirz]:[]}});viewStat.page=0;drawMain();}
 function flipSort(colz){const [from,dirz]=userConf.sort[tablKeyz()]||[];setzSort(from===colz&&dirz==='down'?'':colz,from===colz?'down':'upup');}
 function headCell(colz){const [from,dirz]=userConf.sort[tablKeyz()]||[];return makeElem('th',{'aria-sort':from===colz?(dirz==='down'?'descending':'ascending'):false},makeElem('button',{class:'head-butt',onclick:()=>flipSort(colz)},colz,from===colz&&makeIcon(dirz==='down'?'arrow-down':'arrow-up')));}
