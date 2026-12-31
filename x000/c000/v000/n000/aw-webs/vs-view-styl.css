@@ -73,6 +73,7 @@
 .star-butt:hover,.star-butt[aria-pressed="true"]{opacity:1}
 .star-butt[aria-pressed="true"]{color:var(--tone-warn)}
 .star-butt[aria-pressed="true"] svg.lucide{fill:currentColor}
+@media (hover:hover){.side-rows:not(:hover):not(:has(:focus-visible)) .star-butt{opacity:0}}
 .fold-butt{display:flex;align-items:center;gap:var(--gapz-mini);width:100%;min-height:var(--rowz-size)}
 .side-none{padding:2px var(--gapz-main)}
 .link-item{color:var(--tone-main);text-decoration:underline}

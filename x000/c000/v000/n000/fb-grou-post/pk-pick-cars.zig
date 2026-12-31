@@ -5,7 +5,7 @@ fn urii(allo: std.mem.Allocator, path: []const u8) ![]u8 { var outp: std.ArrayLi
 fn photLoad(ctxz: cfgz.Ctxz, stmz: *sqli.Stmt, iden: []const u8, hash: *std.ArrayList(u64)) ![]const []const u8 { var outp: std.ArrayList([]const u8) = .empty; stmz.rese(); try stmz.bindText(1, iden); while (outp.items.len < ctxz.conf.phot_maxz_nums and try stmz.step()) { const path = try ctxz.allo.dupe(u8, stmz.colzText(0)); const byte = std.Io.Dir.cwd().readFileAlloc(ctxz.iozz, path, ctxz.allo, .limited(32 << 20)) catch continue; try hash.append(ctxz.allo, std.hash.Wyhash.hash(0, byte)); try outp.append(ctxz.allo, path); } return outp.items; }
 fn lack(cars: Cars) []const u8 { if (cars.mode.len == 0) return "no model"; if (cars.pric == 0) return "no price"; if (cars.year == 0) return "no year"; return ""; }
 pub const Cars = struct { bran: []const u8, mode: []const u8, year: u32, pric: u32 };
-pub const Redy = struct { iden: []const u8, keyz: []const u8, loca: []const u8, cars: Cars, phot: []const []const u8 };
+pub const Redy = struct { iden: []const u8, keyz: []const u8, loca: []const u8, cars: Cars, phot: []const []const u8, hand: bool = false };
 pub const Find = struct { list: []const Redy, totl: u32, skip: std.StringArrayHashMapUnmanaged(u32) };
 pub fn find(ctxz: cfgz.Ctxz, only: []const u8, maxz: usize) !Find { const allo = ctxz.allo; const sinz: i64 = @intCast(std.Io.Clock.real.now(ctxz.iozz).toMilliseconds() - @as(i64, ctxz.conf.wind_hour_nums) * 3600000);
 var dbzz = try sqli.Dbzz.open(":memory:"); defer dbzz.clos(); try dbzz.exef(allo, "ATTACH DATABASE '{s}' AS sour;", .{try urii(allo, ctxz.cars)}); var stmz = try dbzz.prep(SQLC); defer stmz.fini(); var pstm = try dbzz.prep(SQLP); defer pstm.fini(); try stmz.bindIntz(1, sinz); try stmz.bindText(2, only);

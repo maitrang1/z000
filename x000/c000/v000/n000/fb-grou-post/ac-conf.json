@@ -10,6 +10,10 @@
 "wind_size_nums": [400, 1200],
 "zoom_perc_nums": 80,
 "seek_maxz_nums": 8,
+"hand_maxz": 8,
+"gapz_mins": [2, 8],
+"tick_tier": 2,
+"bran_wide": true,
 "vari_list_path": "../fcw-cars-webs/va-vari-list.txt",
 "skip_word_list": ["mát", "vin", "sg", "ct", "cross", "santa", "fortune"],
 "prof_dirz_path": "../uf-user-face/prof"
