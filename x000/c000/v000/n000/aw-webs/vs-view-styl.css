@@ -63,9 +63,12 @@
 .menu-wrap{position:relative;flex:none}
 .menu-wrap summary{list-style:none;cursor:pointer}
 .menu-wrap summary::-webkit-details-marker{display:none}
-.menu-drop{position:absolute;top:calc(100% + 2px);right:0;z-index:6;display:flex;flex-direction:column;gap:var(--gapz-mini);min-width:170px;max-height:60vh;overflow:auto;padding:var(--gapz-main);background:var(--back-card);border:1px solid var(--line-main);border-radius:var(--radi-main);box-shadow:0 6px 18px #0004}
+.menu-drop{position:absolute;top:calc(100% + 2px);right:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:var(--gapz-mini);width:max-content;max-width:min(240px,94vw);max-height:60vh;overflow:auto;padding:var(--gapz-mini);background:color-mix(in srgb,var(--back-card) 91%,#fff);border:1px solid var(--line-main);border-radius:var(--radi-main);box-shadow:0 6px 18px #0004}
 .menu-drop select{min-height:var(--butt-size);background:var(--back-main);color:var(--text-main);border:1px solid var(--line-main);border-radius:var(--radi-main)}
-.menu-rows{display:flex;align-items:center;gap:var(--gapz-main);min-height:var(--butt-size)}
+.menu-rows{display:flex;align-items:center;gap:var(--gapz-mini);min-height:var(--butt-size)}
+.menu-drop>div.menu-rows[role=group]{flex:1 0 100%}
+.menu-drop>select{flex:1 1 8em;min-width:8em}
+.menu-drop>label.menu-rows{flex:1 0 5em}
 .head-butt{display:flex;align-items:center;gap:2px;width:100%;height:100%;font-weight:700;text-transform:uppercase}
 .side-rows{display:flex;align-items:center}
 .side-rows .side-item{flex:1;min-width:0}
@@ -98,11 +101,25 @@
 .step-menu{position:fixed;right:auto;max-height:90vh;display:grid;grid-template-columns:repeat(4,auto)}
 .step-menu .butt-soft{justify-content:flex-start;flex:none}
 .step-acts{display:flex;flex-wrap:wrap;gap:var(--gapz-mini)}
-.step-dial{width:max-content;min-width:min(320px,94vw);max-width:min(720px,94vw);max-height:85vh;margin:auto;padding:var(--gapz-main);background:var(--back-card);color:var(--text-main);border:1px solid var(--line-main);border-radius:var(--radi-main)}
-.step-dial[open]{display:flex;flex-direction:column;gap:var(--gapz-main)}
-.askz-dial{max-width:min(360px,94vw)}
+.step-dial{width:max-content;min-width:min(260px,94vw);max-width:min(430px,94vw);max-height:85vh;margin:auto;padding:6px;background:color-mix(in srgb,var(--back-card) 91%,#fff);color:var(--text-main);border:1px solid var(--line-main);border-radius:var(--radi-main)}
+.step-dial[open]{display:flex;flex-direction:column;gap:var(--gapz-mini)}
+.step-dial .find-form{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gapz-mini) var(--gapz-main)}
+.step-dial .find-form>label{display:flex;flex-direction:row;align-items:center;gap:var(--gapz-mini);flex:0 0 auto;max-width:100%;min-width:0;margin:0;min-height:var(--butt-size)}
+.step-dial .find-form>label :is(input:not([type=checkbox]),select){field-sizing:content;width:auto;min-width:7ch;max-width:100%}
+.step-dial .find-form>label [type=date]{min-width:0}
+.step-dial .find-form>label :is([name=phon],[name=user],[name=vinz]){min-width:12ch}
+.step-dial .find-form>label:has([name=whyz],[name=note],[name=titl],[name=valu],[name=text]){flex:1 1 auto}
+.step-dial .find-form>label :is([name=whyz],[name=note],[name=titl],[name=valu],[name=text]){flex:1 0 auto;min-width:6em}
+@supports not (field-sizing:content){.step-dial .find-form>label input:not([type=date],[type=checkbox]){width:11ch}}
+.step-dial .find-form>button{margin-left:auto}
+.step-dial :is(.stat-erro,.dial-text):empty{display:none}
+.step-dial pre{margin:0}
+.tiny-dial{max-width:min(340px,94vw)}
+.tiny-dial:has([type=date]){width:min(360px,94vw);max-width:94vw}
+.askz-dial{max-width:min(320px,94vw)}
+.askz-dial[open]{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:var(--gapz-main)}
 .askz-text{white-space:pre-wrap;overflow-wrap:anywhere}
-.askz-acts{display:flex;justify-content:flex-end;gap:var(--gapz-main)}
+.askz-acts{display:flex;gap:var(--gapz-mini);margin-left:auto}
 .popz-spot{position:fixed;inset:auto;margin:0;box-sizing:border-box}
 .dial-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gapz-main)}
 .dial-text{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--font-mini)}
