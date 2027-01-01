@@ -2,6 +2,8 @@
 "maxz": 3,
 "foll_maxz": 2,
 "secs": 320,
+"only_list": ["clau"],
+"askz_secs": 150,
 "keep_days": 30,
 "time_zone_hour": 7,
 "prof_onon": true,
