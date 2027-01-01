@@ -98,7 +98,7 @@
 .step-butt[data-live] svg{color:var(--tone-main);animation:runz-puls 1.6s ease-in-out infinite}
 @keyframes runz-puls{50%{color:color-mix(in srgb,var(--tone-main) 20%,var(--back-card))}}
 @media(prefers-reduced-motion:reduce){.step-butt[data-live] svg{animation:none}}
-.step-menu{position:fixed;right:auto;max-height:90vh;display:grid;grid-template-columns:repeat(4,auto)}
+.step-menu{position:fixed;right:auto;max-width:94vw;max-height:90vh;display:grid;grid-template-columns:repeat(4,auto)}
 .step-menu .butt-soft{justify-content:flex-start;flex:none}
 .step-acts{display:flex;flex-wrap:wrap;gap:var(--gapz-mini)}
 .step-dial{width:max-content;min-width:min(260px,94vw);max-width:min(430px,94vw);max-height:85vh;margin:auto;padding:6px;background:color-mix(in srgb,var(--back-card) 91%,#fff);color:var(--text-main);border:1px solid var(--line-main);border-radius:var(--radi-main)}
