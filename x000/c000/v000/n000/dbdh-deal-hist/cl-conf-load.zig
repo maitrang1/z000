@@ -1,5 +1,5 @@
 const std = @import("std");
-const CONS = .{ .maxz = 65536, .base = "x000/c000/v000/n000", .appz = "dbdh-deal-hist", .prod = "dbph-prod-hist", .file = "ac-conf.json", .link = "z000-papers" };
+const CONS = .{ .maxz = 65536, .base = "x000/c000/v000/n000", .appz = "dbdh-deal-hist", .prod = "dbph-prod-hist", .file = "ac-conf.json", .link = "z000-pape" };
 pub const Conf = struct { base_root_path: []const u8 = "" };
 pub const Ctxz = struct { iozz: std.Io, allo: std.mem.Allocator, root: []const u8, data: []const u8, dbpz: [:0]const u8, prod: [:0]const u8, docs: []const u8, papr: []const u8, link: []const u8 };
 fn confPath(init: std.process.Init, allo: std.mem.Allocator) []const u8 { const dirp = std.process.executableDirPathAlloc(init.io, allo) catch return CONS.file; for ([_][]const u8{ ".", "..", "../.." }) |upzz| { const path = std.fs.path.join(allo, &.{ dirp, upzz, CONS.file }) catch continue; if (std.Io.Dir.cwd().statFile(init.io, path, .{})) |_| return path else |_| {} } return CONS.file; }
