@@ -9,3 +9,4 @@ const ctxz = try cfgz.ctxzMake(init, conf); if (eqlz(u8, cmdz, "list")) return s
 var held = lock(ctxz) catch |errz| { if (errz != error.WouldBlock) return errz; logz.logz("main", .erro, "another run is working", "", "wait for it to end"); return 4; }; defer held.close(ctxz.iozz);
 if (eqlz(u8, cmdz, "make")) return make.make(ctxz, year); if (eqlz(u8, cmdz, "chek")) return runz.chek(ctxz, year); return runz.runz(ctxz, true); }
 pub fn main(init: std.process.Init) void { logz.begn(init.io); const code: u8 = flow(init) catch |errz| blok: { logz.logz("main", .erro, "run failed", @errorName(errz), "check ac-conf.json, the folders and the databases"); break :blok 1; }; if (code == 2) logz.logz("main", .erro, "bad command", "", "run help"); std.process.exit(code); }
+test { _ = @import("ec-expo-copy.zig"); _ = @import("pc-pape-copy.zig"); _ = @import("sf-sums-file.zig"); }

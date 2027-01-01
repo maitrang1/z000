@@ -133,4 +133,4 @@
 .tabl-wrap.repo-tabl th,.tabl-wrap.repo-tabl td{width:18%;max-width:none;white-space:normal;overflow-wrap:break-word}
 .tabl-wrap.repo-tabl th:first-child,.tabl-wrap.repo-tabl td:first-child{width:46%}
 .tabl-wrap.repo-tabl tbody tr{cursor:default}
-.hist-who{padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-align:left}
+.hist-name{padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-align:left}
