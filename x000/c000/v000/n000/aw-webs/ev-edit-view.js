@@ -1,7 +1,7 @@
 'use strict';
 const undoList=[];
 let toasTime=0,readDraf=()=>({}),seenRows=null;
-function showToas(text){const note=findElem('toas-note');note.textContent=text;note.hidden=false;clearTimeout(toasTime);toasTime=setTimeout(()=>{note.hidden=true;},2200);}
+function showToas(text){const note=findElem('toas-note');note.textContent=text;note.hidden=false;clearTimeout(toasTime);toasTime=setTimeout(()=>{note.hidden=true;},text.startsWith('Failed')?8000:2200);}
 function saveRows(rowz,next,text,keep){const befo={};for(const keyz of Object.keys(next))befo[keyz]=rowz[keyz];undoList.push({rowz,befo});Object.assign(rowz,next);viewStat.pinz=true;findElem('undo-butt').disabled=false;drawMain();drawDeta(keep);showToas(text);}
 function undoLast(){const last=undoList.pop();if(!last)return;const keep=readDraf();Object.assign(last.rowz,last.befo);findElem('undo-butt').disabled=!undoList.length;drawMain();drawDeta(keep);showToas('Change undone');}
 const heldRows=()=>viewStat.pinz||!!viewStat.pick&&Object.keys(readDraf()).length>0;
