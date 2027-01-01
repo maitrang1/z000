@@ -1,6 +1,6 @@
 const std = @import("std"); const builtin = @import("builtin"); const logz = @import("ll-logz-line.zig");
 const CONS = .{ .maxz = 65536, .base = "x000/c000/v000/n000", .appz = "dbuh-user-hist", .file = "ac-conf.json" };
-pub const Conf = struct { base_root_path: []const u8 = "", time_zone_hour: i64 = 7, draf_maxz: u32 = 3, askz_secs: u32 = 150, askz_path: []const u8 = "", askz_only: []const u8 = "" };
+pub const Conf = struct { base_root_path: []const u8 = "", time_zone_hour: i64 = 7, askz_secs: u32 = 150, askz_path: []const u8 = "", askz_only: []const u8 = "" };
 pub const Ctxz = struct { iozz: std.Io, allo: std.mem.Allocator, conf: Conf, nowz: i64, data: []const u8, dbpz: [:0]const u8, cars: [:0]const u8, zalo: [:0]const u8, prod: [:0]const u8, upda: [:0]const u8, deal: [:0]const u8, blac: [:0]const u8, askz: []const u8 };
 fn confPath(init: std.process.Init, allo: std.mem.Allocator) []const u8 { const dirp = std.process.executableDirPathAlloc(init.io, allo) catch return CONS.file; for ([_][]const u8{ ".", "..", "../.." }) |upzz| { const path = std.fs.path.join(allo, &.{ dirp, upzz, CONS.file }) catch continue; if (std.Io.Dir.cwd().statFile(init.io, path, .{})) |_| return path else |_| {} } return CONS.file; }
 fn baseSeek(from: []const u8) ?[]const u8 { var curz = from; while (std.fs.path.dirname(curz)) |upzz| { if (std.mem.eql(u8, std.fs.path.basename(curz), "z000")) return upzz; curz = upzz; } return null; }

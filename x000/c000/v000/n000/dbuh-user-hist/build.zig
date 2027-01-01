@@ -8,5 +8,5 @@ modu.addCSourceFile(.{ .file = buil.path(CONS.sqld ++ "/sqlite3.c"), .flags = CO
 const exez = buil.addExecutable(.{ .name = CONS.exez, .root_module = modu }); buil.installArtifact(exez);
 const runz = buil.addRunArtifact(exez); runz.step.dependOn(buil.getInstallStep()); runz.addPassthruArgs();
 buil.step("run", "Build and run dbuh-user-hist").dependOn(&runz.step);
-const tstz = buil.step("test", "Run unit tests"); for ([_][]const u8{ "fw-fact-writ.zig", "ai-draf-make.zig", "pn-phon-norm.zig" }) |file| { const part = buil.createModule(.{ .root_source_file = buil.path(file), .target = targ, .optimize = opti, .link_libc = true }); part.addCSourceFile(.{ .file = buil.path(CONS.sqld ++ "/sqlite3.c"), .flags = CONS.sqlf }); tstz.dependOn(&buil.addRunArtifact(buil.addTest(.{ .root_module = part })).step); }
+const tstz = buil.step("test", "Run unit tests"); for ([_][]const u8{ "fw-fact-writ.zig", "ai-card-fill.zig", "pn-phon-norm.zig" }) |file| { const part = buil.createModule(.{ .root_source_file = buil.path(file), .target = targ, .optimize = opti, .link_libc = true }); part.addCSourceFile(.{ .file = buil.path(CONS.sqld ++ "/sqlite3.c"), .flags = CONS.sqlf }); tstz.dependOn(&buil.addRunArtifact(buil.addTest(.{ .root_module = part })).step); }
 }
