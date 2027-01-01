@@ -98,8 +98,12 @@
 .step-menu{position:fixed;right:auto;max-height:90vh;display:grid;grid-template-columns:repeat(4,auto)}
 .step-menu .butt-soft{justify-content:flex-start;flex:none}
 .step-acts{display:flex;flex-wrap:wrap;gap:var(--gapz-mini)}
-.step-dial{width:min(720px,94vw);max-height:85vh;margin:auto;padding:var(--gapz-main);background:var(--back-card);color:var(--text-main);border:1px solid var(--line-main);border-radius:var(--radi-main)}
+.step-dial{width:max-content;min-width:min(320px,94vw);max-width:min(720px,94vw);max-height:85vh;margin:auto;padding:var(--gapz-main);background:var(--back-card);color:var(--text-main);border:1px solid var(--line-main);border-radius:var(--radi-main)}
 .step-dial[open]{display:flex;flex-direction:column;gap:var(--gapz-main)}
+.askz-dial{max-width:min(360px,94vw)}
+.askz-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.askz-acts{display:flex;justify-content:flex-end;gap:var(--gapz-main)}
+.popz-spot{position:fixed;inset:auto;margin:0;box-sizing:border-box}
 .dial-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gapz-main)}
 .dial-text{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--font-mini)}
 .medi-cell{display:inline-flex;align-items:center;gap:var(--gapz-mini);text-decoration:underline;cursor:pointer}

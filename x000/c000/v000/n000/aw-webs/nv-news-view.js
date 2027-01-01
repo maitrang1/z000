@@ -13,7 +13,7 @@ const respText=rowz=>editHeld?.mark===skipKeyz(rowz)?editHeld.elem.value:userCon
 function storeEdit(){const{mark,resp,elem}=editHeld,text=elem.value,rest=Object.entries(userConf.edit).filter(([keyz])=>keyz!==mark);if(text.trim()&&text!==resp)rest.push([mark,text]);setzConf({edit:Object.fromEntries(rest.slice(-EDIT_KEEP))});}
 function saveEdit(){storeEdit();editHeld=null;drawMain();}
 function holdEdit(rowz,elem){if(editHeld?.elem===elem)return;if(editHeld){storeEdit();setTimeout(drawMain);}editHeld={mark:skipKeyz(rowz),resp:rowz.resp,elem};}
-function areaElem(rowz){const elem=makeElem('textarea',{class:'chat-edit','aria-label':'Reply',placeholder:'Type a reply',rows:2,onclick:evnt=>evnt.stopPropagation(),onfocus:()=>holdEdit(rowz,elem)});return elem;}
+function areaElem(rowz){const elem=makeElem('textarea',{class:'chat-edit','aria-label':'Repl',placeholder:'Type a reply',rows:2,onclick:evnt=>evnt.stopPropagation(),onfocus:()=>holdEdit(rowz,elem)});return elem;}
 function editResp(evnt,rowz){evnt.stopPropagation();if(editHeld?.mark===skipKeyz(rowz))return editHeld.elem.value.trim()||rowz.resp?saveEdit():editHeld.elem.focus();if(editHeld){storeEdit();editHeld=null;}const elem=areaElem(rowz);elem.value=respText(rowz);holdEdit(rowz,elem);drawMain();elem.focus();}
 const editLeft=targ=>!!editHeld&&!editHeld.elem.closest('.chat-resp')?.contains(targ);
 addEventListener('pointerdown',evnt=>{editAway=editLeft(evnt.target);},true);

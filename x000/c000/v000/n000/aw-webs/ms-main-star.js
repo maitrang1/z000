@@ -8,7 +8,7 @@ findElem('font-less').addEventListener('click',()=>{setzConf({font:Math.max(11,u
 findElem('font-more').addEventListener('click',()=>{setzConf({font:Math.min(18,userConf.font+1)});drawMain();});
 findElem('wipe-butt').addEventListener('click',wipeConf);
 findElem('undo-butt').addEventListener('click',undoLast);
-addEventListener('keydown',evnt=>{if(evnt.key==='Escape'&&viewStat.pinz)shutDeta();});
+addEventListener('keydown',evnt=>{if(evnt.key!=='Escape'||document.querySelector('dialog[open],#step-menu'))return;const menu=document.querySelector('.menu-wrap[open]');if(menu){menu.open=false;viewStat.menu=false;}else if(viewStat.pinz)shutDeta();},true);
 function shutPops(targ){for(const menu of document.querySelectorAll('.menu-wrap[open]'))if(!menu.contains(targ)){menu.open=false;if(menu.closest('.main-pane'))viewStat.menu=false;}if(targ.closest('a.side-item')||!targ.closest('.side-pane,#menu-butt'))findElem('side-pane').classList.remove('open-side');}
 addEventListener('click',evnt=>shutPops(evnt.target),true);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applConf);
