@@ -1,0 +1,12 @@
+const std = @import("std"); const cfgz = @import("cl-conf-load.zig"); const sqli = @import("sw-sqli-wrap.zig"); const phon = @import("pm-phon-mask.zig");
+const SQLR = "SELECT iden,bran,mode,vari,year,kilo,pric_publ,pric_priv,dele,colr,gear,fuel,seat,ownr,loca,tsms,frmz,text FROM cars ORDER BY tsms,iden;";
+const SQLS = "SELECT 1 FROM (SELECT * FROM hist WHERE iden=?1 ORDER BY numb DESC LIMIT 1) WHERE bran=?2 AND mode=?3 AND trim=?4 AND year=?5 AND kilo=?6 AND pric_publ=?7 AND pric_priv=?8 AND gone=?9 AND colr=?10 AND gear=?11 AND fuel=?12 AND seat=?13 AND ownr=?14 AND loca=?15;";
+const SQLK = "SELECT 1 FROM hist WHERE iden=?1 LIMIT 1;";
+const SQLI = "INSERT INTO hist(iden,bran,mode,trim,year,kilo,pric_publ,pric_priv,gone,colr,gear,fuel,seat,ownr,loca,tsms,seen,sell,text) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19);";
+const NUMS = [_]c_int{ 4, 5, 6, 7, 8, 12, 13 };
+pub const Coun = struct { cars: u32 = 0, newz: u32 = 0, diff: u32 = 0 };
+fn keys(from: *sqli.Stmt, into: *sqli.Stmt) !void { var indx: c_int = 0; while (indx < 15) : (indx += 1) { if (std.mem.indexOfScalar(c_int, &NUMS, indx) != null) try into.bindIntz(indx + 1, from.colzIntz(indx)) else try into.bindText(indx + 1, from.colzText(indx)); } }
+pub fn sync(ctxz: cfgz.Ctxz, dbzz: *sqli.Dbzz, live: bool) !Coun { var sour = try sqli.Dbzz.read(ctxz.sour); defer sour.clos(); var rows = try sour.prep(SQLR); defer rows.fini(); var same = try dbzz.prep(SQLS); defer same.fini(); var know = try dbzz.prep(SQLK); defer know.fini(); var coun: Coun = .{}; const seen = std.Io.Clock.real.now(ctxz.iozz).toMilliseconds(); var aren: std.heap.ArenaAllocator = .init(std.heap.page_allocator); defer aren.deinit();
+if (live) try dbzz.exec("BEGIN IMMEDIATE;"); errdefer if (live) dbzz.exec("ROLLBACK;") catch {};
+while (try rows.step()) { coun.cars += 1; same.rese(); try keys(&rows, &same); if (try same.step()) continue; know.rese(); try know.bindText(1, rows.colzText(0)); if (try know.step()) coun.diff += 1 else coun.newz += 1; if (!live) continue; _ = aren.reset(.retain_capacity); var adds = try dbzz.prep(SQLI); defer adds.fini(); try keys(&rows, &adds); try adds.bindIntz(16, rows.colzIntz(15)); try adds.bindIntz(17, seen); try adds.bindText(18, rows.colzText(16)); try adds.bindText(19, try phon.mask(aren.allocator(), rows.colzText(17))); _ = try adds.step(); }
+same.rese(); know.rese(); if (live) try dbzz.exec("COMMIT;"); return coun; }

@@ -1,0 +1,12 @@
+const std = @import("std"); const cfgz = @import("cl-conf-load.zig"); const sqli = @import("sw-sqli-wrap.zig"); const dash = @import("dh-dash-hash.zig"); const logz = @import("ll-logz-line.zig");
+const SQLR = "SELECT cars,seqn,path FROM phot WHERE dele=0 ORDER BY cars,seqn;";
+const SQLK = "SELECT 1 FROM done WHERE iden=?1 AND name=?2;";
+const SQLF = "INSERT OR IGNORE INTO fing(iden,seqn,hash) VALUES(?1,?2,?3);";
+const SQLD = "INSERT OR IGNORE INTO done(iden,name) VALUES(?1,?2);";
+const Phot = struct { iden: []const u8, seqn: i64, path: []const u8 };
+pub const Coun = struct { todo: u32 = 0, fing: u32 = 0, badz: u32 = 0, gone: u32 = 0 };
+fn load(ctxz: cfgz.Ctxz) ![]Phot { var sour = try sqli.Dbzz.read(ctxz.sour); defer sour.clos(); var rows = try sour.prep(SQLR); defer rows.fini(); var list: std.ArrayList(Phot) = .empty; while (try rows.step()) try list.append(ctxz.allo, .{ .iden = try ctxz.allo.dupe(u8, rows.colzText(0)), .seqn = rows.colzIntz(1), .path = try ctxz.allo.dupe(u8, rows.colzText(2)) }); return list.items; }
+fn save(dbzz: *sqli.Dbzz, item: Phot, hash: []const u8) !void { var fing = try dbzz.prep(SQLF); defer fing.fini(); try fing.bindText(1, item.iden); try fing.bindIntz(2, item.seqn); try fing.bindText(3, hash); var done = try dbzz.prep(SQLD); defer done.fini(); try done.bindText(1, item.iden); try done.bindText(2, std.fs.path.basename(item.path)); try dbzz.exec("BEGIN IMMEDIATE;"); errdefer dbzz.exec("ROLLBACK;") catch {}; _ = try fing.step(); _ = try done.step(); try dbzz.exec("COMMIT;"); }
+pub fn sync(ctxz: cfgz.Ctxz, dbzz: *sqli.Dbzz, live: bool) !Coun { var coun: Coun = .{}; var know = try dbzz.prep(SQLK); defer know.fini(); var aren: std.heap.ArenaAllocator = .init(std.heap.page_allocator); defer aren.deinit(); var tool = true;
+for (try load(ctxz)) |item| { know.rese(); try know.bindText(1, item.iden); try know.bindText(2, std.fs.path.basename(item.path)); const skip = try know.step(); know.rese(); if (skip) continue; if (!cfgz.here(ctxz, item.path)) { coun.gone += 1; continue; } coun.todo += 1; if (!live or !tool) continue; _ = aren.reset(.retain_capacity); const hash = dash.hash(ctxz.iozz, aren.allocator(), ctxz.conf.ffmp_path, item.path) catch |errz| { if (errz == error.FileNotFound) { tool = false; logz.logz("fing", .warn, "ffmpeg not found", "photos not fingerprinted", "install ffmpeg or set ffmp_path in ac-conf.json"); } else { coun.badz += 1; logz.logz("fing", .warn, "photo skipped", item.path, @errorName(errz)); } continue; }; try save(dbzz, item, &hash); coun.fing += 1; }
+return coun; }
