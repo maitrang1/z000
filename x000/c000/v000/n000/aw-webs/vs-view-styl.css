@@ -125,3 +125,10 @@
 .chat-acts .chat-tagz{margin-right:auto}
 .chat-file{display:flex;flex-wrap:wrap;gap:var(--gapz-mini);margin-top:4px;white-space:normal}
 .chat-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--gapz-main);margin-top:4px}
+.hist-card{display:flex;flex-direction:column;gap:var(--gapz-mini);margin-bottom:var(--gapz-main)}
+.hist-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--gapz-mini);width:100%;padding:var(--gapz-mini) var(--gapz-main);border:1px solid var(--line-main);overflow-wrap:anywhere;text-align:left;color:inherit;background:none;font:inherit}
+.hist-text{flex:1 1 200px;min-width:0;white-space:pre-wrap}
+.view-body:has(.hist-head) .page-foot{display:none}
+.tabl-wrap.repo-tabl th,.tabl-wrap.repo-tabl td{white-space:normal;overflow-wrap:anywhere}
+.tabl-wrap.repo-tabl th:first-child{width:100%}
+.tabl-wrap.repo-tabl tbody tr{cursor:default}

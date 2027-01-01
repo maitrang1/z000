@@ -1,0 +1,8 @@
+.{
+.name = .dbbp_busi_pape,
+.version = "0.1.0",
+.fingerprint = 0xb6e17c0329832cbd,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

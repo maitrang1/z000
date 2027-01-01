@@ -1,0 +1,25 @@
+const std = @import("std"); const logz = @import("ll-logz-line.zig");
+const capi = struct { pub const sqlite3 = opaque {}; pub const sqlite3_stmt = opaque {}; pub extern fn sqlite3_open_v2(path: [*:0]const u8, outz: *?*sqlite3, flag: c_int, vfsz: ?[*:0]const u8) c_int; pub extern fn sqlite3_close(hndz: ?*sqlite3) c_int; pub extern fn sqlite3_busy_timeout(hndz: ?*sqlite3, mill: c_int) c_int; pub extern fn sqlite3_errmsg(hndz: ?*sqlite3) [*:0]const u8; pub extern fn sqlite3_exec(hndz: ?*sqlite3, sqlz: [*:0]const u8, back: ?*const anyopaque, argz: ?*anyopaque, errz: ?*?[*:0]u8) c_int; pub extern fn sqlite3_prepare_v2(hndz: ?*sqlite3, sqlz: [*:0]const u8, lenz: c_int, outz: *?*sqlite3_stmt, tail: ?*?[*:0]const u8) c_int; pub extern fn sqlite3_bind_text(stmz: ?*sqlite3_stmt, indx: c_int, text: [*]const u8, lenz: c_int, dest: ?*const anyopaque) c_int; pub extern fn sqlite3_bind_int64(stmz: ?*sqlite3_stmt, indx: c_int, valu: i64) c_int; pub extern fn sqlite3_step(stmz: ?*sqlite3_stmt) c_int; pub extern fn sqlite3_column_count(stmz: ?*sqlite3_stmt) c_int; pub extern fn sqlite3_column_name(stmz: ?*sqlite3_stmt, indx: c_int) ?[*:0]const u8; pub extern fn sqlite3_column_type(stmz: ?*sqlite3_stmt, indx: c_int) c_int; pub extern fn sqlite3_column_blob(stmz: ?*sqlite3_stmt, indx: c_int) ?[*]const u8; pub extern fn sqlite3_column_text(stmz: ?*sqlite3_stmt, indx: c_int) ?[*]const u8; pub extern fn sqlite3_column_bytes(stmz: ?*sqlite3_stmt, indx: c_int) c_int; pub extern fn sqlite3_column_int64(stmz: ?*sqlite3_stmt, indx: c_int) i64; pub extern fn sqlite3_finalize(stmz: ?*sqlite3_stmt) c_int; };
+const CONS = .{ .okay = 0, .rowz = 100, .done = 101, .nulz = 5, .blob = 4, .busy = 10000, .make = 0x46, .look = 0x41, .walz = "PRAGMA journal_mode=WAL;PRAGMA synchronous=FULL;" };
+const TRAN: ?*const anyopaque = @ptrFromInt(std.math.maxInt(usize));
+pub const Kind = enum { nulz, blob, text };
+pub const Stmt = struct { hand: ?*capi.sqlite3_stmt = null,
+pub fn bindText(self: *Stmt, indx: c_int, text: []const u8) !void { if (capi.sqlite3_bind_text(self.hand, indx, text.ptr, @intCast(text.len), TRAN) != CONS.okay) return error.SqliBind; }
+pub fn bindIntz(self: *Stmt, indx: c_int, valu: i64) !void { if (capi.sqlite3_bind_int64(self.hand, indx, valu) != CONS.okay) return error.SqliBind; }
+pub fn step(self: *Stmt) !bool { const retn = capi.sqlite3_step(self.hand); if (retn == CONS.rowz) return true; if (retn == CONS.done) return false; return error.SqliStep; }
+pub fn cols(self: *Stmt) c_int { return capi.sqlite3_column_count(self.hand); }
+pub fn name(self: *Stmt, indx: c_int) []const u8 { return std.mem.span(capi.sqlite3_column_name(self.hand, indx) orelse return ""); }
+pub fn kind(self: *Stmt, indx: c_int) Kind { const code = capi.sqlite3_column_type(self.hand, indx); return if (code == CONS.nulz) .nulz else if (code == CONS.blob) .blob else .text; }
+pub fn colzBlob(self: *Stmt, indx: c_int) []const u8 { const ptrz = capi.sqlite3_column_blob(self.hand, indx) orelse return ""; return ptrz[0..@intCast(capi.sqlite3_column_bytes(self.hand, indx))]; }
+pub fn colzText(self: *Stmt, indx: c_int) []const u8 { const ptrz = capi.sqlite3_column_text(self.hand, indx) orelse return ""; return ptrz[0..@intCast(capi.sqlite3_column_bytes(self.hand, indx))]; }
+pub fn colzIntz(self: *Stmt, indx: c_int) i64 { return capi.sqlite3_column_int64(self.hand, indx); }
+pub fn fini(self: *Stmt) void { if (self.hand != null) _ = capi.sqlite3_finalize(self.hand); self.hand = null; } };
+pub const Dbzz = struct { hand: ?*capi.sqlite3 = null,
+fn gate(path: [:0]const u8, flag: c_int) !Dbzz { var hand: ?*capi.sqlite3 = null; if (capi.sqlite3_open_v2(path.ptr, &hand, flag, null) != CONS.okay) { _ = capi.sqlite3_close(hand); return error.SqliOpen; } _ = capi.sqlite3_busy_timeout(hand, CONS.busy); return .{ .hand = hand }; }
+pub fn make(path: [:0]const u8) !Dbzz { return gate(path, CONS.make); }
+pub fn open(path: [:0]const u8) !Dbzz { var self = try gate(path, CONS.make); errdefer self.clos(); try self.exec(CONS.walz); return self; }
+pub fn read(path: [:0]const u8) !Dbzz { return gate(path, CONS.look); }
+pub fn clos(self: *Dbzz) void { if (self.hand != null) _ = capi.sqlite3_close(self.hand); self.hand = null; }
+pub fn exec(self: *Dbzz, sqlz: [:0]const u8) !void { if (capi.sqlite3_exec(self.hand, sqlz.ptr, null, null, null) != CONS.okay) { logz.logz("sqli", .erro, "sql failed", std.mem.span(capi.sqlite3_errmsg(self.hand)), "check the source database"); return error.SqliExec; } }
+pub fn prep(self: *Dbzz, sqlz: [:0]const u8) !Stmt { var hand: ?*capi.sqlite3_stmt = null; if (capi.sqlite3_prepare_v2(self.hand, sqlz.ptr, -1, &hand, null) != CONS.okay) { logz.logz("sqli", .erro, "sql not valid", std.mem.span(capi.sqlite3_errmsg(self.hand)), "check the source database"); return error.SqliPrep; } return .{ .hand = hand }; }
+pub fn scal(self: *Dbzz, sqlz: [:0]const u8) !i64 { var stmz = try self.prep(sqlz); defer stmz.fini(); if (!try stmz.step()) return 0; return stmz.colzIntz(0); } };
