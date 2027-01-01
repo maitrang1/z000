@@ -1,0 +1,11 @@
+{
+"secs": 200,
+"time_zone_hour": 7,
+"lang": "vi",
+"medi_maxz": 6,
+"spam_list": ["otp", "mã xác thực", "ma xac thuc", "verification code", "vay nhanh", "trúng thưởng"],
+"host_list": ["zdn.vn", "zadn.vn", "dlmd.me", "zaloapp.com"],
+"data_root_path": "",
+"docs_root_path": "",
+"apps_root_path": ""
+}
