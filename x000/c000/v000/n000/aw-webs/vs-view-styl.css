@@ -129,6 +129,8 @@
 .hist-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--gapz-mini);width:100%;padding:var(--gapz-mini) var(--gapz-main);border:1px solid var(--line-main);overflow-wrap:anywhere;text-align:left;color:inherit;background:none;font:inherit}
 .hist-text{flex:1 1 200px;min-width:0;white-space:pre-wrap}
 .view-body:has(.hist-head) .page-foot{display:none}
-.tabl-wrap.repo-tabl th,.tabl-wrap.repo-tabl td{white-space:normal;overflow-wrap:anywhere}
-.tabl-wrap.repo-tabl th:first-child{width:100%}
+.tabl-wrap.repo-tabl table{table-layout:fixed}
+.tabl-wrap.repo-tabl th,.tabl-wrap.repo-tabl td{width:18%;max-width:none;white-space:normal;overflow-wrap:break-word}
+.tabl-wrap.repo-tabl th:first-child,.tabl-wrap.repo-tabl td:first-child{width:46%}
 .tabl-wrap.repo-tabl tbody tr{cursor:default}
+.hist-who{padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-align:left}

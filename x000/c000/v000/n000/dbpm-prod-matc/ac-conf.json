@@ -1,8 +1,9 @@
 {
 "data_root_path": "",
 "hist_conf": "",
-"mini_sure": 50,
+"mini_sure": 80,
 "maxi_sure": 99,
+"auto_sure": 99,
 "hash_bits": 6,
 "year_gapz": 1,
 "rate_fami": 1000,
