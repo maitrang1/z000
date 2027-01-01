@@ -4,7 +4,7 @@
 "lang": "vi",
 "only_list": "clau",
 "medi_maxz": 6,
-"spam_list": ["otp", "mã xác thực", "ma xac thuc", "verification code", "vay nhanh", "trúng thưởng"],
+"junk_list": ["vay nhanh", "trúng thưởng", "việc nhẹ lương cao", "nổ hũ", "tài xỉu", "cá cược", "casino", "nhà cái"],
 "host_list": ["zdn.vn", "zadn.vn", "dlmd.me", "zaloapp.com"],
 "data_root_path": "",
 "docs_root_path": "",

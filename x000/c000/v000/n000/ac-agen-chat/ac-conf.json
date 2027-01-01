@@ -10,7 +10,6 @@
 "lead_onon": true,
 "appt_onon": true,
 "lear_onon": true,
-"spam_list": ["otp", "mã xác thực", "ma xac thuc", "verification code", "vay nhanh", "trúng thưởng"],
 "kids_conf_dirz": "",
 "data_root_path": "",
 "docs_root_path": "",
