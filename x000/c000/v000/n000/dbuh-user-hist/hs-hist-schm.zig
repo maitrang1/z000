@@ -2,6 +2,7 @@ const std = @import("std"); const cfgz = @import("cl-conf-load.zig"); const sqli
 pub const FACT = [_][]const u8{ "name", "phon", "area", "role" };
 pub const CORE = [_][]const u8{ "prom", "last", "dont", "need", "budg", "pays", "swap", "when", "deci", "offr", "obje", "riva", "call", "chan", "styl", "hobb", "fami", "jobz", "date", "refr" };
 pub const MANY = [_][]const u8{ "prom", "need", "obje", "dont", "riva" };
+pub const SHOP = [_][]const u8{ "addr", "hour", "view", "loan", "depo", "warr" };
 pub const FRSH = [_][]const u8{ "last", "when", "offr" };
 const LOCK = "CREATE TRIGGER IF NOT EXISTS {t}_lock_upda BEFORE UPDATE ON {t} BEGIN SELECT RAISE(ABORT,'add-only: no update'); END;CREATE TRIGGER IF NOT EXISTS {t}_lock_drop BEFORE DELETE ON {t} BEGIN SELECT RAISE(ABORT,'add-only: no delete'); END;CREATE TRIGGER IF NOT EXISTS {t}_lock_swap BEFORE INSERT ON {t} WHEN EXISTS(SELECT 1 FROM {t} WHERE numb=NEW.numb) BEGIN SELECT RAISE(ABORT,'add-only: no replace'); END;";
 fn lock(comptime name: []const u8) []const u8 { comptime { @setEvalBranchQuota(20000); var outp: []const u8 = ""; var rest: []const u8 = LOCK; while (std.mem.indexOf(u8, rest, "{t}")) |posz| { outp = outp ++ rest[0..posz] ++ name; rest = rest[posz + 3 ..]; } return outp ++ rest; } }
