@@ -1,7 +1,7 @@
 .{
 .name = .dbph_prod_hist,
 .version = "0.1.0",
-.fingerprint = 0x1,
+.fingerprint = 0xcc7f19db60f2c8d,
 .minimum_zig_version = "0.17.0",
 .dependencies = .{},
 .paths = .{""},
